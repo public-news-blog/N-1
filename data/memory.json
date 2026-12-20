@@ -1,116 +1,176 @@
 {
  "posts": [],
  "failed": {
-  "e628cae8c4": 1797794564.6068425,
-  "e1c8b75f84": 1797795245.7188523,
-  "a0bf9332c5": 1797795798.6466696,
-  "402ca7ba94": 1797796490.4262102,
-  "88209af9fd": 1797797121.7873185,
-  "3cecf67afe": 1797797771.2802875,
-  "7a811bff55": 1797798409.2271307,
-  "1c6a823e8f": 1797799114.8527906,
-  "893a2b6d6d": 1797799973.5251198
+  "7a811bff55": 1797788240.3706813,
+  "83dc186caf": 1797788815.294576,
+  "d3b2428260": 1797789513.6014667,
+  "e628cae8c4": 1797790090.8337183,
+  "e1c8b75f84": 1797790818.3228645,
+  "88209af9fd": 1797791482.2537775,
+  "a830097613": 1797792243.2198672,
+  "3cecf67afe": 1797792779.957142,
+  "402ca7ba94": 1797793415.9839287,
+  "dfcd0b37f9": 1797800890.3056266,
+  "23c7f13ac0": 1797801723.0786624,
+  "fbbaf84cee": 1797802253.856547,
+  "c632b83d04": 1797803063.8285358,
+  "d0156a3fb0": 1797803758.562651,
+  "c248400361": 1797804440.1259491,
+  "ed517d8266": 1797805172.7208068,
+  "3d06836b98": 1797805933.08633,
+  "94ffc9ad89": 1797806616.53732
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
-  "@Reuters": "UChqUTb7kYRX8-EiaN3XFrSQ",
   "@AssociatedPress": "UC52X5wxOL_s5yw0dQk7NtgA",
+  "@Reuters": "UChqUTb7kYRX8-EiaN3XFrSQ",
   "@aljazeeraenglish": "UCNye-wNBqNL5ZzHSJj3l8Bg",
-  "@WION": "UC_gUM8rL-Lrg6O3adPW9K1g",
-  "@dwnews": "UCknLrEdhRCp1aegoMqRaCZg",
-  "@BBCNews": "UC16niRr50-MSBwiO3YDb3RA",
   "@SkyNews": "UCoMdktPbSTixAyNGwb-UYkQ",
+  "@BBCNews": "UC16niRr50-MSBwiO3YDb3RA",
+  "@dwnews": "UCknLrEdhRCp1aegoMqRaCZg",
+  "@WION": "UC_gUM8rL-Lrg6O3adPW9K1g",
   "@NBCNews": "UCeY0bbntWzzVIaj2z3QigXg",
+  "@ABCNews": "UCBi2mrWuNuyYy4gbM6fU18Q",
   "@CBSNews": "UC8p1vwvWtl6T73JiExfWs1g",
+  "@guardiannews": "UCIRYBXDze5krPDzAEOxFGVA",
   "@CNN": "UCupvZG-5ko_eiXAupbDfxWw",
   "@CNBCtelevision": "UCrp_UI8XtuYfpiqluWLD7Lw",
-  "@guardiannews": "UCIRYBXDze5krPDzAEOxFGVA",
-  "@mkbhd": "UCBJycsmduvYEL83R_U4JriQ",
-  "@TechCrunch": "UCCjyq_K1Xwfg8Lndy7lKMpA",
   "@TheVerge": "UCddiUEpeqJcYeBxX1IVBKvQ",
+  "@TechCrunch": "UCCjyq_K1Xwfg8Lndy7lKMpA",
   "@cnaglobal": "UCZO1cIPoGYpeJkxlVrqOJxQ",
-  "@TED": "UCAuUUnT6oDeKwE6v1NGQxug",
   "@NASA": "UCLA_DiR1FfKNvjuUpBHmylQ",
+  "@TED": "UCAuUUnT6oDeKwE6v1NGQxug",
+  "@mkbhd": "UCBJycsmduvYEL83R_U4JriQ",
   "@johnnyharris": "UCmGSJVG3mCRXVOP4yZrU1Dw",
-  "@ABCNews": "UCBi2mrWuNuyYy4gbM6fU18Q",
   "@Vox": "UCLXo7UDZvByw2ixzpQCufnA",
   "@euronews": "UCSrZ3UV4jOidv8ppoVuvW9Q",
-  "@SkySportsFootball": "UCZ7wY7MRDSygp63HIEfdQZA",
-  "@ESPN": "UCiWLfSweyRNmLpgEHekhoAg"
+  "@ESPN": "UCiWLfSweyRNmLpgEHekhoAg",
+  "@SkySportsFootball": "UCZ7wY7MRDSygp63HIEfdQZA"
  },
  "used_images": [
-  "7ca0dc6a69",
-  "0916878ae9",
   "2ae61db989",
-  "759735146c",
-  "332b7e4e2d",
+  "5cdbe1012b",
+  "0916878ae9",
+  "7ca0dc6a69",
+  "af34c462d2",
+  "600d974e28",
   "585654ed1e",
-  "41cee20f3d",
+  "759735146c",
+  "20b8e7df5a",
+  "1e8ebfb2bc",
+  "0cc6ab2ac8",
+  "5bb23a78ea",
+  "aba87ed736",
   "c6993c67ec",
-  "82744067a6"
+  "78f894d7a7",
+  "9ec1f117c1",
+  "ce689500b4"
  ],
  "events": [
   {
-   "t": "2026-12-20T19:22:44+00:00",
+   "t": "2026-12-20T17:37:20+00:00",
    "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
   },
   {
-   "t": "2026-12-20T19:34:05+00:00",
+   "t": "2026-12-20T17:46:55+00:00",
    "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
   },
   {
-   "t": "2026-12-20T19:43:18+00:00",
+   "t": "2026-12-20T17:58:33+00:00",
    "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
   },
   {
-   "t": "2026-12-20T19:54:50+00:00",
+   "t": "2026-12-20T18:08:10+00:00",
    "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
   },
   {
-   "t": "2026-12-20T20:05:21+00:00",
+   "t": "2026-12-20T18:20:18+00:00",
    "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
   },
   {
-   "t": "2026-12-20T20:16:11+00:00",
+   "t": "2026-12-20T18:44:01+00:00",
    "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
   },
   {
-   "t": "2026-12-20T20:26:49+00:00",
+   "t": "2026-12-20T18:52:59+00:00",
    "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
   },
   {
-   "t": "2026-12-20T20:38:34+00:00",
+   "t": "2026-12-20T19:03:35+00:00",
    "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
   },
   {
-   "t": "2026-12-20T20:52:53+00:00",
+   "t": "2026-12-20T21:08:10+00:00",
+   "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
+  },
+  {
+   "t": "2026-12-20T21:22:03+00:00",
+   "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
+  },
+  {
+   "t": "2026-12-20T21:30:53+00:00",
+   "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
+  },
+  {
+   "t": "2026-12-20T21:44:23+00:00",
+   "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
+  },
+  {
+   "t": "2026-12-20T21:55:58+00:00",
+   "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
+  },
+  {
+   "t": "2026-12-20T22:07:20+00:00",
+   "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
+  },
+  {
+   "t": "2026-12-20T22:19:32+00:00",
+   "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
+  },
+  {
+   "t": "2026-12-20T22:32:12+00:00",
+   "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
+  },
+  {
+   "t": "2026-12-20T22:43:36+00:00",
    "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
   }
  ],
  "voices": [
-  "wire",
-  "narrative",
+  "qa",
   "analytical",
   "explainer",
   "wire",
   "narrative",
   "qa",
+  "explainer",
   "analytical",
-  "wire"
+  "narrative",
+  "qa",
+  "wire",
+  "analytical"
  ],
  "stats": {
-  "runs": 3,
+  "runs": 6,
   "posted": 0
  },
  "styles": [
-  "noir_blue|framed",
-  "sepia_soft|full_bleed",
-  "vivid_magazine|framed",
+  "vivid_magazine|full_bleed",
+  "noir_blue|blur_matte",
+  "cool_steel|bottom_fade",
+  "faded_film|framed",
+  "cool_steel|blur_matte",
   "cool_steel|side_bar",
-  "faded_film|full_bleed",
-  "cinematic|full_bleed",
-  "natural|framed",
-  "faded_film|blur_matte",
-  "vivid_magazine|full_bleed"
+  "natural|full_bleed",
+  "natural|bottom_fade",
+  "vivid_magazine|bottom_fade",
+  "cinematic|side_bar",
+  "natural|blur_matte",
+  "sepia_soft|corner_cut",
+  "faded_film|side_bar",
+  "faded_film|framed",
+  "cool_steel|full_bleed",
+  "duotone_teal|full_bleed",
+  "faded_film|corner_cut"
  ]
 }
