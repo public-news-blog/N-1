@@ -1,0 +1,110 @@
+{
+ "posts": [],
+ "failed": {
+  "7a811bff55": 1797788240.3706813,
+  "83dc186caf": 1797788815.294576,
+  "d3b2428260": 1797789513.6014667,
+  "e628cae8c4": 1797790090.8337183,
+  "e1c8b75f84": 1797790818.3228645,
+  "88209af9fd": 1797791482.2537775,
+  "a830097613": 1797792243.2198672,
+  "3cecf67afe": 1797792779.957142,
+  "402ca7ba94": 1797793415.9839287
+ },
+ "channels": {
+  "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
+  "@AssociatedPress": "UC52X5wxOL_s5yw0dQk7NtgA",
+  "@Reuters": "UChqUTb7kYRX8-EiaN3XFrSQ",
+  "@aljazeeraenglish": "UCNye-wNBqNL5ZzHSJj3l8Bg",
+  "@SkyNews": "UCoMdktPbSTixAyNGwb-UYkQ",
+  "@BBCNews": "UC16niRr50-MSBwiO3YDb3RA",
+  "@dwnews": "UCknLrEdhRCp1aegoMqRaCZg",
+  "@WION": "UC_gUM8rL-Lrg6O3adPW9K1g",
+  "@NBCNews": "UCeY0bbntWzzVIaj2z3QigXg",
+  "@ABCNews": "UCBi2mrWuNuyYy4gbM6fU18Q",
+  "@CBSNews": "UC8p1vwvWtl6T73JiExfWs1g",
+  "@guardiannews": "UCIRYBXDze5krPDzAEOxFGVA",
+  "@CNN": "UCupvZG-5ko_eiXAupbDfxWw",
+  "@CNBCtelevision": "UCrp_UI8XtuYfpiqluWLD7Lw",
+  "@TheVerge": "UCddiUEpeqJcYeBxX1IVBKvQ",
+  "@TechCrunch": "UCCjyq_K1Xwfg8Lndy7lKMpA",
+  "@cnaglobal": "UCZO1cIPoGYpeJkxlVrqOJxQ",
+  "@NASA": "UCLA_DiR1FfKNvjuUpBHmylQ",
+  "@TED": "UCAuUUnT6oDeKwE6v1NGQxug",
+  "@mkbhd": "UCBJycsmduvYEL83R_U4JriQ",
+  "@johnnyharris": "UCmGSJVG3mCRXVOP4yZrU1Dw",
+  "@Vox": "UCLXo7UDZvByw2ixzpQCufnA",
+  "@euronews": "UCSrZ3UV4jOidv8ppoVuvW9Q",
+  "@ESPN": "UCiWLfSweyRNmLpgEHekhoAg",
+  "@SkySportsFootball": "UCZ7wY7MRDSygp63HIEfdQZA"
+ },
+ "used_images": [
+  "2ae61db989",
+  "5cdbe1012b",
+  "0916878ae9",
+  "7ca0dc6a69",
+  "af34c462d2",
+  "600d974e28",
+  "585654ed1e",
+  "759735146c"
+ ],
+ "events": [
+  {
+   "t": "2026-12-20T17:37:20+00:00",
+   "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
+  },
+  {
+   "t": "2026-12-20T17:46:55+00:00",
+   "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
+  },
+  {
+   "t": "2026-12-20T17:58:33+00:00",
+   "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
+  },
+  {
+   "t": "2026-12-20T18:08:10+00:00",
+   "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
+  },
+  {
+   "t": "2026-12-20T18:20:18+00:00",
+   "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
+  },
+  {
+   "t": "2026-12-20T18:44:01+00:00",
+   "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
+  },
+  {
+   "t": "2026-12-20T18:52:59+00:00",
+   "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
+  },
+  {
+   "t": "2026-12-20T19:03:35+00:00",
+   "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
+  }
+ ],
+ "voices": [
+  "analytical",
+  "wire",
+  "qa",
+  "explainer",
+  "narrative",
+  "wire",
+  "qa",
+  "analytical",
+  "explainer"
+ ],
+ "stats": {
+  "runs": 3,
+  "posted": 0
+ },
+ "styles": [
+  "vivid_magazine|full_bleed",
+  "noir_blue|blur_matte",
+  "cool_steel|bottom_fade",
+  "faded_film|framed",
+  "cool_steel|blur_matte",
+  "cool_steel|side_bar",
+  "natural|full_bleed",
+  "natural|bottom_fade"
+ ]
+}
