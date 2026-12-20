@@ -1,0 +1,30 @@
+name: Fix Structure
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move files into brain/ folder
+        run: |
+          mkdir -p brain data site_images
+          for f in blogger chief config cortex editor gitio llm memory research scout seo trend util video visual writer; do
+            if [ -f "$f.py" ]; then git mv "$f.py" "brain/$f.py"; echo "moved $f.py"; fi
+          done
+          if [ -f "__init__.py" ]; then git mv "__init__.py" "brain/__init__.py"; fi
+          [ -f brain/__init__.py ] || echo "" > brain/__init__.py
+          [ -f data/.gitkeep ] || touch data/.gitkeep
+          [ -f site_images/.gitkeep ] || touch site_images/.gitkeep
+          echo "--- final layout ---"
+          find . -path ./.git -prune -o -type f -print | sort
+          git config user.name "ycy-brain"
+          git config user.email "ycy-brain@users.noreply.github.com"
+          git add -A
+          git commit -m "fix: move modules into brain/" || echo "nothing to commit"
+          git push
