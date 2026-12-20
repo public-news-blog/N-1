@@ -1,0 +1,33 @@
+name: YCY Watchdog
+
+on:
+  schedule:
+    - cron: "37 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Keep the brain alive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow enable ycy-brain.yml --repo "$GITHUB_REPOSITORY" || true
+          last=$(gh run list --workflow ycy-brain.yml --repo "$GITHUB_REPOSITORY" --limit 1 --json createdAt -q '.[0].createdAt' || true)
+          now=$(date +%s)
+          if [ -z "$last" ] || [ $(( now - $(date -d "$last" +%s) )) -gt 10800 ]; then
+            echo "main workflow silent for >3h - waking it up"
+            gh workflow run ycy-brain.yml --repo "$GITHUB_REPOSITORY" -f force=false -f posts=1 -f dry_run=false || true
+          fi
+          # weekly keep-alive commit so GitHub never disables scheduled workflows (60-day rule)
+          if [ "$(date +%u)" = "7" ]; then
+            git config user.name "ycy-brain"; git config user.email "ycy-brain@users.noreply.github.com"
+            date -u > data/heartbeat.txt
+            git add data/heartbeat.txt && git commit -m "watchdog: heartbeat" && git push || true
+          fi

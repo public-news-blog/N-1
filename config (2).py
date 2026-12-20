@@ -1,0 +1,133 @@
+"""YCY Brain - central configuration. Everything here is pre-filled; edit only if you want to."""
+import os
+
+def _i(k, d):
+    try:
+        return int(os.getenv(k, d))
+    except Exception:
+        return d
+
+SITE_NAME = "YCY News"
+REPO = os.getenv("GITHUB_REPOSITORY", "")
+BRANCH = os.getenv("GITHUB_REF_NAME", "main") or "main"
+
+OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434")
+FAST_MODEL = os.getenv("FAST_MODEL", "qwen2.5:3b-instruct")      # scout/analyst/critic/art-director
+WRITER_MODEL = os.getenv("WRITER_MODEL", "qwen2.5:7b-instruct")  # article writer
+
+MAX_POSTS_PER_DAY = _i("MAX_POSTS_PER_DAY", 10)
+MIN_SOURCES = _i("MIN_SOURCES", 3)       # a story must appear in this many different publishers
+MAX_AGE_HOURS = _i("MAX_AGE_HOURS", 36)
+
+# Must match the label list inside your theme (ycy-news-theme-v12.xml)
+CATEGORIES = ["World", "Politics", "Business", "Economy", "Finance", "Markets", "Crypto", "Technology",
+              "Science", "Health", "Sports", "Entertainment", "Movies", "Environment", "Energy",
+              "Security", "Education", "Automotive", "Travel", "Lifestyle", "Real Estate",
+              "Agriculture", "Banking", "Weather", "Fact Check", "Video Explainers"]
+
+# (publisher, feed url, default category) - one publisher counts ONCE per story, however many feeds it has
+RSS_FEEDS = [
+    ("BBC", "https://feeds.bbci.co.uk/news/world/rss.xml", "World"),
+    ("BBC", "https://feeds.bbci.co.uk/news/business/rss.xml", "Business"),
+    ("BBC", "https://feeds.bbci.co.uk/news/technology/rss.xml", "Technology"),
+    ("BBC", "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml", "Science"),
+    ("BBC", "https://feeds.bbci.co.uk/news/health/rss.xml", "Health"),
+    ("BBC", "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml", "Entertainment"),
+    ("BBC", "https://feeds.bbci.co.uk/sport/rss.xml", "Sports"),
+    ("BBC", "https://feeds.bbci.co.uk/news/politics/rss.xml", "Politics"),
+    ("The Guardian", "https://www.theguardian.com/world/rss", "World"),
+    ("The Guardian", "https://www.theguardian.com/business/rss", "Business"),
+    ("The Guardian", "https://www.theguardian.com/technology/rss", "Technology"),
+    ("The Guardian", "https://www.theguardian.com/science/rss", "Science"),
+    ("The Guardian", "https://www.theguardian.com/environment/rss", "Environment"),
+    ("The Guardian", "https://www.theguardian.com/sport/rss", "Sports"),
+    ("NPR", "https://feeds.npr.org/1004/rss.xml", "World"),
+    ("NPR", "https://feeds.npr.org/1006/rss.xml", "Business"),
+    ("NPR", "https://feeds.npr.org/1019/rss.xml", "Technology"),
+    ("NPR", "https://feeds.npr.org/1128/rss.xml", "Health"),
+    ("NPR", "https://feeds.npr.org/1014/rss.xml", "Politics"),
+    ("New York Times", "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", "World"),
+    ("New York Times", "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml", "Business"),
+    ("New York Times", "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml", "Technology"),
+    ("New York Times", "https://rss.nytimes.com/services/xml/rss/nyt/Science.xml", "Science"),
+    ("New York Times", "https://rss.nytimes.com/services/xml/rss/nyt/Health.xml", "Health"),
+    ("New York Times", "https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml", "Politics"),
+    ("New York Times", "https://rss.nytimes.com/services/xml/rss/nyt/Sports.xml", "Sports"),
+    ("Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml", "World"),
+    ("CNN", "http://rss.cnn.com/rss/edition.rss", "World"),
+    ("CNN", "http://rss.cnn.com/rss/edition_world.rss", "World"),
+    ("CNN", "http://rss.cnn.com/rss/edition_technology.rss", "Technology"),
+    ("CNN", "http://rss.cnn.com/rss/money_news_international.rss", "Business"),
+    ("Sky News", "https://feeds.skynews.com/feeds/rss/world.xml", "World"),
+    ("Sky News", "https://feeds.skynews.com/feeds/rss/business.xml", "Business"),
+    ("Sky News", "https://feeds.skynews.com/feeds/rss/technology.xml", "Technology"),
+    ("Sky News", "https://feeds.skynews.com/feeds/rss/politics.xml", "Politics"),
+    ("DW", "https://rss.dw.com/rdf/rss-en-all", "World"),
+    ("France 24", "https://www.france24.com/en/rss", "World"),
+    ("ABC News", "https://abcnews.go.com/abcnews/internationalheadlines", "World"),
+    ("ABC News", "https://abcnews.go.com/abcnews/topstories", "World"),
+    ("ABC News", "https://abcnews.go.com/abcnews/technologyheadlines", "Technology"),
+    ("CBS News", "https://www.cbsnews.com/latest/rss/world", "World"),
+    ("CBS News", "https://www.cbsnews.com/latest/rss/main", "World"),
+    ("NBC News", "http://feeds.nbcnews.com/nbcnews/public/world", "World"),
+    ("NBC News", "http://feeds.nbcnews.com/nbcnews/public/news", "World"),
+    ("The Independent", "https://www.independent.co.uk/news/world/rss", "World"),
+    ("Washington Post", "https://feeds.washingtonpost.com/rss/world", "World"),
+    ("Politico", "https://rss.politico.com/politics-news.xml", "Politics"),
+    ("Euronews", "https://www.euronews.com/rss?format=mrss&level=theme&name=news", "World"),
+    ("Times of India", "https://timesofindia.indiatimes.com/rssfeeds/296589292.cms", "World"),
+    ("Hindustan Times", "https://www.hindustantimes.com/feeds/rss/world-news/rssfeed.xml", "World"),
+    ("The Hindu", "https://www.thehindu.com/news/international/feeder/default.rss", "World"),
+    ("Straits Times", "https://www.straitstimes.com/news/world/rss.xml", "World"),
+    ("CNA", "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511", "World"),
+    ("Japan Times", "https://www.japantimes.co.jp/feed/", "World"),
+    ("SCMP", "https://www.scmp.com/rss/91/feed", "World"),
+    ("TechCrunch", "https://techcrunch.com/feed/", "Technology"),
+    ("The Verge", "https://www.theverge.com/rss/index.xml", "Technology"),
+    ("Ars Technica", "https://feeds.arstechnica.com/arstechnica/index", "Technology"),
+    ("Wired", "https://www.wired.com/feed/rss", "Technology"),
+    ("Engadget", "https://www.engadget.com/rss.xml", "Technology"),
+    ("CNET", "https://www.cnet.com/rss/news/", "Technology"),
+    ("CNBC", "https://www.cnbc.com/id/100003114/device/rss/rss.html", "Business"),
+    ("CNBC", "https://www.cnbc.com/id/100727362/device/rss/rss.html", "World"),
+    ("MarketWatch", "http://feeds.marketwatch.com/marketwatch/topstories/", "Markets"),
+    ("Yahoo Finance", "https://finance.yahoo.com/news/rssindex", "Finance"),
+    ("CoinDesk", "https://www.coindesk.com/arc/outboundfeeds/rss/", "Crypto"),
+    ("Cointelegraph", "https://cointelegraph.com/rss", "Crypto"),
+    ("ESPN", "https://www.espn.com/espn/rss/news", "Sports"),
+    ("Sky Sports", "https://www.skysports.com/rss/12040", "Sports"),
+    ("CBS Sports", "https://www.cbssports.com/rss/headlines/", "Sports"),
+    ("ScienceDaily", "https://www.sciencedaily.com/rss/all.xml", "Science"),
+    ("NASA", "https://www.nasa.gov/rss/dyn/breaking_news.rss", "Science"),
+    ("Space.com", "https://www.space.com/feeds/all", "Science"),
+    ("Phys.org", "https://phys.org/rss-feed/", "Science"),
+    ("STAT News", "https://www.statnews.com/feed/", "Health"),
+    ("WHO", "https://www.who.int/rss-feeds/news-english.xml", "Health"),
+    ("Variety", "https://variety.com/feed/", "Entertainment"),
+    ("Hollywood Reporter", "https://www.hollywoodreporter.com/feed/", "Entertainment"),
+    ("Deadline", "https://deadline.com/feed/", "Movies"),
+    ("Mongabay", "https://news.mongabay.com/feed/", "Environment"),
+    ("Electrek", "https://electrek.co/feed/", "Automotive"),
+    ("Motor1", "https://www.motor1.com/rss/articles/all/", "Automotive"),
+    ("Skift", "https://skift.com/feed/", "Travel"),
+    ("OilPrice", "https://oilprice.com/rss/main", "Energy"),
+    ("Krebs on Security", "https://krebsonsecurity.com/feed/", "Security"),
+    ("BleepingComputer", "https://www.bleepingcomputer.com/feed/", "Security"),
+    ("The Hacker News", "https://feeds.feedburner.com/TheHackersNews", "Security"),
+    ("Inside Higher Ed", "https://www.insidehighered.com/rss.xml", "Education"),
+]
+
+# YouTube channels by @handle. Channel IDs are resolved automatically and cached in data/memory.json.
+YOUTUBE_CHANNELS = [
+    "@BBCNews", "@aljazeeraenglish", "@SkyNews", "@dwnews", "@FRANCE24English", "@WION",
+    "@Reuters", "@AssociatedPress", "@BloombergTelevision", "@CNBCtelevision", "@NBCNews",
+    "@ABCNews", "@CBSNews", "@CNN", "@guardiannews", "@TheVerge", "@mkbhd", "@TechCrunch",
+    "@TED", "@NASA", "@Vox", "@johnnyharris", "@cnaglobal", "@euronews", "@ESPN", "@SkySportsFootball",
+]
+
+# Extra "what is trending right now" signal (not used as article sources)
+TREND_FEEDS = [
+    "https://trends.google.com/trending/rss?geo=US",
+    "https://trends.google.com/trending/rss?geo=GB",
+    "https://trends.google.com/trending/rss?geo=IN",
+]
