@@ -20,10 +20,7 @@ def pick_internal_links(posts, art, n=3):
     return out[:n]
 
 def labels_for(art, video):
-    labs = [art["category"]]
-    if art["post_type"] == "explainer":
-        labs.append("Explainer")
-    return labs[:4]
+    return [art["category"]]
 
 def clean_points(kp):
     """Key points as a clean list: accepts a list or a plain text block, drops empty/one-letter junk."""
@@ -35,6 +32,40 @@ def clean_points(kp):
         if len(k) >= 12:
             out.append(k)
     return out[:5]
+
+_NUM = re.compile(r"[$\u00a3\u20ac]\s?\d[\d,.]*(?:\s?(?:million|billion|trillion|thousand|bn)\b)?"
+                  r"|\b\d[\d,.]*\s?(?:%|percent|per cent|million|billion|trillion|thousand)(?!\w)|\b\d{1,3}(?:,\d{3})+\b")
+_NAME = re.compile(r"\b[A-Z][\w.'\u2019-]+(?:\s+(?:(?:of|de|al|bin|van|von)\s+)?[A-Z][\w.'\u2019-]+){1,3}\b")
+_LEAD = re.compile(r"^(?:(?:The|A|An|In|On|At|By|For|From|With|After|Before|During|Under|Over|He|She|They|It|His|Her|Their|This|That|These|Those|But|And|However|While|Meanwhile|According|Officials|Police|Speaking|Earlier|Later|Last|Next|Some|Many|Most|Several|Both|Our|We|Its|If|When|As|Since|Despite|Although)\s+)+")
+_NOT_NAME = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "January", "February", "March", "April", "May", "June",
+             "July", "August", "September", "October", "November", "December", "News", "Reuters", "Read"}
+
+def emphasise(text, limit=2):
+    """HTML-escaped paragraph with its key figures and full names in <strong> (at most `limit`, default 2)."""
+    cands = []
+    for m in _NUM.finditer(text):
+        cands.append((0, m.start(), m.end()))
+    for m in _NAME.finditer(text):
+        a, phrase = m.start(), m.group(0)
+        lead = _LEAD.match(phrase)
+        if lead:
+            a += lead.end()
+            phrase = phrase[lead.end():]
+        words = phrase.split()
+        if len(words) >= 2 and not any(w.strip(".,'\u2019") in _NOT_NAME for w in words):
+            cands.append((1, a, a + len(phrase)))
+    chosen = []
+    for kind, a, b in sorted(cands):
+        if len(chosen) >= limit:
+            break
+        if all(b <= x or a >= y for x, y in chosen):
+            chosen.append((a, b))
+    out, pos = [], 0
+    for a, b in sorted(chosen):
+        out.append(esc(text[pos:a]) + "<strong>" + esc(text[a:b]) + "</strong>")
+        pos = b
+    out.append(esc(text[pos:]))
+    return "".join(out)
 
 def video_block(video):
     if not video:
@@ -106,7 +137,7 @@ def render(art, image, video, links, evidence):
     h = []
     h.append(f'<p class="lead">{esc(art["lead"])}</p>')
     h.append('<figure class="separator">'
-             f'<img src="{esc(image["url"])}" alt="{esc(image["alt"])}" width="1600" height="900" fetchpriority="high" decoding="async" />'
+             f'<img src="{esc(image["url"])}" alt="{esc(image["alt"])}" width="{int(image.get("w") or 1600)}" height="{int(image.get("h") or 900)}" fetchpriority="high" decoding="async" />'
              f'<figcaption>Image: {esc(image["credit"])}. Edited by YCY News.</figcaption></figure>')
     kps = clean_points(art.get("key_points"))
     if kps:
@@ -115,7 +146,7 @@ def render(art, image, video, links, evidence):
     for i, s in enumerate(art["sections"]):
         ids.append(f"s{i + 1}-" + (slugify(s["h2"], 40) or "section"))
     for i, s in enumerate(art["sections"]):
-        h.append(f'<h2 id="{ids[i]}">{esc(s["h2"])}</h2>' + "".join(f"<p>{esc(p)}</p>" for p in s["paras"]))
+        h.append(f'<h2 id="{ids[i]}">{esc(s["h2"])}</h2>' + "".join(f"<p>{emphasise(p)}</p>" for p in s["paras"]))
         if i == 0:
             h.append(video_block(video))
     if art["confirmed"] or art["claims"]:
@@ -129,7 +160,7 @@ def render(art, image, video, links, evidence):
             h.append("<h3>Still unknown</h3><ul>" + "".join(f"<li>{esc(x)}</li>" for x in art["unknowns"][:4]) + "</ul>")
     w = art.get("wiki")
     if w:
-        h.append(f'<h2>Background</h2><p>{esc(w["text"])} <em>(Background: Wikipedia)</em></p>')
+        h.append(f'<h2>Further context</h2><p>{esc(w["text"])} <em>(Background: Wikipedia)</em></p>')
     if art["faq"]:
         h.append("<h2>Frequently asked questions</h2>" +
                  "".join(f'<div class="faq-item"><h3>{esc(f["q"])}</h3><p>{esc(f["a"])}</p></div>' for f in art["faq"]))
