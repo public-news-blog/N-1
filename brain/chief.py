@@ -36,10 +36,10 @@ def decide(mem, clusters, force=False, skip_gate=False, dry=False):
     now = utcnow()
     quota = config.daily_quota(now.strftime("%Y-%m-%d"))
     done = mem.posts_today()
-    if not dry:                                   # the daily number is never exceeded, not even manually
+    if not dry and not force:                     # the daily limit applies to automatic runs only
         if done >= quota:
             return Decision(False, f"daily number {quota} reached", [])
-        if not force and done >= due_now(now):
+        if done >= due_now(now):
             return Decision(False, f"on schedule ({done}/{quota} today)", [])
     cands = candidates(mem, clusters)
     if not cands:
