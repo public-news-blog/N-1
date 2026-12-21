@@ -32,7 +32,6 @@ env:
   FAST_MODEL: ${{ vars.FAST_MODEL || 'qwen2.5:3b-instruct' }}
   WRITER_MODEL: ${{ vars.WRITER_MODEL || 'qwen2.5:7b-instruct' }}
   REVIEW_MODEL: ${{ vars.REVIEW_MODEL || 'llama3.2:3b' }}
-  MAX_POSTS_PER_DAY: ${{ vars.MAX_POSTS_PER_DAY || '10' }}
   MIN_SOURCES: ${{ vars.MIN_SOURCES || '3' }}
 
 jobs:
@@ -43,6 +42,8 @@ jobs:
       publish: ${{ steps.p.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -59,6 +60,8 @@ jobs:
     timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # latest memory, so the daily count is never exceeded
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -90,7 +93,7 @@ jobs:
 
       - name: Run the brain (retries with the next-best story if one fails)
         run: |
-          ARGS="--posts ${{ (github.event_name == 'workflow_dispatch' && inputs.posts) || '1' }}"
+          ARGS="--posts ${{ (github.event_name == 'workflow_dispatch' && inputs.posts) || '2' }}"
           if [ "${{ github.event_name == 'workflow_dispatch' && inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
           if [ "${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           for i in 1 2 3; do
