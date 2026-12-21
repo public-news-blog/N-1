@@ -19,12 +19,23 @@ WRITER_MODEL = os.getenv("WRITER_MODEL", "qwen2.5:7b-instruct")  # article write
 REVIEW_MODEL = os.getenv("REVIEW_MODEL", "llama3.2:3b")          # second AI family: reviews the writer's work
 COUNCIL_ROUNDS = _i("COUNCIL_ROUNDS", 3)                         # max repair rounds before a story is dropped
 
-MAX_POSTS_PER_DAY = _i("MAX_POSTS_PER_DAY", 10)
+# Posts per day. (from this date, posts per day) - counted in UTC. Before the first date: 3.
+SCHEDULE = [("2027-01-01", 3), ("2027-04-01", 5), ("2027-07-01", 10), ("2027-10-01", 15), ("2028-01-01", 20)]
+
+def daily_quota(day):
+    """day: 'YYYY-MM-DD'"""
+    n = SCHEDULE[0][1]
+    for start, k in SCHEDULE:
+        if day >= start:
+            n = k
+    return n
+
 MIN_SOURCES = _i("MIN_SOURCES", 3)       # a story must appear in this many different publishers
 MAX_AGE_HOURS = _i("MAX_AGE_HOURS", 36)
 
-# Only these five sections exist on the site (they must match the menu labels in the theme)
-CATEGORIES = ["World", "Politics", "Business", "Technology", "Sports"]
+# Site sections (they must match the menu labels in the theme)
+CATEGORIES = ["World", "Politics", "Business", "Technology", "Sports",
+              "Health", "AI", "Fact Check", "Entertainment", "Environment", "Education"]
 
 # (publisher, feed url, default category) - one publisher counts ONCE per story, however many feeds it has
 RSS_FEEDS = [
@@ -124,13 +135,24 @@ RSS_FEEDS += [
     ("NBC News", "http://feeds.nbcnews.com/nbcnews/public/politics", "Politics"),
 ]
 
-# Feeds are filed under one of the five sections. None = outside the site's scope, so that feed is skipped.
+RSS_FEEDS += [
+    ("TechCrunch", "https://techcrunch.com/category/artificial-intelligence/feed/", "AI"),
+    ("The Verge", "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", "AI"),
+    ("The Guardian", "https://www.theguardian.com/technology/artificialintelligenceai/rss", "AI"),
+    ("Full Fact", "https://fullfact.org/feed/all/", "Fact Check"),
+    ("Snopes", "https://www.snopes.com/feed/", "Fact Check"),
+    ("PolitiFact", "https://www.politifact.com/rss/all/", "Fact Check"),
+    ("The Guardian", "https://www.theguardian.com/education/rss", "Education"),
+    ("NPR", "https://feeds.npr.org/1013/rss.xml", "Education"),
+    ("BBC", "https://feeds.bbci.co.uk/news/education/rss.xml", "Education"),
+]
+
+# Other feed labels are filed under one of the sections. None = that feed is skipped.
 CATEGORY_MAP = {
     "Science": "Technology", "Security": "Technology", "Automotive": "Technology",
     "Economy": "Business", "Finance": "Business", "Markets": "Business", "Crypto": "Business", "Banking": "Business",
     "Real Estate": "Business", "Agriculture": "Business", "Energy": "Business",
-    "Health": "World", "Environment": "World", "Education": "World", "Weather": "World", "Fact Check": "World",
-    "Entertainment": None, "Movies": None, "Lifestyle": None, "Travel": None,
+    "Weather": "Environment", "Movies": "Entertainment", "Lifestyle": None, "Travel": None,
 }
 RSS_FEEDS = [(p_, u_, CATEGORY_MAP.get(c_, c_)) for p_, u_, c_ in RSS_FEEDS if CATEGORY_MAP.get(c_, c_) in CATEGORIES]
 
