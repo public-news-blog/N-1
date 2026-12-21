@@ -108,22 +108,41 @@
    ],
    "video": false,
    "ts": "2026-12-21T16:20:25+00:00"
+  },
+  {
+   "title": "OpenAI EIM1 virtual wedding incident",
+   "url": "https://ycynews.blogspot.com/2026/12/openai-eim1-virtual-wedding-incident.html",
+   "keywords": [
+    "openai",
+    "wedding",
+    "model",
+    "agent",
+    "goal",
+    "virtual"
+   ],
+   "category": "Technology",
+   "voice": "explainer",
+   "cluster": "787a540cce",
+   "style": "warm_documentary|framed",
+   "sources": [
+    "ABC News",
+    "BBC",
+    "BleepingComputer",
+    "DW",
+    "Euronews",
+    "France 24",
+    "NBC News",
+    "New York Times"
+   ],
+   "video": true,
+   "ts": "2026-12-21T21:52:27+00:00"
   }
  ],
  "failed": {
   "7a811bff55": 1797811252.7403295,
-  "83dc186caf": 1797788815.294576,
-  "d3b2428260": 1797789513.6014667,
   "e628cae8c4": 1797815205.910569,
   "e1c8b75f84": 1797813229.9801893,
-  "88209af9fd": 1797791482.2537775,
-  "a830097613": 1797792243.2198672,
   "3cecf67afe": 1797816423.4978504,
-  "402ca7ba94": 1797793415.9839287,
-  "dfcd0b37f9": 1797800890.3056266,
-  "23c7f13ac0": 1797801723.0786624,
-  "fbbaf84cee": 1797802253.856547,
-  "c632b83d04": 1797803063.8285358,
   "d0156a3fb0": 1797831050.2537904,
   "c248400361": 1797804440.1259491,
   "ed517d8266": 1797805172.7208068,
@@ -143,7 +162,8 @@
   "c1d61d5926": 1797866455.299055,
   "f09e733697": 1797867237.8244982,
   "a310e676dc": 1797868284.5784345,
-  "2ad320168a": 1797869222.9132757
+  "2ad320168a": 1797869222.9132757,
+  "e10e0250b3": 1797889502.1582038
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -204,7 +224,8 @@
   "b1d017f15c",
   "0fdaa0dbec",
   "42f1e49d7f",
-  "182f581ec7"
+  "182f581ec7",
+  "244829335d"
  ],
  "events": [
   {
@@ -321,8 +342,6 @@
   }
  ],
  "voices": [
-  "explainer",
-  "analytical",
   "qa",
   "wire",
   "narrative",
@@ -332,14 +351,15 @@
   "narrative",
   "explainer",
   "analytical",
-  "qa"
+  "qa",
+  "narrative",
+  "explainer"
  ],
  "stats": {
-  "runs": 16,
-  "posted": 4
+  "runs": 17,
+  "posted": 5
  },
  "styles": [
-  "sepia_soft|corner_cut",
   "faded_film|side_bar",
   "faded_film|framed",
   "cool_steel|full_bleed",
@@ -358,6 +378,7 @@
   "natural|blur_matte",
   "cool_steel|full_bleed",
   "mono_contrast|blur_matte",
-  "natural|corner_cut"
+  "natural|corner_cut",
+  "warm_documentary|framed"
  ]
 }
