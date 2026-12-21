@@ -1,0 +1,25 @@
+name: Apply Update
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move uploaded files into brain/
+        run: |
+          shopt -s nullglob
+          for f in brain__*.py; do
+            mv -f "$f" "brain/${f#brain__}"
+            echo "updated brain/${f#brain__}"
+          done
+          git config user.name "ycy-brain"
+          git config user.email "ycy-brain@users.noreply.github.com"
+          git add -A
+          git commit -m "update: apply uploaded brain files" || echo "nothing to commit"
+          git push
