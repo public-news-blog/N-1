@@ -27,6 +27,34 @@
    ],
    "video": true,
    "ts": "2026-12-21T03:59:44+00:00"
+  },
+  {
+   "title": "Israeli Protests Against New Government",
+   "url": "https://ycynews.blogspot.com/2026/12/israeli-protests-against-new-government.html",
+   "keywords": [
+    "protest",
+    "eisenkot",
+    "violent",
+    "minister",
+    "prime",
+    "tel"
+   ],
+   "category": "Politics",
+   "voice": "narrative",
+   "cluster": "ae7e12b328",
+   "style": "cool_steel|full_bleed",
+   "sources": [
+    "ABC News",
+    "DW",
+    "Euronews",
+    "NPR",
+    "New York Times",
+    "SCMP",
+    "Straits Times",
+    "The Guardian"
+   ],
+   "video": true,
+   "ts": "2026-12-21T06:12:57+00:00"
   }
  ],
  "failed": {
@@ -43,7 +71,7 @@
   "23c7f13ac0": 1797801723.0786624,
   "fbbaf84cee": 1797802253.856547,
   "c632b83d04": 1797803063.8285358,
-  "d0156a3fb0": 1797803758.562651,
+  "d0156a3fb0": 1797831050.2537904,
   "c248400361": 1797804440.1259491,
   "ed517d8266": 1797805172.7208068,
   "3d06836b98": 1797805933.08633,
@@ -55,7 +83,9 @@
   "42843e7490": 1797815801.192282,
   "295f853623": 1797823012.0336637,
   "ab20555e4d": 1797823690.0543246,
-  "de55a95c0a": 1797824276.2278223
+  "de55a95c0a": 1797824276.2278223,
+  "514b8b7491": 1797831895.73879,
+  "ae6f7d090f": 1797832725.1146078
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -113,7 +143,8 @@
   "a9c1f2d6a1",
   "492b3fe92f",
   "3535b7a3c2",
-  "b1d017f15c"
+  "b1d017f15c",
+  "0fdaa0dbec"
  ],
  "events": [
   {
@@ -230,10 +261,6 @@
   }
  ],
  "voices": [
-  "qa",
-  "explainer",
-  "analytical",
-  "wire",
   "narrative",
   "qa",
   "explainer",
@@ -241,14 +268,17 @@
   "wire",
   "qa",
   "narrative",
-  "explainer"
+  "explainer",
+  "analytical",
+  "qa",
+  "wire",
+  "narrative"
  ],
  "stats": {
-  "runs": 11,
-  "posted": 1
+  "runs": 13,
+  "posted": 2
  },
  "styles": [
-  "vivid_magazine|bottom_fade",
   "cinematic|side_bar",
   "natural|blur_matte",
   "sepia_soft|corner_cut",
@@ -267,6 +297,7 @@
   "noir_blue|blur_matte",
   "sepia_soft|corner_cut",
   "noir_blue|bottom_fade",
-  "natural|blur_matte"
+  "natural|blur_matte",
+  "cool_steel|full_bleed"
  ]
 }
