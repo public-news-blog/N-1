@@ -1,14 +1,14 @@
 {
  "posts": [],
  "failed": {
-  "7a811bff55": 1797788240.3706813,
+  "7a811bff55": 1797811252.7403295,
   "83dc186caf": 1797788815.294576,
   "d3b2428260": 1797789513.6014667,
-  "e628cae8c4": 1797790090.8337183,
-  "e1c8b75f84": 1797790818.3228645,
+  "e628cae8c4": 1797815205.910569,
+  "e1c8b75f84": 1797813229.9801893,
   "88209af9fd": 1797791482.2537775,
   "a830097613": 1797792243.2198672,
-  "3cecf67afe": 1797792779.957142,
+  "3cecf67afe": 1797816423.4978504,
   "402ca7ba94": 1797793415.9839287,
   "dfcd0b37f9": 1797800890.3056266,
   "23c7f13ac0": 1797801723.0786624,
@@ -18,7 +18,12 @@
   "c248400361": 1797804440.1259491,
   "ed517d8266": 1797805172.7208068,
   "3d06836b98": 1797805933.08633,
-  "94ffc9ad89": 1797806616.53732
+  "94ffc9ad89": 1797806616.53732,
+  "bdec5e23b0": 1797811866.2906454,
+  "8676f433f0": 1797812580.5462897,
+  "e62cfb047b": 1797813853.5943718,
+  "ec81968e08": 1797814450.6957564,
+  "42843e7490": 1797815801.192282
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -64,7 +69,15 @@
   "c6993c67ec",
   "78f894d7a7",
   "9ec1f117c1",
-  "ce689500b4"
+  "ce689500b4",
+  "41cee20f3d",
+  "eeb3e657b6",
+  "4a5d29de78",
+  "09147c5c41",
+  "b7a838e95d",
+  "4c0b7d6980",
+  "5479e40e0d",
+  "7048a4eecc"
  ],
  "events": [
   {
@@ -134,31 +147,59 @@
   {
    "t": "2026-12-20T22:43:36+00:00",
    "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
+  },
+  {
+   "t": "2026-12-21T00:00:52+00:00",
+   "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
+  },
+  {
+   "t": "2026-12-21T00:11:06+00:00",
+   "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
+  },
+  {
+   "t": "2026-12-21T00:23:00+00:00",
+   "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
+  },
+  {
+   "t": "2026-12-21T00:33:49+00:00",
+   "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
+  },
+  {
+   "t": "2026-12-21T00:54:10+00:00",
+   "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
+  },
+  {
+   "t": "2026-12-21T01:06:45+00:00",
+   "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
+  },
+  {
+   "t": "2026-12-21T01:16:41+00:00",
+   "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
+  },
+  {
+   "t": "2026-12-21T01:27:03+00:00",
+   "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
   }
  ],
  "voices": [
   "qa",
+  "wire",
   "analytical",
+  "narrative",
+  "qa",
   "explainer",
+  "analytical",
   "wire",
   "narrative",
   "qa",
   "explainer",
-  "analytical",
-  "narrative",
-  "qa",
-  "wire",
   "analytical"
  ],
  "stats": {
-  "runs": 6,
+  "runs": 9,
   "posted": 0
  },
  "styles": [
-  "vivid_magazine|full_bleed",
-  "noir_blue|blur_matte",
-  "cool_steel|bottom_fade",
-  "faded_film|framed",
   "cool_steel|blur_matte",
   "cool_steel|side_bar",
   "natural|full_bleed",
@@ -171,6 +212,13 @@
   "faded_film|framed",
   "cool_steel|full_bleed",
   "duotone_teal|full_bleed",
-  "faded_film|corner_cut"
+  "faded_film|corner_cut",
+  "sepia_soft|framed",
+  "vivid_magazine|corner_cut",
+  "natural|framed",
+  "cool_steel|corner_cut",
+  "natural|full_bleed",
+  "faded_film|framed",
+  "cinematic|blur_matte"
  ]
 }
