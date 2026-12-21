@@ -1,5 +1,34 @@
 {
- "posts": [],
+ "posts": [
+  {
+   "title": "Hezbollah Protest Shooting: What It Means",
+   "url": "https://ycynews.blogspot.com/2026/12/hezbollah-protest-shooting-what-it-means.html",
+   "keywords": [
+    "hezbollah",
+    "beirut",
+    "rally",
+    "anti-government",
+    "protest",
+    "lebanon"
+   ],
+   "category": "Politics",
+   "voice": "explainer",
+   "cluster": "8ccfe71b67",
+   "style": "natural|blur_matte",
+   "sources": [
+    "Al Jazeera",
+    "DW",
+    "France 24",
+    "Hindustan Times",
+    "Japan Times",
+    "SCMP",
+    "Straits Times",
+    "The Guardian"
+   ],
+   "video": true,
+   "ts": "2026-12-21T03:59:44+00:00"
+  }
+ ],
  "failed": {
   "7a811bff55": 1797811252.7403295,
   "83dc186caf": 1797788815.294576,
@@ -83,7 +112,8 @@
   "7048a4eecc",
   "a9c1f2d6a1",
   "492b3fe92f",
-  "3535b7a3c2"
+  "3535b7a3c2",
+  "b1d017f15c"
  ],
  "events": [
   {
@@ -200,7 +230,6 @@
   }
  ],
  "voices": [
-  "narrative",
   "qa",
   "explainer",
   "analytical",
@@ -211,14 +240,14 @@
   "analytical",
   "wire",
   "qa",
-  "narrative"
+  "narrative",
+  "explainer"
  ],
  "stats": {
-  "runs": 10,
-  "posted": 0
+  "runs": 11,
+  "posted": 1
  },
  "styles": [
-  "natural|bottom_fade",
   "vivid_magazine|bottom_fade",
   "cinematic|side_bar",
   "natural|blur_matte",
@@ -237,6 +266,7 @@
   "cinematic|blur_matte",
   "noir_blue|blur_matte",
   "sepia_soft|corner_cut",
-  "noir_blue|bottom_fade"
+  "noir_blue|bottom_fade",
+  "natural|blur_matte"
  ]
 }
