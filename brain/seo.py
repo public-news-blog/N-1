@@ -1,4 +1,4 @@
-"""NEURON 11 - SEO Architect: builds theme-compatible HTML, internal/external links, video schema, labels."""
+"""NEURON 11 - SEO Architect: builds theme-compatible HTML, internal links only (no outbound links), video schema, labels."""
 import html, json, os, re, datetime as dt
 from . import config, gitio
 from .util import tokens, clip, slugify, log
@@ -21,11 +21,20 @@ def pick_internal_links(posts, art, n=3):
 
 def labels_for(art, video):
     labs = [art["category"]]
-    if video and "Video Explainers" in config.CATEGORIES:
-        labs.append("Video Explainers")
     if art["post_type"] == "explainer":
         labs.append("Explainer")
     return labs[:4]
+
+def clean_points(kp):
+    """Key points as a clean list: accepts a list or a plain text block, drops empty/one-letter junk."""
+    if isinstance(kp, str):
+        kp = re.split(r"[\r\n]+|\s+[-\u2022*]\s+", kp)
+    out = []
+    for k in kp or []:
+        k = re.sub(r"^[\s\-\u2022*\d.)]+", "", str(k)).strip()
+        if len(k) >= 12:
+            out.append(k)
+    return out[:5]
 
 def video_block(video):
     if not video:
@@ -33,7 +42,7 @@ def video_block(video):
     return (f'<h2>Watch: {esc(clip(video["title"], 80))}</h2>'
             f'<iframe src="https://www.youtube-nocookie.com/embed/{video["id"]}" title="{esc(video["title"])}" width="560" height="315" '
             f'loading="lazy" allowfullscreen="allowfullscreen" frameborder="0"></iframe>'
-            f'<p><small>Video: {esc(video["channel"])} on <a href="{esc(video["url"])}" rel="noopener" target="_blank">YouTube</a>. '
+            f'<p><small>Video: {esc(video["channel"])} (YouTube). '
             f'Embedded from the official player; all rights belong to the channel.</small></p>')
 
 def video_schema(video):
@@ -98,11 +107,10 @@ def render(art, image, video, links, evidence):
     h.append(f'<p class="lead">{esc(art["lead"])}</p>')
     h.append('<figure class="separator">'
              f'<img src="{esc(image["url"])}" alt="{esc(image["alt"])}" width="1600" height="900" fetchpriority="high" decoding="async" />'
-             f'<figcaption>Image: {esc(image["credit"])}'
-             + (f' (<a href="{esc(image["page"])}" rel="noopener" target="_blank">source</a>)' if image.get("page") else "")
-             + '. Edited by YCY News.</figcaption></figure>')
-    if art["key_points"]:
-        h.append('<div class="key-points"><h2>Key points</h2><ul>' + "".join(f"<li>{esc(k)}</li>" for k in art["key_points"]) + "</ul></div>")
+             f'<figcaption>Image: {esc(image["credit"])}. Edited by YCY News.</figcaption></figure>')
+    kps = clean_points(art.get("key_points"))
+    if kps:
+        h.append('<div class="key-points"><h2>Key points</h2><ul>' + "".join(f"<li>{esc(k)}</li>" for k in kps) + "</ul></div>")
     ids = []
     for i, s in enumerate(art["sections"]):
         ids.append(f"s{i + 1}-" + (slugify(s["h2"], 40) or "section"))
@@ -121,14 +129,14 @@ def render(art, image, video, links, evidence):
             h.append("<h3>Still unknown</h3><ul>" + "".join(f"<li>{esc(x)}</li>" for x in art["unknowns"][:4]) + "</ul>")
     w = art.get("wiki")
     if w:
-        h.append(f'<h2>Background</h2><p>{esc(w["text"])} <a href="{esc(w["url"])}" rel="noopener" target="_blank">Read more on Wikipedia</a>.</p>')
+        h.append(f'<h2>Background</h2><p>{esc(w["text"])} <em>(Background: Wikipedia)</em></p>')
     if art["faq"]:
         h.append("<h2>Frequently asked questions</h2>" +
                  "".join(f'<div class="faq-item"><h3>{esc(f["q"])}</h3><p>{esc(f["a"])}</p></div>' for f in art["faq"]))
     if links:
         h.append("<h2>Related reading on YCY News</h2><ul>" +
                  "".join(f'<li><a href="{esc(l["url"])}">{esc(l["title"])}</a></li>' for l in links) + "</ul>")
-    src = "".join(f'<li><a href="{esc(e["url"])}" rel="noopener" target="_blank">{esc(e["publisher"])}: {esc(clip(e["title"], 110))}</a></li>' for e in evidence)
+    src = "".join(f'<li>{esc(e["publisher"])}: {esc(clip(e["title"], 110))}</li>' for e in evidence)
     h.append(f'<div class="sources"><h2>Sources</h2><ul>{src}</ul>'
              '<p>This report was compiled from the outlets above, written with AI assistance, and checked automatically against those sources. '
              'Figures and quotes that could not be matched to a source were removed. See our <a href="/p/editorial-policy.html">editorial policy</a>.</p></div>')
