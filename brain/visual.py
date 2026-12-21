@@ -89,12 +89,8 @@ def collect_candidates(cluster, mem):
     used = set(mem.d["used_images"])
     urls = []
     for it in sorted(cluster.items, key=lambda i: -i.ts):
-        if it.kind == "rss" and it.image and it.image not in urls:
-            urls.append((it.image, it.publisher, it.link))
-    for it in sorted([i for i in cluster.items if i.kind == "rss"], key=lambda i: -i.ts)[:6]:
-        u = _og_image(it.link)
-        if u and all(u != x[0] for x in urls):
-            urls.append((u, it.publisher, it.link))
+        if it.kind == "rss" and it.image and all(it.image != x[0] for x in urls):
+            urls.append((it.image, it.publisher, ""))
     best = None
     for u, pub, link in urls[:12]:
         if sha(u) in used:
