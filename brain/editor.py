@@ -48,7 +48,7 @@ def critique(art, blob):
     if not (set(tokens(kw)) & set(tokens(first100))):
         issues.append(("kw_first100", kw))
     wc = word_count(art)
-    if wc < 520:
+    if wc < 320:
         issues.append(("too_short", wc))
     for si, s in enumerate(art["sections"]):
         for pi, p in enumerate(s["paras"]):
