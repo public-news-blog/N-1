@@ -77,7 +77,7 @@ class Cortex:
         final = [c for c, _ in editor.critique(art, blob) if c in ("title_missing", "title_long", "ungrounded")]
         if final:
             art = editor.heal(art, editor.critique(art, blob), blob, facts)
-        if editor.word_count(art) < 380 or len(art["sections"]) < 2 or not art["title"]:
+        if editor.word_count(art) < 250 or len(art["sections"]) < 2 or not art["title"]:
             raise Abort(f"article too weak ({editor.word_count(art)} words)")
 
         # ---- visuals
@@ -139,7 +139,7 @@ class Cortex:
         clusters = self.sense()
         tried, done = set(), 0
         for _ in range(max(1, posts)):
-            dec = chief.decide(self.mem, [c for c in clusters if c.id not in tried], force=force, skip_gate=skip_gate)
+            dec = chief.decide(self.mem, [c for c in clusters if c.id not in tried], force=force, skip_gate=skip_gate, dry=self.dry)
             if not dec.publish:
                 log("chief:", dec.reason)
                 break
