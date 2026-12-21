@@ -14,7 +14,8 @@ BRANCH = os.getenv("GITHUB_REF_NAME", "main") or "main"
 OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434")
 FAST_MODEL = os.getenv("FAST_MODEL", "qwen2.5:3b-instruct")      # scout/analyst/critic/art-director
 WRITER_MODEL = os.getenv("WRITER_MODEL", "qwen2.5:7b-instruct")  # article writer
-
+REVIEW_MODEL = os.getenv("REVIEW_MODEL", "llama3.2:3b")
+COUNCIL_ROUNDS = _i("COUNCIL_ROUNDS", 3)
 MAX_POSTS_PER_DAY = _i("MAX_POSTS_PER_DAY", 10)
 MIN_SOURCES = _i("MIN_SOURCES", 3)       # a story must appear in this many different publishers
 MAX_AGE_HOURS = _i("MAX_AGE_HOURS", 36)
