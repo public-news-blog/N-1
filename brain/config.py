@@ -8,23 +8,23 @@ def _i(k, d):
         return d
 
 SITE_NAME = "YCY News"
+SITE_URL = os.getenv("SITE_URL", "")      # your blog address, e.g. https://yourblog.blogspot.com (no trailing slash)
+LOGO_URL = os.getenv("LOGO_URL", "")      # optional: direct link to your logo image
 REPO = os.getenv("GITHUB_REPOSITORY", "")
 BRANCH = os.getenv("GITHUB_REF_NAME", "main") or "main"
 
 OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434")
 FAST_MODEL = os.getenv("FAST_MODEL", "qwen2.5:3b-instruct")      # scout/analyst/critic/art-director
 WRITER_MODEL = os.getenv("WRITER_MODEL", "qwen2.5:7b-instruct")  # article writer
-REVIEW_MODEL = os.getenv("REVIEW_MODEL", "llama3.2:3b")
-COUNCIL_ROUNDS = _i("COUNCIL_ROUNDS", 3)
+REVIEW_MODEL = os.getenv("REVIEW_MODEL", "llama3.2:3b")          # second AI family: reviews the writer's work
+COUNCIL_ROUNDS = _i("COUNCIL_ROUNDS", 3)                         # max repair rounds before a story is dropped
+
 MAX_POSTS_PER_DAY = _i("MAX_POSTS_PER_DAY", 10)
 MIN_SOURCES = _i("MIN_SOURCES", 3)       # a story must appear in this many different publishers
 MAX_AGE_HOURS = _i("MAX_AGE_HOURS", 36)
 
-# Must match the label list inside your theme (ycy-news-theme-v12.xml)
-CATEGORIES = ["World", "Politics", "Business", "Economy", "Finance", "Markets", "Crypto", "Technology",
-              "Science", "Health", "Sports", "Entertainment", "Movies", "Environment", "Energy",
-              "Security", "Education", "Automotive", "Travel", "Lifestyle", "Real Estate",
-              "Agriculture", "Banking", "Weather", "Fact Check", "Video Explainers"]
+# Only these five sections exist on the site (they must match the menu labels in the theme)
+CATEGORIES = ["World", "Politics", "Business", "Technology", "Sports"]
 
 # (publisher, feed url, default category) - one publisher counts ONCE per story, however many feeds it has
 RSS_FEEDS = [
@@ -117,6 +117,22 @@ RSS_FEEDS = [
     ("The Hacker News", "https://feeds.feedburner.com/TheHackersNews", "Security"),
     ("Inside Higher Ed", "https://www.insidehighered.com/rss.xml", "Education"),
 ]
+
+RSS_FEEDS += [
+    ("The Guardian", "https://www.theguardian.com/politics/rss", "Politics"),
+    ("The Hill", "https://thehill.com/feed/", "Politics"),
+    ("NBC News", "http://feeds.nbcnews.com/nbcnews/public/politics", "Politics"),
+]
+
+# Feeds are filed under one of the five sections. None = outside the site's scope, so that feed is skipped.
+CATEGORY_MAP = {
+    "Science": "Technology", "Security": "Technology", "Automotive": "Technology",
+    "Economy": "Business", "Finance": "Business", "Markets": "Business", "Crypto": "Business", "Banking": "Business",
+    "Real Estate": "Business", "Agriculture": "Business", "Energy": "Business",
+    "Health": "World", "Environment": "World", "Education": "World", "Weather": "World", "Fact Check": "World",
+    "Entertainment": None, "Movies": None, "Lifestyle": None, "Travel": None,
+}
+RSS_FEEDS = [(p_, u_, CATEGORY_MAP.get(c_, c_)) for p_, u_, c_ in RSS_FEEDS if CATEGORY_MAP.get(c_, c_) in CATEGORIES]
 
 # YouTube channels by @handle. Channel IDs are resolved automatically and cached in data/memory.json.
 YOUTUBE_CHANNELS = [
