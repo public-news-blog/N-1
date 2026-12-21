@@ -124,7 +124,7 @@ SECTION BRIEF: {brief}
 
 {_facts_text(facts)}
 
-Rules: exactly 3 SHORT paragraphs of 2 to 3 sentences each (about {words} words in total). Use only the facts above. Attribute claims. Plain text only: no headings, no bullets, no markdown, no quotation marks unless quoting a fact exactly. Separate paragraphs with a blank line."""
+Rules: 1 to 3 SHORT paragraphs of 2 to 3 sentences each (at most {words} words in total; write less if the facts are thin, never pad). Use only the facts above. Attribute claims. Plain text only: no headings, no bullets, no markdown, no quotation marks unless quoting a fact exactly. Separate paragraphs with a blank line."""
     out = llm.chat(prompt, SYSTEM, model or config.WRITER_MODEL, temperature=0.75, max_tokens=520)
     ps = _paras(out)
     if not ps:
