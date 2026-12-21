@@ -6,6 +6,8 @@ from . import config
 from .util import tokens, log
 
 CAT_WORDS = {
+    "AI": "openai chatgpt anthropic gemini chatbot artificial intelligence llm deepmind copilot",
+    "Fact Check": "false fake misleading debunked hoax fact-check",
     "Sports": "match league cup goal coach player nba nfl fifa premier club tournament championship olympic cricket tennis golf formula",
     "Technology": "ai openai apple google microsoft nvidia chip software app iphone android startup robot tech cloud meta tesla",
     "Business": "company shares ceo merger earnings revenue profit tariff trade layoffs retail",
