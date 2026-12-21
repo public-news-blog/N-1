@@ -71,7 +71,7 @@ class Cortex:
                 break
             art = self.fire("healer", editor.heal, art, issues, blob, facts, fallback=lambda: art) or art
         art = self.fire("peer-review", editor.peer_review, art, facts, fallback=lambda: art) or art
-                art, agreed = council.deliberate(art, blob, facts)       # every AI desk must approve
+        art, agreed = council.deliberate(art, blob, facts)       # every AI desk must approve
         if not agreed:
             raise Abort("the AI council did not reach unanimous approval")
         final = [c for c, _ in editor.critique(art, blob) if c in ("title_missing", "title_long", "ungrounded")]
