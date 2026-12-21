@@ -7,6 +7,17 @@ from . import config, llm
 from .util import http_get, log, slugify, sha, utcnow, domain_of
 
 W, H = 1600, 900
+
+def _set_canvas(width):
+    """16:9 canvas. Big photos get 1600 px; smaller ones 1280 or 1200 px (still wide enough for Google Discover)
+    so a photo is never blown up far beyond its real resolution - that is what made pictures look blurry."""
+    global W, H
+    W = int(width)
+    H = W * 9 // 16
+
+def _canvas_for(img):
+    w = img.width
+    return 1600 if w >= 1500 else 1280 if w >= 1100 else 1200
 GRADES = {
     "natural": dict(c=1.04, s=1.05),
     "cinematic": dict(c=1.15, s=0.95, b=0.98, sh=(-0.06, 0.02, 0.08), hi=(0.07, 0.03, -0.06)),
@@ -22,10 +33,11 @@ GRADES = {
     "sepia_soft": dict(duo=((35, 22, 12), (246, 228, 194)), c=1.05),
     "matte": dict(c=0.95, s=0.95, fade=0.06),
 }
-SOBER = ["natural", "cinematic", "mono_contrast", "cool_steel", "noir_blue", "faded_film", "matte", "warm_documentary"]
+SOBER = ["natural", "cinematic", "mono_contrast", "cool_steel", "warm_documentary"]
 LAYOUTS = ["full_bleed", "bottom_fade", "framed", "side_bar", "corner_cut", "blur_matte"]
 CROPS = ["smart", "center", "thirds_left", "thirds_right", "top_bias"]
-EFFECTS = ["vignette", "grain", "glow", "sharpen", "light_leak"]
+EFFECTS = ["vignette", "sharpen"]
+CLEAN = ["natural", "cinematic", "warm_documentary", "cool_steel", "vivid_magazine", "mono_contrast"]
 ACCENTS = {"red": (200, 16, 46), "amber": (245, 158, 11), "teal": (13, 148, 136), "white": (245, 245, 245), "blue": (37, 99, 235)}
 TAGS = ["chip_top", "chip_bottom", "none"]
 GRIM = re.compile(r"\b(kill|dead|death|dies|died|attack|war|shoot|crash|disaster|earthquake|flood|bomb|massacre|victim|tragedy|fire)", re.I)
@@ -64,6 +76,14 @@ def _sharpness(im):
     lap = g[1:-1, 1:-1] * 4 - g[:-2, 1:-1] - g[2:, 1:-1] - g[1:-1, :-2] - g[1:-1, 2:]
     return float(lap.var())
 
+def _bigger(url):
+    """BBC serves the same photo in several widths: ask for the largest one first."""
+    if "ichef.bbci.co.uk" in url:
+        big = re.sub(r"/(?:\d{3,4})/", "/976/", url, count=1)
+        if big != url:
+            return [big, url]
+    return [url]
+
 def collect_candidates(cluster, mem):
     """Best usable photo among all feeds of the story. Returns dict or None."""
     used = set(mem.d["used_images"])
@@ -71,21 +91,26 @@ def collect_candidates(cluster, mem):
     for it in sorted(cluster.items, key=lambda i: -i.ts):
         if it.kind == "rss" and it.image and it.image not in urls:
             urls.append((it.image, it.publisher, it.link))
-    for it in sorted([i for i in cluster.items if i.kind == "rss"], key=lambda i: -i.ts)[:4]:
+    for it in sorted([i for i in cluster.items if i.kind == "rss"], key=lambda i: -i.ts)[:6]:
         u = _og_image(it.link)
         if u and all(u != x[0] for x in urls):
             urls.append((u, it.publisher, it.link))
     best = None
-    for u, pub, link in urls[:10]:
+    for u, pub, link in urls[:12]:
         if sha(u) in used:
             continue
-        im = _download(u)
+        im = None
+        for cu in _bigger(u):
+            im = _download(cu)
+            if im:
+                break
         if not im or im.width < 640 or im.height < 360:
             continue
         ar = im.width / im.height
         if ar < 0.8 or ar > 3.2:
             continue
-        score = min(im.width, 2400) * min(im.height, 1400) / 1e6 + min(_sharpness(im), 400) / 40
+        # resolution matters most: a sharp 1200 px photo beats a soft 2000 px one, and anything under 900 px is a last resort
+        score = min(im.width, 2000) * min(im.height, 1200) / 1e6 * 1.5 + min(_sharpness(im), 400) / 40 + (4 if im.width >= 1000 else 0) + (2 if im.width >= 1400 else 0)
         if not best or score > best["score"]:
             best = {"img": im, "score": score, "url": u, "credit": f"{pub}", "page": link}
     if best:
@@ -118,8 +143,8 @@ def _stats(im):
 def random_recipe(recent_sigs, grim=False):
     rnd = random.SystemRandom()
     for _ in range(20):
-        r = {"grade": rnd.choice(SOBER if grim else list(GRADES)), "layout": rnd.choice(LAYOUTS), "crop": rnd.choice(CROPS),
-             "effects": rnd.sample([e for e in EFFECTS if not (grim and e in ("glow", "light_leak"))], rnd.randint(1, 3)),
+        r = {"grade": rnd.choice(SOBER if grim else CLEAN), "layout": rnd.choice(LAYOUTS), "crop": rnd.choice(CROPS),
+             "effects": rnd.sample(EFFECTS, rnd.randint(1, len(EFFECTS))),
              "intensity": round(rnd.uniform(0.55, 1.0), 2), "accent": rnd.choice(list(ACCENTS)), "tag": rnd.choice(TAGS),
              "mark": rnd.random() < 0.6, "frame_tone": rnd.choice(["dark", "light"])}
         if f"{r['grade']}|{r['layout']}" not in recent_sigs:
@@ -131,12 +156,12 @@ def sanitize(r, recent_sigs, grim):
     if not isinstance(r, dict):
         return d
     out = dict(d)
-    if r.get("grade") in GRADES and not (grim and r["grade"] not in SOBER):
+    if r.get("grade") in CLEAN and not (grim and r["grade"] not in SOBER):
         out["grade"] = r["grade"]
     if r.get("layout") in LAYOUTS: out["layout"] = r["layout"]
     if r.get("crop") in CROPS: out["crop"] = r["crop"]
     if isinstance(r.get("effects"), list):
-        fx = [e for e in r["effects"] if e in EFFECTS and not (grim and e in ("glow", "light_leak"))][:3]
+        fx = [e for e in r["effects"] if e in EFFECTS][:2]
         out["effects"] = fx
     try:
         out["intensity"] = min(1.0, max(0.4, float(r.get("intensity", out["intensity"]))))
@@ -162,10 +187,10 @@ Recently used looks (do NOT repeat these grade|layout pairs): {recent}
 {"The story is tragic or serious: choose sober, restrained treatments only." if grim else "Be creative; pick what fits the mood."}
 
 Allowed values:
-grade: {list(GRADES)}
+grade: {CLEAN}
 layout: {LAYOUTS}
 crop: {CROPS}
-effects: any 1-3 of {EFFECTS}
+effects: any 1-2 of {EFFECTS}
 intensity: number 0.4-1.0
 accent: {list(ACCENTS)}
 tag: {TAGS}
@@ -298,8 +323,11 @@ def _tag(im, r, category, accent):
 
 def render(img, r, category, seed=None):
     rnd = random.Random(seed)
+    _set_canvas(_canvas_for(img))
     small_source = img.width < W * 0.55 or img.height < H * 0.55
     base = _matte(img) if (r["layout"] == "blur_matte" or small_source) else _crop(img, r["crop"])
+    if not (r["layout"] == "blur_matte" or small_source):
+        base = base.filter(ImageFilter.UnsharpMask(radius=1.4, percent=65, threshold=2))   # restores the edge crispness lost when resizing
     a = np.asarray(base, dtype=np.float32) / 255
     a = _grade(a, GRADES[r["grade"]], r["intensity"])
     for fx in r["effects"]:
@@ -311,6 +339,7 @@ def render(img, r, category, seed=None):
     return im.convert("RGB")
 
 def brand_card(keyword, category, rnd=None):
+    _set_canvas(1600)
     rnd = rnd or random.Random()
     pals = [((14, 18, 24), (200, 16, 46)), ((10, 25, 47), (37, 99, 235)), ((20, 30, 28), (13, 148, 136)), ((30, 20, 10), (245, 158, 11)), ((25, 12, 40), (168, 85, 247))]
     c1, c2 = rnd.choice(pals)
@@ -347,9 +376,9 @@ def save(im, keyword, outdir="site_images"):
     os.makedirs(folder, exist_ok=True)
     name = f"{slugify(keyword, 48)}-{now.strftime('%d%H%M')}-{sha(keyword + str(now), 5)}.jpg"
     path = os.path.join(folder, name)
-    for q in (86, 80, 74, 68):
+    for q in (90, 87, 84, 80, 76):
         im.save(path, "JPEG", quality=q, optimize=True, progressive=True)
-        if os.path.getsize(path) < 330_000:
+        if os.path.getsize(path) < 460_000:
             break
     return path
 
