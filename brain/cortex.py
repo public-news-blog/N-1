@@ -1,6 +1,6 @@
 """THE BRAIN: wires all neurons together. Every neuron is isolated - if one fails, a fallback neuron takes over."""
 import os, time, json, random, traceback
-from . import config, llm, scout, trend, chief, research, writer, editor, visual, video, seo, council, gitio
+from . import config, llm, scout, trend, chief, research, writer, editor, council, visual, video, seo, gitio
 from .blogger import Blogger, AuthError
 from .util import log, LOG, sha, utcnow, slugify
 
@@ -102,7 +102,7 @@ class Cortex:
         else:
             sha_ = gitio.push([path], f"image: {art['keyword'][:50]}")
             url = gitio.pick_live(*gitio.image_urls(path, sha_))
-        image = {"url": url, "alt": art["image_alt"], "credit": credit, "page": page}
+        image = {"url": url, "alt": art["image_alt"], "credit": credit, "page": page, "w": im.width, "h": im.height}
 
         vid = self.fire("video-scout", video.pick, cluster, art["keyword"])
         posts = []
