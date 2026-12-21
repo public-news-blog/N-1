@@ -68,9 +68,9 @@ def _one_rss(cfg):
         return out
     for e in d.entries[:40]:
         t = _clean(e.get("title", ""))
-        if len(t) < 15 or not e.get("link"):
+        if len(t) < 15:
             continue
-        out.append(Item(t, e["link"], _clean(e.get("summary", ""))[:600], _ts(e), pub, "rss", cat, _image(e)))
+        out.append(Item(t, "", _clean(e.get("summary", ""))[:600], _ts(e), pub, "rss", cat, _image(e)))
     return out
 
 def scout_rss():
@@ -82,8 +82,9 @@ def scout_rss():
     items = [i for i in items if i.ts >= cutoff and i.ts <= time.time() + 3600]
     seen, uniq = set(), []
     for i in items:
-        if i.link not in seen:
-            seen.add(i.link)
+        key = (i.publisher, i.title.lower())
+        if key not in seen:
+            seen.add(key)
             uniq.append(i)
     log(f"scout: {len(uniq)} fresh rss items from {len(set(i.publisher for i in uniq))} publishers")
     return uniq
