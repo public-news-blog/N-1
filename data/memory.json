@@ -83,6 +83,31 @@
    ],
    "video": true,
    "ts": "2026-12-21T10:00:38+00:00"
+  },
+  {
+   "title": "Melania Trump Epstein Files",
+   "url": "https://ycynews.blogspot.com/2026/12/melania-trump-epstein-files.html",
+   "keywords": [
+    "massie",
+    "epstein",
+    "melania",
+    "file",
+    "thoma",
+    "trump"
+   ],
+   "category": "Politics",
+   "voice": "qa",
+   "cluster": "8676f433f0",
+   "style": "natural|corner_cut",
+   "sources": [
+    "Hindustan Times",
+    "NBC News",
+    "NPR",
+    "The Hill",
+    "The Independent"
+   ],
+   "video": false,
+   "ts": "2026-12-21T16:20:25+00:00"
   }
  ],
  "failed": {
@@ -114,7 +139,11 @@
   "de55a95c0a": 1797824276.2278223,
   "514b8b7491": 1797831895.73879,
   "ae6f7d090f": 1797832725.1146078,
-  "787a540cce": 1797845653.8929074
+  "787a540cce": 1797845653.8929074,
+  "c1d61d5926": 1797866455.299055,
+  "f09e733697": 1797867237.8244982,
+  "a310e676dc": 1797868284.5784345,
+  "2ad320168a": 1797869222.9132757
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -174,7 +203,8 @@
   "3535b7a3c2",
   "b1d017f15c",
   "0fdaa0dbec",
-  "42f1e49d7f"
+  "42f1e49d7f",
+  "182f581ec7"
  ],
  "events": [
   {
@@ -293,23 +323,22 @@
  "voices": [
   "explainer",
   "analytical",
-  "wire",
   "qa",
+  "wire",
   "narrative",
   "explainer",
   "analytical",
   "qa",
-  "wire",
   "narrative",
   "explainer",
-  "analytical"
+  "analytical",
+  "qa"
  ],
  "stats": {
-  "runs": 14,
-  "posted": 3
+  "runs": 16,
+  "posted": 4
  },
  "styles": [
-  "natural|blur_matte",
   "sepia_soft|corner_cut",
   "faded_film|side_bar",
   "faded_film|framed",
@@ -328,6 +357,7 @@
   "noir_blue|bottom_fade",
   "natural|blur_matte",
   "cool_steel|full_bleed",
-  "mono_contrast|blur_matte"
+  "mono_contrast|blur_matte",
+  "natural|corner_cut"
  ]
 }
