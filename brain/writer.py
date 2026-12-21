@@ -1,22 +1,40 @@
-"""NEURON 5 - Writer: turns the fact sheet into an original, human-sounding English news report."""
+"""NEURON 5 - Writer: turns the fact sheet into an original, human-sounding English news report.
+Fixed shape: one-line summary -> Background -> What happened -> Reactions -> What happens next, in short paragraphs."""
 import json, random, re
 from . import config, llm
 from .util import log, clip, tokens
 
-SYSTEM = (f"You are a senior staff reporter at {config.SITE_NAME}, an English-language news site. "
-          "Write clear, natural, human journalistic English with varied sentence length. "
-          "NEVER invent facts, numbers, names, dates or quotes: use only the supplied fact sheet. "
-          "Attribute claims and allegations (according to, officials said, the report says). "
-          "Do not copy sentences from sources. Avoid cliches such as 'in today's fast-paced world', 'delve', 'tapestry', "
-          "'game-changer', 'landscape', 'in conclusion', 'it is worth noting'. No emojis. Never mention being an AI.")
+SYSTEM = (f"You are a veteran staff reporter at {config.SITE_NAME}, writing for ordinary readers. "
+          "Write the way a good human journalist writes, not the way a chatbot writes: plain words, active verbs (said, rose, fell, warned, agreed), "
+          "concrete detail, and one idea per sentence. Mix short sentences (6-10 words) with longer ones (20-28 words). "
+          "Start paragraphs with the fact, never with a general statement about the topic. Name who said what. "
+          "NEVER invent facts, numbers, names, dates or quotes: use only the supplied fact sheet. Attribute claims and allegations "
+          "(according to, officials said, the report says). Do not copy sentences from sources. "
+          "Do NOT use: 'moreover', 'furthermore', 'additionally', 'it is important to note', 'this highlights', 'this underscores', "
+          "'plays a crucial role', 'in today's world', 'landscape', 'delve', 'tapestry', 'game-changer', 'in conclusion', "
+          "'a testament to', 'shed light on'. Do not write lists of three adjectives. Do not moralise. No rhetorical questions. "
+          "No emojis. Never mention being an AI.")
 
 VOICES = {
-    "wire": "Crisp wire-service style: short declarative sentences, most important fact first.",
-    "explainer": "Friendly explainer: talk to the reader, define terms simply, use 'what this means' framing.",
-    "analytical": "Measured analysis: weigh evidence, separate fact from interpretation, calm tone.",
-    "narrative": "Narrative reporting: open with a vivid but factual scene-setting sentence, then unfold events.",
-    "qa": "Question-led reporting: each section answers a question a curious reader would ask.",
+    "wire": "Wire-service reporter: short, declarative sentences; the most important fact comes first; no flourish.",
+    "explainer": "Patient explainer: write like you are telling a smart friend what happened, define any term the first time you use it, keep it warm but factual.",
+    "analytical": "Level-headed analyst: say what is known, what is claimed and what is unknown; calm tone; no drama.",
+    "narrative": "Scene reporter: open with one concrete, factual detail, then unfold events in the order they happened.",
+    "qa": "Direct reporter: each paragraph quietly answers a question a curious reader would ask next.",
 }
+
+# the fixed order requested for every article
+ROLES = [
+    ("background", "Background",
+     "Give the context: what led up to this story. Use only the background and confirmed facts. Keep today's news to a single passing reference."),
+    ("event", "What happened",
+     "Report the main event: who did what, when and where. Put the most important detail first."),
+    ("reaction", "Reactions",
+     "Report how officials, companies, experts or the public responded. Attribute every statement to its source. "
+     "If the facts contain no reactions, say plainly that no official response has been reported yet."),
+    ("impact", "What happens next",
+     "Explain what the facts say happens next and who is affected. Do not predict: use only what is stated or still unknown."),
+]
 
 def pick_voice(mem):
     used = mem.d.get("voices", [])[-3:]
@@ -37,18 +55,48 @@ def _facts_text(f):
         lines += ["STILL UNKNOWN:"] + [f"- {x}" for x in f["unknowns"]]
     return "\n".join(lines)
 
+# ---- the "human polish": machine-sounding phrases are replaced with what a reporter would write
+_SWAPS = [
+    (r"\b(?:Moreover|Furthermore|Additionally|In addition),?\s+", ""),
+    (r"\bIt is (?:important|worth) (?:to note|noting) that\s+", ""),
+    (r"\bIt'?s (?:important|worth) (?:to note|noting) that\s+", ""),
+    (r"\bplays? a (?:crucial|pivotal|vital|key) role in\b", "matters for"),
+    (r"\b(?:underscores?|underscored|underscoring)\b", "shows"),
+    (r"\bhighlights?\b(?= (?:the|how|that))", "shows"),
+    (r"\ba testament to\b", "proof of"),
+    (r"\bshed(?:s|ding)? light on\b", "explain"),
+    (r"\bin order to\b", "to"),
+    (r"\bdue to the fact that\b", "because"),
+    (r"\ba number of\b", "several"),
+    (r"\bnumerous\b", "many"),
+    (r"\bindividuals\b", "people"),
+    (r"\butili[sz]e[sd]?\b", "use"),
+    (r"\bcommence[sd]?\b", "begin"),
+    (r"\bapproximately\b", "about"),
+    (r"\bremains to be seen\b", "is not yet clear"),
+    (r"\s+[\u2014\u2013]\s+", ", "),
+    (r"\u2014", ", "),
+]
+
+def humanize(txt):
+    for pat, rep in _SWAPS:
+        txt = re.sub(pat, rep, txt, flags=re.I)
+    txt = re.sub(r"\s+,", ",", txt)
+    txt = re.sub(r"(^|[.!?]\s+)([a-z])", lambda m: m.group(1) + m.group(2).upper(), txt)
+    return re.sub(r"[ \t]{2,}", " ", txt).strip()
+
 def _plain(txt):
     txt = re.sub(r"[*#_`>]+", "", txt or "")
     txt = re.sub(r"^\s*[-•\d.]+\s+", "", txt, flags=re.M)
     return txt.strip()
 
 def _paras(txt):
-    ps = [re.sub(r"\s+", " ", p).strip() for p in re.split(r"\n\s*\n", _plain(txt)) if len(p.strip()) > 40]
+    ps = [humanize(re.sub(r"\s+", " ", p).strip()) for p in re.split(r"\n\s*\n", _plain(txt)) if len(p.strip()) > 40]
     return ps[:3]
 
 def plan(facts, voice, post_type):
     kw = facts["keyword"]
-    prompt = f"""Plan a {post_type} news article.
+    prompt = f"""Plan a news article.
 STYLE: {VOICES[voice]}
 MAIN KEYWORD: {kw}
 ANGLE: {facts.get('angle', '')}
@@ -57,25 +105,26 @@ ANGLE: {facts.get('angle', '')}
 
 Return JSON with keys:
 "title": plain English headline, at most 58 characters, STARTS with the main keyword or a close form of it, no quotes, no clickbait, no colon spam,
-"lead": a self-contained 1-2 sentence summary of 150 to 158 characters that contains the main keyword,
+"lead": ONE sentence, 150 to 158 characters, that tells the whole story and contains the main keyword,
 "key_points": 3 to 5 short bullet sentences,
-"sections": 3 or 4 objects {{"h2": "descriptive subheading", "brief": "what this section covers using the facts above"}},
+"sections": exactly 4 objects in this order: 1 background, 2 what happened, 3 reactions, 4 what happens next. Each is {{"h2": "specific subheading of 3-8 words that suits THIS story", "brief": "what the section covers, using the facts above"}},
 "faq": 3 or 4 questions a reader would really ask,
 "image_alt": a literal 8-14 word description of a suitable news photo."""
     j = llm.chat_json(prompt, SYSTEM, config.FAST_MODEL, 0.5, 1100)
-    ok = isinstance(j, dict) and j.get("title") and j.get("lead") and isinstance(j.get("sections"), list) and len(j["sections"]) >= 2
+    ok = isinstance(j, dict) and j.get("title") and j.get("lead")
     if not ok:
         raise ValueError("plan invalid")
     return j
 
-def write_section(h2, brief, facts, voice, words=170, model=None):
+def write_section(h2, brief, facts, voice, words=150, model=None, role_note=""):
     prompt = f"""Write the section "{h2}" of a news article.
 STYLE: {VOICES[voice]}
 SECTION BRIEF: {brief}
+{('JOB OF THIS SECTION: ' + role_note) if role_note else ''}
 
 {_facts_text(facts)}
 
-Rules: 2 paragraphs, about {words} words in total. Use only the facts above. Attribute claims. Plain text only: no headings, no bullets, no markdown, no quotation marks unless quoting a fact exactly. Separate paragraphs with a blank line."""
+Rules: exactly 3 SHORT paragraphs of 2 to 3 sentences each (about {words} words in total). Use only the facts above. Attribute claims. Plain text only: no headings, no bullets, no markdown, no quotation marks unless quoting a fact exactly. Separate paragraphs with a blank line."""
     out = llm.chat(prompt, SYSTEM, model or config.WRITER_MODEL, temperature=0.75, max_tokens=520)
     ps = _paras(out)
     if not ps:
@@ -83,24 +132,26 @@ Rules: 2 paragraphs, about {words} words in total. Use only the facts above. Att
     return ps
 
 def write_faq_answer(q, facts, model=None):
-    prompt = f"""Answer this reader question for a news article in 35-60 words, plain text.
+    prompt = f"""Answer this reader question for a news article in 35-60 words, plain text, like a reporter talking to a reader.
 QUESTION: {q}
 {_facts_text(facts)}
 Use only the facts above. If they do not answer it, say clearly that this has not been confirmed yet."""
-    return clip(_plain(llm.chat(prompt, SYSTEM, model or config.FAST_MODEL, temperature=0.4, max_tokens=140)), 420)
+    return clip(humanize(_plain(llm.chat(prompt, SYSTEM, model or config.FAST_MODEL, temperature=0.4, max_tokens=140))), 420)
 
 def write_article(facts, voice, ev, wiki=None):
-    post_type = random.choice(["news report", "news report", "explainer", "analysis"]) if len(facts["confirmed"]) >= 4 else "news report"
+    post_type = "news report"
     p = plan(facts, voice, post_type)
     kw = facts["keyword"]
+    planned = [s for s in (p.get("sections") or []) if isinstance(s, dict)]
     sections = []
-    for s in p["sections"][:4]:
-        if not isinstance(s, dict) or not s.get("h2"):
-            continue
+    for i, (role, default_h2, note) in enumerate(ROLES):
+        s = planned[i] if i < len(planned) else {}
+        h2 = clip(_plain(str(s.get("h2") or default_h2)), 70)
+        brief = str(s.get("brief") or note)
         try:
-            sections.append({"h2": clip(str(s["h2"]), 90), "paras": write_section(str(s["h2"]), str(s.get("brief", "")), facts, voice)})
+            sections.append({"h2": h2, "paras": write_section(h2, brief, facts, voice, role_note=note)})
         except Exception as e:
-            log("writer: section skipped:", e)
+            log(f"writer: section '{role}' skipped:", e)
     if len(sections) < 2:
         raise ValueError("not enough sections written")
     faq = []
@@ -111,7 +162,7 @@ def write_article(facts, voice, ev, wiki=None):
                 faq.append({"q": clip(str(q), 140), "a": a})
         except Exception:
             pass
-    kp = [clip(str(x), 200) for x in (p.get("key_points") or []) if x][:5]
+    kp = [clip(humanize(str(x)), 200) for x in (p.get("key_points") or []) if x][:5]
     art = {"title": clip(_plain(str(p["title"])).strip('"\''), 70), "keyword": kw, "lead": clip(_plain(str(p["lead"])), 200),
            "key_points": kp, "sections": sections, "confirmed": facts["confirmed"], "claims": facts["claims"],
            "unknowns": facts.get("unknowns", []), "faq": faq, "category": facts["category"], "voice": voice,
