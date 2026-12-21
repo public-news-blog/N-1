@@ -55,6 +55,34 @@
    ],
    "video": true,
    "ts": "2026-12-21T06:12:57+00:00"
+  },
+  {
+   "title": "Crimean Bridge under Threat: Ukraine Attacks",
+   "url": "https://ycynews.blogspot.com/2026/12/crimean-bridge-under-threat-ukraine.html",
+   "keywords": [
+    "bridge",
+    "ukraine",
+    "crimean",
+    "strike",
+    "fresh",
+    "russia"
+   ],
+   "category": "World",
+   "voice": "analytical",
+   "cluster": "402ca7ba94",
+   "style": "mono_contrast|blur_matte",
+   "sources": [
+    "BBC",
+    "DW",
+    "New York Times",
+    "Sky News",
+    "Straits Times",
+    "The Guardian",
+    "The Hindu",
+    "The Independent"
+   ],
+   "video": true,
+   "ts": "2026-12-21T10:00:38+00:00"
   }
  ],
  "failed": {
@@ -85,7 +113,8 @@
   "ab20555e4d": 1797823690.0543246,
   "de55a95c0a": 1797824276.2278223,
   "514b8b7491": 1797831895.73879,
-  "ae6f7d090f": 1797832725.1146078
+  "ae6f7d090f": 1797832725.1146078,
+  "787a540cce": 1797845653.8929074
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -144,7 +173,8 @@
   "492b3fe92f",
   "3535b7a3c2",
   "b1d017f15c",
-  "0fdaa0dbec"
+  "0fdaa0dbec",
+  "42f1e49d7f"
  ],
  "events": [
   {
@@ -261,8 +291,6 @@
   }
  ],
  "voices": [
-  "narrative",
-  "qa",
   "explainer",
   "analytical",
   "wire",
@@ -272,14 +300,15 @@
   "analytical",
   "qa",
   "wire",
-  "narrative"
+  "narrative",
+  "explainer",
+  "analytical"
  ],
  "stats": {
-  "runs": 13,
-  "posted": 2
+  "runs": 14,
+  "posted": 3
  },
  "styles": [
-  "cinematic|side_bar",
   "natural|blur_matte",
   "sepia_soft|corner_cut",
   "faded_film|side_bar",
@@ -298,6 +327,7 @@
   "sepia_soft|corner_cut",
   "noir_blue|bottom_fade",
   "natural|blur_matte",
-  "cool_steel|full_bleed"
+  "cool_steel|full_bleed",
+  "mono_contrast|blur_matte"
  ]
 }
