@@ -2,31 +2,7 @@
 import re
 from urllib.parse import quote
 from . import config, llm
-from .util import http_get, log, clip, norm_text, tokens
-
-try:
-    import trafilatura
-except Exception:
-    trafilatura = None
-from bs4 import BeautifulSoup
-
-def fetch_text(url):
-    r = http_get(url, timeout=20, retries=1)
-    if not r:
-        return ""
-    txt = ""
-    if trafilatura:
-        try:
-            txt = trafilatura.extract(r.text, include_comments=False, include_tables=False) or ""
-        except Exception:
-            txt = ""
-    if len(txt) < 300:
-        try:
-            soup = BeautifulSoup(r.text, "lxml")
-            txt = " ".join(p.get_text(" ", strip=True) for p in soup.find_all("p"))
-        except Exception:
-            pass
-    return re.sub(r"\s+", " ", txt).strip()
+from .util import log, clip, norm_text, tokens
 
 def gather(cluster, max_sources=5):
     seen, picks = set(), []
@@ -39,9 +15,8 @@ def gather(cluster, max_sources=5):
             break
     ev = []
     for it in picks:
-        body = fetch_text(it.link)
-        text = body if len(body) > 400 else (it.title + ". " + it.summary)
-        ev.append({"publisher": it.publisher, "title": it.title, "url": it.link, "text": clip(text, 2400),
+        text = it.title + ". " + it.summary          # feed data only: article pages are not opened
+        ev.append({"publisher": it.publisher, "title": it.title, "text": clip(text, 2400),
                    "image": it.image, "ts": it.ts})
     log(f"researcher: {len(ev)} sources, {sum(len(e['text']) for e in ev)} chars")
     return ev
@@ -87,7 +62,7 @@ Return JSON with exactly these keys:
 "keyword": the main search keyword for this story, 2-4 words, proper nouns allowed,
 "category": one of {config.CATEGORIES},
 "angle": one sentence describing what is new and why readers care,
-"confirmed": list of 5-8 facts reported by at least two sources or stated as official record,
+"confirmed": list of up to 8 facts (never pad the list) reported by at least two sources or stated as official record,
 "claims": list of objects {{"text": "...", "by": "who says it"}} for allegations, predictions, opinions or single-source details,
 "numbers": list of exact figures with context, copied exactly as written in the sources,
 "background": list of 2-4 background facts that appear in the excerpts,
@@ -105,8 +80,7 @@ Return JSON with exactly these keys:
     j["claims"] = cl[:6]
     for k in ("numbers", "background", "unknowns"):
         j[k] = [str(x) for x in (j.get(k) or []) if x][:6]
-    if j.get("category") not in config.CATEGORIES:
-        j["category"] = cluster.category
+    j["category"] = cluster.category          # keep the rotation: the model may not move a story
     kw = str(j.get("keyword") or "").strip()
     j["keyword"] = kw if 3 <= len(kw) <= 40 else " ".join(cluster.keywords[:3]).title()
     return j
