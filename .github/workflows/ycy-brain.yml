@@ -31,6 +31,7 @@ env:
   REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
   FAST_MODEL: ${{ vars.FAST_MODEL || 'qwen2.5:3b-instruct' }}
   WRITER_MODEL: ${{ vars.WRITER_MODEL || 'qwen2.5:7b-instruct' }}
+  REVIEW_MODEL: ${{ vars.REVIEW_MODEL || 'llama3.2:3b' }}
   MAX_POSTS_PER_DAY: ${{ vars.MAX_POSTS_PER_DAY || '10' }}
   MIN_SOURCES: ${{ vars.MIN_SOURCES || '3' }}
 
@@ -72,8 +73,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.ollama/models
-          key: ollama-models-${{ env.FAST_MODEL }}-${{ env.WRITER_MODEL }}
-
+          key: ollama-models-${{ env.FAST_MODEL }}-${{ env.WRITER_MODEL }}-${{ env.REVIEW_MODEL }}
       - name: Start local AI (Ollama)
         run: |
           echo "OLLAMA_MODELS=$HOME/.ollama/models" >> $GITHUB_ENV
@@ -83,7 +83,7 @@ jobs:
           sudo pkill -f "ollama serve" 2>/dev/null || true
           nohup ollama serve > ollama.log 2>&1 &
           for i in $(seq 1 60); do curl -s http://127.0.0.1:11434/api/tags >/dev/null && break; sleep 2; done
-          for m in "$FAST_MODEL" "$WRITER_MODEL"; do
+          for m in "$FAST_MODEL" "$WRITER_MODEL" "$REVIEW_MODEL"; do
             for i in 1 2 3; do ollama pull "$m" && break; sleep 15; done
           done
           ollama list
