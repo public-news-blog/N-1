@@ -23,7 +23,10 @@
   "8676f433f0": 1797812580.5462897,
   "e62cfb047b": 1797813853.5943718,
   "ec81968e08": 1797814450.6957564,
-  "42843e7490": 1797815801.192282
+  "42843e7490": 1797815801.192282,
+  "295f853623": 1797823012.0336637,
+  "ab20555e4d": 1797823690.0543246,
+  "de55a95c0a": 1797824276.2278223
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -77,7 +80,10 @@
   "b7a838e95d",
   "4c0b7d6980",
   "5479e40e0d",
-  "7048a4eecc"
+  "7048a4eecc",
+  "a9c1f2d6a1",
+  "492b3fe92f",
+  "3535b7a3c2"
  ],
  "events": [
   {
@@ -179,12 +185,21 @@
   {
    "t": "2026-12-21T01:27:03+00:00",
    "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
+  },
+  {
+   "t": "2026-12-21T03:16:51+00:00",
+   "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
+  },
+  {
+   "t": "2026-12-21T03:28:09+00:00",
+   "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
+  },
+  {
+   "t": "2026-12-21T03:37:56+00:00",
+   "m": "linker failed: Blogger API GET /posts: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Blogger API has not been used in project 828982739866 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/blo"
   }
  ],
  "voices": [
-  "qa",
-  "wire",
-  "analytical",
   "narrative",
   "qa",
   "explainer",
@@ -193,16 +208,16 @@
   "narrative",
   "qa",
   "explainer",
-  "analytical"
+  "analytical",
+  "wire",
+  "qa",
+  "narrative"
  ],
  "stats": {
-  "runs": 9,
+  "runs": 10,
   "posted": 0
  },
  "styles": [
-  "cool_steel|blur_matte",
-  "cool_steel|side_bar",
-  "natural|full_bleed",
   "natural|bottom_fade",
   "vivid_magazine|bottom_fade",
   "cinematic|side_bar",
@@ -219,6 +234,9 @@
   "cool_steel|corner_cut",
   "natural|full_bleed",
   "faded_film|framed",
-  "cinematic|blur_matte"
+  "cinematic|blur_matte",
+  "noir_blue|blur_matte",
+  "sepia_soft|corner_cut",
+  "noir_blue|bottom_fade"
  ]
 }
