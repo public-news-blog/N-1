@@ -126,7 +126,8 @@ class Cortex:
         log(f"verified status: {(chk or {}).get('status')}")
         self.mem.add_post({"title": art["title"], "url": post.get("url", ""), "keywords": cluster.keywords, "category": art["category"],
                            "voice": voice, "cluster": cluster.id, "style": f"{recipe.get('grade')}|{recipe.get('layout')}",
-                           "sources": sorted(cluster.publishers)[:8], "video": bool(vid)})
+                           "sources": sorted(cluster.publishers)[:8], "video": bool(vid), "manual": config.manual_run()})
+        self.mem.d["seen"] += [sha(i.link) for i in cluster.items if i.link]
         self.mem.save()                                          # never lose the record of a published post
         gitio.push(["data/memory.json"], "brain: memory after publish")
         if os.getenv("BLOGGER_SESSION"):                        # search description + robots tags
