@@ -23,7 +23,7 @@ jobs:
           now=$(date +%s)
           if [ -z "$last" ] || [ $(( now - $(date -d "$last" +%s) )) -gt 10800 ]; then
             echo "main workflow silent for >3h - waking it up"
-            gh workflow run ycy-brain.yml --repo "$GITHUB_REPOSITORY" -f force=false -f posts=1 -f dry_run=false || true
+            gh workflow run ycy-brain.yml --repo "$GITHUB_REPOSITORY" -f auto=true -f force=false -f posts=1 -f dry_run=false || true
           fi
           # weekly keep-alive commit so GitHub never disables scheduled workflows (60-day rule)
           if [ "$(date +%u)" = "7" ]; then
