@@ -181,10 +181,32 @@
    ],
    "video": false,
    "ts": "2026-12-22T06:51:56+00:00"
+  },
+  {
+   "title": "Gene Jankowski, CBS Legend, Passes",
+   "url": "https://ycynews.blogspot.com/2026/12/gene-jankowski-cbs-legend-passes.html",
+   "keywords": [
+    "jankowski",
+    "cbs",
+    "gene",
+    "92",
+    "president",
+    "broadcast"
+   ],
+   "category": "Entertainment",
+   "voice": "explainer",
+   "cluster": "39807114c1",
+   "style": "vivid_magazine|side_bar",
+   "sources": [
+    "Deadline",
+    "Hollywood Reporter",
+    "Variety"
+   ],
+   "video": false,
+   "ts": "2026-12-22T10:10:34+00:00"
   }
  ],
  "failed": {
-  "787a540cce": 1797845653.8929074,
   "c1d61d5926": 1797866455.299055,
   "f09e733697": 1797867237.8244982,
   "a310e676dc": 1797868284.5784345,
@@ -193,7 +215,8 @@
   "dbf55923bb": 1797890595.4802158,
   "08bb6692f4": 1797891304.768773,
   "5bcfc3169f": 1797892155.5558393,
-  "0856c33e4f": 1797902187.2016277
+  "0856c33e4f": 1797902187.2016277,
+  "ae6f7d090f": 1797932922.4268475
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -257,7 +280,8 @@
   "182f581ec7",
   "244829335d",
   "06368b510b",
-  "a05ab1642e"
+  "a05ab1642e",
+  "9f982e1328"
  ],
  "events": [
   {
@@ -374,8 +398,6 @@
   }
  ],
  "voices": [
-  "narrative",
-  "explainer",
   "analytical",
   "qa",
   "narrative",
@@ -385,14 +407,15 @@
   "wire",
   "explainer",
   "analytical",
-  "qa"
+  "qa",
+  "narrative",
+  "explainer"
  ],
  "stats": {
-  "runs": 19,
-  "posted": 7
+  "runs": 20,
+  "posted": 8
  },
  "styles": [
-  "cool_steel|full_bleed",
   "duotone_teal|full_bleed",
   "faded_film|corner_cut",
   "sepia_soft|framed",
@@ -411,6 +434,7 @@
   "natural|corner_cut",
   "warm_documentary|framed",
   "cinematic|corner_cut",
-  "cinematic|blur_matte"
+  "cinematic|blur_matte",
+  "vivid_magazine|side_bar"
  ]
 }
