@@ -278,13 +278,37 @@
    ],
    "video": false,
    "ts": "2026-12-22T13:38:42+00:00"
+  },
+  {
+   "title": "Trump Admin's SpaceX Donations",
+   "url": "https://ycynews.blogspot.com/2026/12/trump-admins-spacex-donations.html",
+   "keywords": [
+    "account",
+    "trump",
+    "spacex",
+    "share",
+    "musk",
+    "elon"
+   ],
+   "category": "Business",
+   "voice": "wire",
+   "cluster": "efab9e86e2",
+   "style": "natural|framed",
+   "sources": [
+    "BBC",
+    "CBS News",
+    "CNBC",
+    "NBC News",
+    "NPR",
+    "New York Times",
+    "The Hill"
+   ],
+   "video": true,
+   "manual": true,
+   "ts": "2026-12-22T16:45:04+00:00"
   }
  ],
  "failed": {
-  "c1d61d5926": 1797866455.299055,
-  "f09e733697": 1797867237.8244982,
-  "a310e676dc": 1797868284.5784345,
-  "2ad320168a": 1797869222.9132757,
   "e10e0250b3": 1797889502.1582038,
   "dbf55923bb": 1797890595.4802158,
   "08bb6692f4": 1797891304.768773,
@@ -361,7 +385,8 @@
   "9f982e1328",
   "32b8d8f4df",
   "70ca36a335",
-  "3af72c9e23"
+  "3af72c9e23",
+  "98fef1e00d"
  ],
  "events": [
   {
@@ -482,7 +507,6 @@
   }
  ],
  "voices": [
-  "wire",
   "explainer",
   "analytical",
   "qa",
@@ -493,14 +517,14 @@
   "wire",
   "explainer",
   "analytical",
-  "narrative"
+  "narrative",
+  "wire"
  ],
  "stats": {
-  "runs": 23,
-  "posted": 11
+  "runs": 24,
+  "posted": 12
  },
  "styles": [
-  "vivid_magazine|corner_cut",
   "natural|framed",
   "cool_steel|corner_cut",
   "natural|full_bleed",
@@ -519,6 +543,10 @@
   "vivid_magazine|side_bar",
   "natural|full_bleed",
   "natural|blur_matte",
-  "cool_steel|full_bleed"
+  "cool_steel|full_bleed",
+  "natural|framed"
+ ],
+ "seen": [
+  "d92889b86d"
  ]
 }
