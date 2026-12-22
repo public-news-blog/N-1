@@ -204,6 +204,29 @@
    ],
    "video": false,
    "ts": "2026-12-22T10:10:34+00:00"
+  },
+  {
+   "title": "Ecuador Floods: 19 Dead",
+   "url": "https://ycynews.blogspot.com/2026/12/ecuador-floods-19-dead.html",
+   "keywords": [
+    "flood",
+    "19",
+    "ecuador",
+    "flash",
+    "toll",
+    "death"
+   ],
+   "category": "Environment",
+   "voice": "analytical",
+   "cluster": "914f0e15dd",
+   "style": "natural|full_bleed",
+   "sources": [
+    "Al Jazeera",
+    "BBC",
+    "Euronews"
+   ],
+   "video": true,
+   "ts": "2026-12-22T10:47:14+00:00"
   }
  ],
  "failed": {
@@ -281,7 +304,8 @@
   "244829335d",
   "06368b510b",
   "a05ab1642e",
-  "9f982e1328"
+  "9f982e1328",
+  "32b8d8f4df"
  ],
  "events": [
   {
@@ -402,7 +426,6 @@
   }
  ],
  "voices": [
-  "analytical",
   "qa",
   "narrative",
   "explainer",
@@ -413,14 +436,14 @@
   "analytical",
   "qa",
   "narrative",
-  "explainer"
+  "explainer",
+  "analytical"
  ],
  "stats": {
-  "runs": 20,
-  "posted": 8
+  "runs": 21,
+  "posted": 9
  },
  "styles": [
-  "duotone_teal|full_bleed",
   "faded_film|corner_cut",
   "sepia_soft|framed",
   "vivid_magazine|corner_cut",
@@ -439,6 +462,7 @@
   "warm_documentary|framed",
   "cinematic|corner_cut",
   "cinematic|blur_matte",
-  "vivid_magazine|side_bar"
+  "vivid_magazine|side_bar",
+  "natural|full_bleed"
  ]
 }
