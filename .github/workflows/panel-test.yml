@@ -1,0 +1,38 @@
+name: Panel Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: "ID of one published post to test on"
+        required: true
+      description:
+        description: "Search description text"
+        default: "Test search description"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BLOG_ID: ${{ secrets.BLOG_ID }}
+      BLOGGER_SESSION: ${{ secrets.BLOGGER_SESSION }}
+      ROBOTS_TAGS: ${{ vars.ROBOTS_TAGS || 'all' }}
+      POST_ID: ${{ inputs.post_id }}
+      DESC: ${{ inputs.description }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - run: python -m brain.panel "$POST_ID" "$DESC"
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: panel-debug
+          path: panel_debug/
+          retention-days: 1
+          if-no-files-found: ignore
