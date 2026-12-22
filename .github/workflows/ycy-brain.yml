@@ -2,7 +2,7 @@ name: YCY Brain
 
 on:
   schedule:
-    - cron: "*/20 * * * *"        # heartbeat only: the brain itself decides whether/when to publish
+    - cron: "7,27,47 * * * *"        # heartbeat only: the brain itself decides whether/when to publish
   workflow_dispatch:               # the manual "Run workflow" button
     inputs:
       force:
