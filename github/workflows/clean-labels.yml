@@ -1,0 +1,27 @@
+name: Clean Labels
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Really change the posts? (off = preview only)"
+        type: boolean
+        default: false
+
+jobs:
+  clean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      BLOG_ID: ${{ secrets.BLOG_ID }}
+      CLIENT_ID: ${{ secrets.CLIENT_ID }}
+      CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+      REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+      APPLY: ${{ inputs.apply }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: python -m tools.clean_labels
