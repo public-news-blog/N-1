@@ -18,7 +18,11 @@ def pick_internal_links(posts, art, n=3):
     return out[:n]
 
 def labels_for(art, video):
-    """Category first (the theme menu needs it), then up to 5 topic labels that really occur in the story."""
+    """Blogger has no separate tags, so the ONLY label is the category."""
+    return [art["category"]]
+
+def topics_for(art):
+    """Topic words for structured data only; never published as Blogger labels."""
     text = " . ".join([art["title"], art["lead"]] + list(art.get("confirmed") or []))
     low = text.lower()
     names = []
@@ -32,7 +36,7 @@ def labels_for(art, video):
         if 3 <= len(t) <= 30 and len(t.split()) <= 3 and re.search(rf"\b{re.escape(t.lower())}\b", low) \
                 and not any(t.lower() in x.lower() or x.lower() in t.lower() for x in labels):
             labels.append(t)
-    return labels[:6]
+    return labels[1:6]
 
 def clean_points(kp):
     """Key points as a clean list: accepts a list or a plain text block, drops empty/one-letter junk."""
