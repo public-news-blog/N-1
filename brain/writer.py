@@ -105,10 +105,11 @@ ANGLE: {facts.get('angle', '')}
 
 Return JSON with keys:
 "title": plain English headline, at most 58 characters, STARTS with the main keyword or a close form of it, no quotes, no clickbait, no colon spam,
-"lead": ONE sentence, 150 to 158 characters, that tells the whole story and contains the main keyword,
+"lead": ONE sentence, 120 to 150 characters, that tells the whole story and contains the main keyword,
 "key_points": 3 to 5 short bullet sentences,
 "sections": exactly 4 objects in this order: 1 background, 2 what happened, 3 reactions, 4 what happens next. Each is {{"h2": "specific subheading of 3-8 words that suits THIS story", "brief": "what the section covers, using the facts above"}},
 "faq": 3 or 4 questions a reader would really ask,
+"tags": 2 to 4 short topic labels (places, organisations, people or subjects named in the facts, 1-3 words each),
 "image_alt": a literal 8-14 word description of a suitable news photo."""
     j = llm.chat_json(prompt, SYSTEM, config.FAST_MODEL, 0.5, 1100)
     ok = isinstance(j, dict) and j.get("title") and j.get("lead")
@@ -116,13 +117,14 @@ Return JSON with keys:
         raise ValueError("plan invalid")
     return j
 
-def write_section(h2, brief, facts, voice, words=150, model=None, role_note=""):
+def write_section(h2, brief, facts, voice, words=150, model=None, role_note="", already=""):
     prompt = f"""Write the section "{h2}" of a news article.
 STYLE: {VOICES[voice]}
 SECTION BRIEF: {brief}
 {('JOB OF THIS SECTION: ' + role_note) if role_note else ''}
 
 {_facts_text(facts)}
+{('ALREADY WRITTEN (do not state any of this again, add only new information):' + chr(10) + already) if already else ''}
 
 Rules: 1 to 3 SHORT paragraphs of 2 to 3 sentences each (at most {words} words in total; write less if the facts are thin, never pad). Use only the facts above. Attribute claims. Plain text only: no headings, no bullets, no markdown, no quotation marks unless quoting a fact exactly. Separate paragraphs with a blank line."""
     out = llm.chat(prompt, SYSTEM, model or config.WRITER_MODEL, temperature=0.75, max_tokens=520)
@@ -138,6 +140,26 @@ QUESTION: {q}
 Use only the facts above. If they do not answer it, say clearly that this has not been confirmed yet."""
     return clip(humanize(_plain(llm.chat(prompt, SYSTEM, model or config.FAST_MODEL, temperature=0.4, max_tokens=140))), 420)
 
+def drop_repeats(lead, sections):
+    """Remove sentences that nearly repeat the lead or an earlier sentence."""
+    seen = [set(tokens(lead))]
+    out = []
+    for sec in sections:
+        paras = []
+        for p in sec["paras"]:
+            keep = []
+            for sent in re.split(r"(?<=[.!?])\s+(?=[A-Z])", p):
+                t = set(tokens(sent))
+                if t and any(len(t & o) / len(t | o) >= 0.65 for o in seen if o):
+                    continue
+                seen.append(t)
+                keep.append(sent)
+            if keep:
+                paras.append(" ".join(keep))
+        if paras:
+            out.append({"h2": sec["h2"], "paras": paras})
+    return out if len(out) >= 2 else sections
+
 def write_article(facts, voice, ev, wiki=None):
     post_type = "news report"
     p = plan(facts, voice, post_type)
@@ -149,11 +171,13 @@ def write_article(facts, voice, ev, wiki=None):
         h2 = clip(_plain(str(s.get("h2") or default_h2)), 70)
         brief = str(s.get("brief") or note)
         try:
-            sections.append({"h2": h2, "paras": write_section(h2, brief, facts, voice, role_note=note)})
+            sections.append({"h2": h2, "paras": write_section(h2, brief, facts, voice, role_note=note,
+                                                          already=" ".join(p_ for x in sections for p_ in x["paras"]))})
         except Exception as e:
             log(f"writer: section '{role}' skipped:", e)
     if len(sections) < 2:
         raise ValueError("not enough sections written")
+    sections = drop_repeats(str(p["lead"]), sections)
     faq = []
     for q in (p.get("faq") or [])[:4]:
         try:
@@ -167,5 +191,5 @@ def write_article(facts, voice, ev, wiki=None):
            "key_points": kp, "sections": sections, "confirmed": facts["confirmed"], "claims": facts["claims"],
            "unknowns": facts.get("unknowns", []), "faq": faq, "category": facts["category"], "voice": voice,
            "post_type": post_type, "image_alt": clip(str(p.get("image_alt") or kw), 140),
-           "wiki": wiki}
+           "wiki": wiki, "tags": p.get("tags") if isinstance(p.get("tags"), list) else []}
     return art
