@@ -102,7 +102,7 @@ class Cortex:
         else:
             sha_ = gitio.push([path], f"image: {art['keyword'][:50]}")
             url = gitio.pick_live(*gitio.image_urls(path, sha_))
-        image = {"url": url, "alt": art["image_alt"], "credit": credit, "page": page, "w": im.width, "h": im.height}
+        image = {"url": url, "alt": art["title"], "credit": credit, "page": page, "w": im.width, "h": im.height}
 
         vid = self.fire("video-scout", video.pick, cluster, art["keyword"])
         posts = []
@@ -111,8 +111,8 @@ class Cortex:
         if len(posts) < 2:
             posts = [{"title": p["title"], "url": p["url"], "labels": [p.get("category")]} for p in self.mem.recent(60) if p.get("url")]
         links = seo.pick_internal_links(posts, art)
+        labels = art["labels"] = seo.labels_for(art, vid)
         html = seo.render(art, image, vid, links, ev)
-        labels = seo.labels_for(art, vid)
 
         if self.dry or not self.blog.ready:
             os.makedirs("preview", exist_ok=True)
