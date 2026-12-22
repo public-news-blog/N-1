@@ -9,6 +9,10 @@ on:
         description: "Publish now (ignore the brain's own timing)"
         type: boolean
         default: true
+      auto:
+        description: "Used by the watchdog only - leave off"
+        type: boolean
+        default: false
       posts:
         description: "How many posts to publish (1-5)"
         default: "1"
@@ -25,6 +29,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  AUTO_RUN: ${{ inputs.auto }}
   BLOG_ID: ${{ secrets.BLOG_ID }}
   CLIENT_ID: ${{ secrets.CLIENT_ID }}
   CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
