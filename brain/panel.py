@@ -68,7 +68,8 @@ def _set_description(page, text):
 # finds the checkbox that sits in the same row as a visible text such as "noindex"
 FIND_BOX = """name => {
   const sel = 'input[type=checkbox], [role=checkbox]';
-  const seen = e => e.getClientRects().length > 0;
+  const seen = e => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
+  document.querySelectorAll(`[data-ycy="${name}"]`).forEach(e => e.removeAttribute('data-ycy'));
   for (const el of document.querySelectorAll('body *')) {
     if (!seen(el) || el.children.length || el.textContent.trim().toLowerCase() !== name) continue;
     for (let row = el, i = 0; row && i < 5; row = row.parentElement, i++) {
@@ -77,7 +78,7 @@ FIND_BOX = """name => {
       if (boxes.length === 1) { boxes[0].setAttribute('data-ycy', name); return true; }
     }
   }
-  const b = [...document.querySelectorAll(sel)].find(e => (e.getAttribute('aria-label') || '').trim().toLowerCase() === name);
+  const b = [...document.querySelectorAll(sel)].find(e => seen(e) && (e.getAttribute('aria-label') || '').trim().toLowerCase() === name);
   if (b) { b.setAttribute('data-ycy', name); return true; }
   return false;
 }"""
