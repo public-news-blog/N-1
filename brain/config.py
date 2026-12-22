@@ -1,5 +1,6 @@
 """YCY Brain - central configuration. Everything here is pre-filled; edit only if you want to."""
 import os
+from zoneinfo import ZoneInfo
 
 def _i(k, d):
     try:
@@ -19,16 +20,35 @@ WRITER_MODEL = os.getenv("WRITER_MODEL", "qwen2.5:7b-instruct")  # article write
 REVIEW_MODEL = os.getenv("REVIEW_MODEL", "llama3.2:3b")          # second AI family: reviews the writer's work
 COUNCIL_ROUNDS = _i("COUNCIL_ROUNDS", 3)                         # max repair rounds before a story is dropped
 
-# Posts per day. (from this date, posts per day) - counted in UTC. Before the first date: 3.
-SCHEDULE = [("2027-01-01", 3), ("2027-04-01", 5), ("2027-07-01", 10), ("2027-10-01", 15), ("2028-01-01", 20)]
+# Posts per day. A "day" is the full 24 hours of US Eastern time.
+TIMEZONE = ZoneInfo("America/New_York")
+SCHEDULE = [("2027-01-01", 4), ("2027-02-01", 6), ("2027-04-01", 8), ("2027-07-01", 10),
+            ("2027-10-01", 12), ("2028-01-01", 15), ("2028-07-01", 18), ("2029-01-01", 20)]
+# share of posts per hour (ET): night 1, US daytime/evening 3, late evening 2
+HOUR_WEIGHTS = [1] * 6 + [3] * 16 + [2] * 2
+
+def manual_run():
+    """True when a person pressed Run workflow (the watchdog marks its own runs with auto=true)."""
+    return os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch" and os.getenv("AUTO_RUN") != "true"
 
 def daily_quota(day):
     """day: 'YYYY-MM-DD'"""
-    n = SCHEDULE[0][1]
+    n = 4                                   # until December 2026
     for start, k in SCHEDULE:
         if day >= start:
             n = k
     return n
+
+def slots(quota):
+    """Publishing times as minutes after midnight ET, denser when US readers are awake."""
+    total, out, hour, before = sum(HOUR_WEIGHTS), [], 0, 0
+    for n in range(quota):
+        target = (n + 0.5) * total / quota
+        while before + HOUR_WEIGHTS[hour] < target:
+            before += HOUR_WEIGHTS[hour]
+            hour += 1
+        out.append(int(60 * (hour + (target - before) / HOUR_WEIGHTS[hour])))
+    return out
 
 MIN_SOURCES = _i("MIN_SOURCES", 3)       # a story must appear in this many different publishers
 MAX_AGE_HOURS = _i("MAX_AGE_HOURS", 36)
