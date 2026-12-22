@@ -306,6 +306,33 @@
    "video": true,
    "manual": true,
    "ts": "2026-12-22T16:45:04+00:00"
+  },
+  {
+   "title": "Xbox Outage Leaves Millions Locked Out",
+   "url": "https://ycynews.blogspot.com/2026/12/xbox-outage-leaves-millions-locked-out.html",
+   "keywords": [
+    "xbox",
+    "outage",
+    "game",
+    "sign-in",
+    "gta",
+    "player"
+   ],
+   "category": "Technology",
+   "voice": "explainer",
+   "cluster": "f6f0c33203",
+   "style": "warm_documentary|blur_matte",
+   "sources": [
+    "BBC",
+    "CBS News",
+    "Engadget",
+    "Hindustan Times",
+    "The Hill",
+    "The Verge"
+   ],
+   "video": true,
+   "manual": true,
+   "ts": "2026-12-22T19:36:14+00:00"
   }
  ],
  "failed": {
@@ -317,7 +344,13 @@
   "ae6f7d090f": 1797932922.4268475,
   "4d4f73d0d6": 1797937848.6778233,
   "17c6169227": 1797944638.9652932,
-  "29d51ed003": 1797945942.42273
+  "29d51ed003": 1797945942.42273,
+  "87c6767468": 1797963982.6369724,
+  "49440334a7": 1797964834.3529813,
+  "214eb0d232": 1797965448.211354,
+  "fe36cbf893": 1797966351.0074334,
+  "d0a197a007": 1797967069.9633048,
+  "d26a0c6adf": 1797967752.1918132
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -386,7 +419,8 @@
   "32b8d8f4df",
   "70ca36a335",
   "3af72c9e23",
-  "98fef1e00d"
+  "98fef1e00d",
+  "975bb230b4"
  ],
  "events": [
   {
@@ -507,25 +541,24 @@
   }
  ],
  "voices": [
-  "explainer",
-  "analytical",
-  "qa",
-  "narrative",
-  "explainer",
-  "analytical",
-  "qa",
   "wire",
   "explainer",
   "analytical",
   "narrative",
-  "wire"
+  "wire",
+  "qa",
+  "analytical",
+  "explainer",
+  "narrative",
+  "wire",
+  "analytical",
+  "explainer"
  ],
  "stats": {
-  "runs": 24,
-  "posted": 12
+  "runs": 27,
+  "posted": 13
  },
  "styles": [
-  "natural|framed",
   "cool_steel|corner_cut",
   "natural|full_bleed",
   "faded_film|framed",
@@ -544,9 +577,11 @@
   "natural|full_bleed",
   "natural|blur_matte",
   "cool_steel|full_bleed",
-  "natural|framed"
+  "natural|framed",
+  "warm_documentary|blur_matte"
  ],
  "seen": [
-  "d92889b86d"
+  "d92889b86d",
+  "609228e141"
  ]
 }
