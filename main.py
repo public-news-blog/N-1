@@ -2,6 +2,7 @@ import argparse, os, sys, traceback
 from brain.memory import Memory
 from brain.cortex import Cortex, write_summary
 from brain.util import log
+from brain import config
 
 def out(k, v):
     p = os.getenv("GITHUB_OUTPUT")
@@ -18,6 +19,7 @@ def main():
     ap.add_argument("--skip-gate", action="store_true")
     a = ap.parse_args()
     try:
+        a.force = a.force or config.manual_run()
         mem = Memory.load()
         brain = Cortex(mem, dry=a.dry_run)
         if a.cmd == "plan":
