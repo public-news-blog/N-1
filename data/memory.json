@@ -136,21 +136,34 @@
    ],
    "video": true,
    "ts": "2026-12-21T21:52:27+00:00"
+  },
+  {
+   "title": "Chelsea-Aston Villa: Defensive Flaws Showcased",
+   "url": "https://ycynews.blogspot.com/2026/12/chelsea-aston-villa-defensive-flaws.html",
+   "keywords": [
+    "villa",
+    "chelsea",
+    "alysson",
+    "aston",
+    "10",
+    "twice"
+   ],
+   "category": "Sports",
+   "voice": "analytical",
+   "cluster": "7ac12561c4",
+   "style": "cinematic|corner_cut",
+   "sources": [
+    "BBC",
+    "Sky Sports",
+    "The Guardian"
+   ],
+   "video": false,
+   "ts": "2026-12-22T01:26:01+00:00"
   }
  ],
  "failed": {
-  "7a811bff55": 1797811252.7403295,
-  "e628cae8c4": 1797815205.910569,
-  "e1c8b75f84": 1797813229.9801893,
   "3cecf67afe": 1797816423.4978504,
   "d0156a3fb0": 1797831050.2537904,
-  "3d06836b98": 1797805933.08633,
-  "94ffc9ad89": 1797806616.53732,
-  "bdec5e23b0": 1797811866.2906454,
-  "8676f433f0": 1797812580.5462897,
-  "e62cfb047b": 1797813853.5943718,
-  "ec81968e08": 1797814450.6957564,
-  "42843e7490": 1797815801.192282,
   "295f853623": 1797823012.0336637,
   "ab20555e4d": 1797823690.0543246,
   "de55a95c0a": 1797824276.2278223,
@@ -164,7 +177,8 @@
   "e10e0250b3": 1797889502.1582038,
   "dbf55923bb": 1797890595.4802158,
   "08bb6692f4": 1797891304.768773,
-  "5bcfc3169f": 1797892155.5558393
+  "5bcfc3169f": 1797892155.5558393,
+  "0856c33e4f": 1797902187.2016277
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -226,7 +240,8 @@
   "0fdaa0dbec",
   "42f1e49d7f",
   "182f581ec7",
-  "244829335d"
+  "244829335d",
+  "06368b510b"
  ],
  "events": [
   {
@@ -343,8 +358,6 @@
   }
  ],
  "voices": [
-  "explainer",
-  "analytical",
   "qa",
   "narrative",
   "explainer",
@@ -354,14 +367,15 @@
   "explainer",
   "analytical",
   "qa",
-  "wire"
+  "wire",
+  "explainer",
+  "analytical"
  ],
  "stats": {
-  "runs": 17,
-  "posted": 5
+  "runs": 18,
+  "posted": 6
  },
  "styles": [
-  "faded_film|side_bar",
   "faded_film|framed",
   "cool_steel|full_bleed",
   "duotone_teal|full_bleed",
@@ -380,6 +394,7 @@
   "cool_steel|full_bleed",
   "mono_contrast|blur_matte",
   "natural|corner_cut",
-  "warm_documentary|framed"
+  "warm_documentary|framed",
+  "cinematic|corner_cut"
  ]
 }
