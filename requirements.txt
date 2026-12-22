@@ -5,3 +5,4 @@ lxml>=5.0
 pillow>=10.3
 numpy>=1.26
 trafilatura>=1.9
+playwright==1.55.0
