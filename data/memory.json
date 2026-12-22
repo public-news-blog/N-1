@@ -159,16 +159,31 @@
    ],
    "video": false,
    "ts": "2026-12-22T01:26:01+00:00"
+  },
+  {
+   "title": "MERS China: Three Cases Raise Concerns",
+   "url": "https://ycynews.blogspot.com/2026/12/mers-china-three-cases-raise-concerns.html",
+   "keywords": [
+    "mers",
+    "china",
+    "case",
+    "raising",
+    "spread",
+    "confirmed"
+   ],
+   "category": "Health",
+   "voice": "qa",
+   "cluster": "8676e89bb7",
+   "style": "cinematic|blur_matte",
+   "sources": [
+    "STAT News",
+    "The Hill"
+   ],
+   "video": false,
+   "ts": "2026-12-22T06:51:56+00:00"
   }
  ],
  "failed": {
-  "3cecf67afe": 1797816423.4978504,
-  "d0156a3fb0": 1797831050.2537904,
-  "295f853623": 1797823012.0336637,
-  "ab20555e4d": 1797823690.0543246,
-  "de55a95c0a": 1797824276.2278223,
-  "514b8b7491": 1797831895.73879,
-  "ae6f7d090f": 1797832725.1146078,
   "787a540cce": 1797845653.8929074,
   "c1d61d5926": 1797866455.299055,
   "f09e733697": 1797867237.8244982,
@@ -241,7 +256,8 @@
   "42f1e49d7f",
   "182f581ec7",
   "244829335d",
-  "06368b510b"
+  "06368b510b",
+  "a05ab1642e"
  ],
  "events": [
   {
@@ -358,7 +374,6 @@
   }
  ],
  "voices": [
-  "qa",
   "narrative",
   "explainer",
   "analytical",
@@ -369,14 +384,14 @@
   "qa",
   "wire",
   "explainer",
-  "analytical"
+  "analytical",
+  "qa"
  ],
  "stats": {
-  "runs": 18,
-  "posted": 6
+  "runs": 19,
+  "posted": 7
  },
  "styles": [
-  "faded_film|framed",
   "cool_steel|full_bleed",
   "duotone_teal|full_bleed",
   "faded_film|corner_cut",
@@ -395,6 +410,7 @@
   "mono_contrast|blur_matte",
   "natural|corner_cut",
   "warm_documentary|framed",
-  "cinematic|corner_cut"
+  "cinematic|corner_cut",
+  "cinematic|blur_matte"
  ]
 }
