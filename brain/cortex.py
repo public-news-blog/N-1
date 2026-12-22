@@ -1,6 +1,6 @@
 """THE BRAIN: wires all neurons together. Every neuron is isolated - if one fails, a fallback neuron takes over."""
 import os, time, json, random, traceback
-from . import config, llm, scout, trend, chief, research, writer, editor, council, visual, video, seo, gitio
+from . import config, llm, scout, trend, chief, research, writer, editor, council, visual, video, seo, gitio, panel
 from .blogger import Blogger, AuthError
 from .util import log, LOG, sha, utcnow, slugify
 
@@ -128,6 +128,8 @@ class Cortex:
                            "sources": sorted(cluster.publishers)[:8], "video": bool(vid)})
         self.mem.save()                                          # never lose the record of a published post
         gitio.push(["data/memory.json"], "brain: memory after publish")
+        if os.getenv("BLOGGER_SESSION"):                        # search description + robots tags
+            self.fire("panel", panel.apply, post["id"], art["lead"])
 
     # ---- the whole run
     def run(self, posts=1, force=False, skip_gate=True):
