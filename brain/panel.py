@@ -19,10 +19,29 @@ def wanted_tags():
         raise ValueError(f"unsupported robots tag(s): {bad}")
     return tags
 
+def _from_cookie_editor(raw):
+    """One or more Cookie-Editor JSON exports pasted one after another -> Playwright storage state."""
+    items, pos, dec = [], 0, json.JSONDecoder()
+    while pos < len(raw):
+        part, end = dec.raw_decode(raw, pos)
+        items += part
+        pos = len(raw) - len(raw[end:].lstrip())
+    same = {"no_restriction": "None", "none": "None", "strict": "Strict", "lax": "Lax"}
+    cookies = {}
+    for c in items:
+        cookies[(c["name"], c["domain"], c.get("path", "/"))] = {
+            "name": c["name"], "value": c["value"], "domain": c["domain"], "path": c.get("path", "/"),
+            "expires": c.get("expirationDate") or -1, "httpOnly": bool(c.get("httpOnly")),
+            "secure": bool(c.get("secure")),
+            "sameSite": same.get(str(c.get("sameSite")).lower(), "Lax")}
+    return {"cookies": list(cookies.values()), "origins": []}
+
 def _session():
     raw = os.getenv("BLOGGER_SESSION", "").strip()
     if not raw:
         raise RuntimeError("BLOGGER_SESSION secret is missing")
+    if raw.startswith("["):                       # pasted from Cookie-Editor
+        return _from_cookie_editor(raw)
     return json.loads(gzip.decompress(base64.b64decode(raw)))
 
 def _section(page, title):
@@ -34,7 +53,9 @@ def _section(page, title):
     page.wait_for_timeout(1000)
 
 def _description_box(page):
-    return page.locator('textarea[aria-label*="search description" i] >> visible=true').first
+    return page.locator(
+        'textarea[aria-label*="search description" i], textarea[placeholder*="search description" i], '
+        'input[aria-label*="search description" i], input[placeholder*="search description" i]').locator("visible=true").first
 
 def _set_description(page, text):
     box = _description_box(page)
@@ -44,26 +65,50 @@ def _set_description(page, text):
     box.fill(text)
     box.press("Tab")
 
+# finds the checkbox that sits in the same row as a visible text such as "noindex"
+FIND_BOX = """name => {
+  const sel = 'input[type=checkbox], [role=checkbox]';
+  const seen = e => e.getClientRects().length > 0;
+  for (const el of document.querySelectorAll('body *')) {
+    if (!seen(el) || el.children.length || el.textContent.trim().toLowerCase() !== name) continue;
+    for (let row = el, i = 0; row && i < 5; row = row.parentElement, i++) {
+      const boxes = row.querySelectorAll(sel);
+      if (boxes.length > 1) break;
+      if (boxes.length === 1) { boxes[0].setAttribute('data-ycy', name); return true; }
+    }
+  }
+  const b = [...document.querySelectorAll(sel)].find(e => (e.getAttribute('aria-label') || '').trim().toLowerCase() === name);
+  if (b) { b.setAttribute('data-ycy', name); return true; }
+  return false;
+}"""
+
+def _checkbox(page, name):
+    return page.locator(f'[data-ycy="{name}"]').first if page.evaluate(FIND_BOX, name) else None
+
+def _checked(box):
+    return box.evaluate("e => e.getAttribute('aria-checked') === 'true' || e.checked === true")
+
+def _tick(page, name, on):
+    box = _checkbox(page, name)
+    if box is None:
+        if on:
+            raise RuntimeError(f"robots checkbox '{name}' not found")
+        return
+    if _checked(box) != on:
+        box.click(force=True)
+        page.wait_for_timeout(500)
+        if _checked(box) != on:
+            raise RuntimeError(f"robots checkbox '{name}' did not change")
+
+def _open_robots(page):
+    if _checkbox(page, "noindex") is None:
+        _section(page, "Custom robots? tags")
+
 def _set_robots(page, tags):
-    _section(page, "Custom robots tags")
-    # turn OFF the "default settings" switch, if the panel has one
-    default = page.locator('[role="checkbox"][aria-label*="default" i], [role="switch"][aria-label*="default" i] >> visible=true').first
-    if default.count() and default.get_attribute("aria-checked") == "true":
-        default.click()
-        page.wait_for_timeout(800)
+    _open_robots(page)
+    _tick(page, "default", False)
     for tag in ALL_TAGS[:-1]:
-        name = re.compile(rf"^\s*{tag}\s*$", re.I)
-        box = page.get_by_role("checkbox", name=name).or_(page.get_by_role("switch", name=name))
-        box = box.or_(page.get_by_role("option", name=name)).locator("visible=true").first
-        if not box.count():
-            if tag in tags:
-                raise RuntimeError(f"robots tag '{tag}' not found in the editor")
-            continue
-        state = box.get_attribute("aria-checked") or box.get_attribute("aria-selected")
-        on = state == "true" if state is not None else box.is_checked()
-        if on != (tag in tags):
-            box.click()
-            page.wait_for_timeout(300)
+        _tick(page, tag, tag in tags)
 
 def _debug(page):
     os.makedirs("panel_debug", exist_ok=True)
@@ -88,7 +133,11 @@ def apply(post_id, description):
             if "accounts.google.com" in page.url:
                 raise RuntimeError("Google session expired or blocked: run tools/save_login.py again")
             _set_description(page, text)
-            _set_robots(page, tags)
+            robots_error = None
+            try:
+                _set_robots(page, tags)
+            except Exception as e:          # still save the description
+                robots_error = e
             page.get_by_role("button", name=re.compile(r"^\s*update\s*$", re.I)).locator("visible=true").first.click(timeout=30000)
             page.wait_for_timeout(8000)
             # verify that it was really saved
@@ -98,6 +147,12 @@ def apply(post_id, description):
                 _section(page, "Search description")
             if _description_box(page).input_value() != text:
                 raise RuntimeError("search description was not saved")
+            if robots_error:
+                raise RuntimeError(f"description saved, but robots tags failed: {robots_error}")
+            _open_robots(page)
+            missing = [t for t in tags if _checkbox(page, t) is None or not _checked(_checkbox(page, t))]
+            if missing:
+                raise RuntimeError(f"robots tags were not saved: {missing}")
             log(f"panel: saved description ({len(text)} chars), robots={tags}")
             return True
         except Exception:
