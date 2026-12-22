@@ -111,7 +111,8 @@ class Cortex:
         if len(posts) < 2:
             posts = [{"title": p["title"], "url": p["url"], "labels": [p.get("category")]} for p in self.mem.recent(60) if p.get("url")]
         links = seo.pick_internal_links(posts, art)
-        labels = art["labels"] = seo.labels_for(art, vid)
+        labels = seo.labels_for(art, vid)
+        art["labels"] = seo.topics_for(art)                  # schema keywords, not labels
         html = seo.render(art, image, vid, links, ev)
 
         if self.dry or not self.blog.ready:
