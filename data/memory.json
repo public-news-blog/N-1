@@ -227,6 +227,31 @@
    ],
    "video": true,
    "ts": "2026-12-22T10:47:14+00:00"
+  },
+  {
+   "title": "Catherine Pollard Named UN Interim SG",
+   "url": "https://ycynews.blogspot.com/2026/12/catherine-pollard-named-un-interim-sg.html",
+   "keywords": [
+    "catherine",
+    "pollard",
+    "chief",
+    "caretaker",
+    "interim",
+    "council"
+   ],
+   "category": "World",
+   "voice": "wire",
+   "cluster": "d248dcd98e",
+   "style": "natural|blur_matte",
+   "sources": [
+    "Al Jazeera",
+    "Euronews",
+    "France 24",
+    "The Hindu",
+    "Washington Post"
+   ],
+   "video": true,
+   "ts": "2026-12-22T11:17:54+00:00"
   }
  ],
  "failed": {
@@ -239,7 +264,8 @@
   "08bb6692f4": 1797891304.768773,
   "5bcfc3169f": 1797892155.5558393,
   "0856c33e4f": 1797902187.2016277,
-  "ae6f7d090f": 1797932922.4268475
+  "ae6f7d090f": 1797932922.4268475,
+  "4d4f73d0d6": 1797937848.6778233
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -305,7 +331,8 @@
   "06368b510b",
   "a05ab1642e",
   "9f982e1328",
-  "32b8d8f4df"
+  "32b8d8f4df",
+  "70ca36a335"
  ],
  "events": [
   {
@@ -426,8 +453,6 @@
   }
  ],
  "voices": [
-  "qa",
-  "narrative",
   "explainer",
   "analytical",
   "qa",
@@ -437,14 +462,15 @@
   "qa",
   "narrative",
   "explainer",
-  "analytical"
+  "analytical",
+  "qa",
+  "wire"
  ],
  "stats": {
-  "runs": 21,
-  "posted": 9
+  "runs": 22,
+  "posted": 10
  },
  "styles": [
-  "faded_film|corner_cut",
   "sepia_soft|framed",
   "vivid_magazine|corner_cut",
   "natural|framed",
@@ -463,6 +489,7 @@
   "cinematic|corner_cut",
   "cinematic|blur_matte",
   "vivid_magazine|side_bar",
-  "natural|full_bleed"
+  "natural|full_bleed",
+  "natural|blur_matte"
  ]
 }
