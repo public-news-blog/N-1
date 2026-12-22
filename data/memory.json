@@ -252,6 +252,32 @@
    ],
    "video": true,
    "ts": "2026-12-22T11:17:54+00:00"
+  },
+  {
+   "title": "Death Bets Act Heads To Trump",
+   "url": "https://ycynews.blogspot.com/2026/12/death-bets-act-heads-to-trump.html",
+   "keywords": [
+    "prediction",
+    "market",
+    "death",
+    "bets",
+    "ban",
+    "bill"
+   ],
+   "category": "Politics",
+   "voice": "narrative",
+   "cluster": "44f032f6e6",
+   "style": "cool_steel|full_bleed",
+   "sources": [
+    "BBC",
+    "CNBC",
+    "Cointelegraph",
+    "Engadget",
+    "The Hill",
+    "The Independent"
+   ],
+   "video": false,
+   "ts": "2026-12-22T13:38:42+00:00"
   }
  ],
  "failed": {
@@ -265,7 +291,9 @@
   "5bcfc3169f": 1797892155.5558393,
   "0856c33e4f": 1797902187.2016277,
   "ae6f7d090f": 1797932922.4268475,
-  "4d4f73d0d6": 1797937848.6778233
+  "4d4f73d0d6": 1797937848.6778233,
+  "17c6169227": 1797944638.9652932,
+  "29d51ed003": 1797945942.42273
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -332,7 +360,8 @@
   "a05ab1642e",
   "9f982e1328",
   "32b8d8f4df",
-  "70ca36a335"
+  "70ca36a335",
+  "3af72c9e23"
  ],
  "events": [
   {
@@ -453,9 +482,6 @@
   }
  ],
  "voices": [
-  "explainer",
-  "analytical",
-  "qa",
   "wire",
   "explainer",
   "analytical",
@@ -464,14 +490,16 @@
   "explainer",
   "analytical",
   "qa",
-  "wire"
+  "wire",
+  "explainer",
+  "analytical",
+  "narrative"
  ],
  "stats": {
-  "runs": 22,
-  "posted": 10
+  "runs": 23,
+  "posted": 11
  },
  "styles": [
-  "sepia_soft|framed",
   "vivid_magazine|corner_cut",
   "natural|framed",
   "cool_steel|corner_cut",
@@ -490,6 +518,7 @@
   "cinematic|blur_matte",
   "vivid_magazine|side_bar",
   "natural|full_bleed",
-  "natural|blur_matte"
+  "natural|blur_matte",
+  "cool_steel|full_bleed"
  ]
 }
