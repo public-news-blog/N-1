@@ -15,12 +15,24 @@ def pick_internal_links(posts, art, n=3):
         scored.append((s, p))
     scored.sort(key=lambda x: -x[0])
     out = [p for s, p in scored if s > 0][:n]
-    if len(out) < 2:
-        out += [p for s, p in scored if p not in out][: 2 - len(out)]
     return out[:n]
 
 def labels_for(art, video):
-    return [art["category"]]
+    """Category first (the theme menu needs it), then up to 5 topic labels that really occur in the story."""
+    text = " . ".join([art["title"], art["lead"]] + list(art.get("confirmed") or []))
+    low = text.lower()
+    names = []
+    for m in _NAME.finditer(text):
+        n = _LEAD.sub("", m.group(0)).strip(" .'\u2019")
+        if len(n.split()) >= 2 and not set(n.split()) & _NOT_NAME:
+            names.append(n)
+    labels = [art["category"]]
+    for t in list(art.get("tags") or []) + [art.get("keyword", "")] + names:
+        t = re.sub(r"[^\w .'-]", "", str(t)).strip(" .")
+        if 3 <= len(t) <= 30 and len(t.split()) <= 3 and re.search(rf"\b{re.escape(t.lower())}\b", low) \
+                and not any(t.lower() in x.lower() or x.lower() in t.lower() for x in labels):
+            labels.append(t)
+    return labels[:6]
 
 def clean_points(kp):
     """Key points as a clean list: accepts a list or a plain text block, drops empty/one-letter junk."""
@@ -66,6 +78,30 @@ def emphasise(text, limit=2):
         pos = b
     out.append(esc(text[pos:]))
     return "".join(out)
+
+def _is_repeat(text, seen):
+    t = set(tokens(text))
+    return bool(t) and any(len(t & o) / len(t) >= 0.75 for o in seen)
+
+def dedupe(art):
+    """The article body wins; lists and FAQ that only say the same thing again are dropped."""
+    split = lambda p: re.split(r"(?<=[.!?])\s+(?=[A-Z])", p)
+    seen = [set(tokens(x)) for p in [art["lead"]] + [p for s in art["sections"] for p in s["paras"]] for x in split(p)]
+    def fresh(items, text_of):
+        out = []
+        for item in items or []:
+            text = text_of(item)
+            if not all(_is_repeat(x, seen) for x in split(text)):
+                out.append(item)
+                seen.extend(set(tokens(x)) for x in split(text))
+        return out
+    a = dict(art)
+    a["key_points"] = fresh(clean_points(art.get("key_points")), str)
+    a["confirmed"] = fresh(art.get("confirmed"), str)
+    a["claims"] = fresh(art.get("claims"), lambda c: c["text"])
+    a["unknowns"] = fresh(art.get("unknowns"), str)
+    a["faq"] = fresh(art.get("faq"), lambda f: f["a"])
+    return a
 
 def video_block(video):
     if not video:
@@ -120,7 +156,7 @@ def _logo_url():
         log("logo skipped:", e)
         return ""
 
-def article_schema(art):
+def article_schema(art, image=None):
     """Basic NewsArticle: headline, publication time and publisher (name + logo).
     The theme merges this into its own full NewsArticle, so Google sees only one."""
     site = (getattr(config, "SITE_URL", "") or "https://ycynews.blogspot.com").rstrip("/")
@@ -129,11 +165,26 @@ def article_schema(art):
     if logo:
         pub["logo"] = {"@type": "ImageObject", "url": logo, "width": 300, "height": 60}
     d = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": clip(art["title"], 110),
-         "datePublished": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "publisher": pub}
-    return _ld(d)
+         "datePublished": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "publisher": pub,
+         "description": clip(art.get("lead", ""), 160), "articleSection": art.get("category", ""),
+         "author": {"@type": "Organization", "name": config.SITE_NAME, "url": site + "/"}}
+    d["dateModified"] = d["datePublished"]
+    d["inLanguage"] = "en"
+    d["isAccessibleForFree"] = True
+    if art.get("labels"):
+        d["keywords"] = art["labels"]
+    if image and image.get("url"):
+        d["image"] = [image["url"]]
+    crumbs = [(config.SITE_NAME, site + "/")]
+    if art.get("category"):
+        crumbs.append((art["category"], f'{site}/search/label/{art["category"].replace(" ", "%20")}'))
+    trail = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(crumbs, 1)]}
+    return _ld(d) + "\n" + _ld(trail)
 
 def render(art, image, video, links, evidence):
     """image: {url, alt, credit, page}"""
+    art = dedupe(art)
     h = []
     h.append(f'<p class="lead">{esc(art["lead"])}</p>')
     h.append('<figure class="separator">'
@@ -171,6 +222,6 @@ def render(art, image, video, links, evidence):
     h.append(f'<div class="sources"><h2>Sources</h2><ul>{src}</ul>'
              '<p>This report was compiled from the outlets above, written with AI assistance, and checked automatically against those sources. '
              'Figures and quotes that could not be matched to a source were removed. See our <a href="/p/editorial-policy.html">editorial policy</a>.</p></div>')
-    h.append(article_schema(art))
+    h.append(article_schema(art, image))
     h.append(video_schema(video))
     return "\n".join(x for x in h if x)
