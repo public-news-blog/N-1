@@ -1,10 +1,11 @@
 """Long-term memory of the brain (committed back to the repo after each run)."""
 import json, os, time
-from .util import utcnow
+from .util import utcnow, sha
+from . import config
 
 PATH = "data/memory.json"
 
-DEFAULT = {"posts": [], "failed": {}, "channels": {}, "used_images": [], "events": [], "voices": [], "stats": {"runs": 0, "posted": 0}}
+DEFAULT = {"posts": [], "seen": [], "failed": {}, "channels": {}, "used_images": [], "events": [], "voices": [], "stats": {"runs": 0, "posted": 0}}
 
 class Memory:
     def __init__(self, d):
@@ -23,7 +24,7 @@ class Memory:
         return cls(d)
 
     def save(self):
-        self.d["posts"] = self.d["posts"][-500:]
+        self.d["posts"] = self.d["posts"][-1000:]
         self.d["used_images"] = self.d["used_images"][-800:]
         self.d["events"] = self.d["events"][-150:]
         self.d["voices"] = self.d["voices"][-12:]
@@ -38,8 +39,23 @@ class Memory:
         self.d["events"].append({"t": utcnow().isoformat(timespec="seconds"), "m": str(msg)[:300]})
 
     def posts_today(self):
-        day = utcnow().strftime("%Y-%m-%d")
-        return sum(1 for p in self.d["posts"] if p.get("ts", "").startswith(day))
+        """Automatic posts of the current US Eastern day (manual posts are not counted)."""
+        import datetime as dt
+        day = utcnow().astimezone(config.TIMEZONE).date()
+        n = 0
+        for p in self.d["posts"]:
+            if p.get("manual") or not p.get("ts"):
+                continue
+            t = dt.datetime.fromisoformat(p["ts"])
+            if t.tzinfo is None:
+                t = t.replace(tzinfo=dt.timezone.utc)
+            n += t.astimezone(config.TIMEZONE).date() == day
+        return n
+
+    def seen_before(self, cluster):
+        """True if any source article of this story was already used for a post (kept forever)."""
+        seen = set(self.d["seen"])
+        return any(sha(i.link) in seen for i in cluster.items if i.link)
 
     def minutes_since_last(self):
         if not self.d["posts"]:
@@ -54,12 +70,12 @@ class Memory:
     def recent(self, n=6):
         return self.d["posts"][-n:]
 
-    def is_duplicate(self, keywords, days=5):
+    def is_duplicate(self, keywords, days=14):
         import datetime as dt
         ks = set(keywords)
         if not ks:
             return False
-        for p in self.d["posts"][-120:]:
+        for p in self.d["posts"]:
             try:
                 age = (utcnow() - dt.datetime.fromisoformat(p["ts"])).total_seconds() / 86400
             except Exception:
