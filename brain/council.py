@@ -34,7 +34,8 @@ DESKS = [
      "dates, quotes, causes or outcomes, and allegations written as if they were confirmed."),
     ("neutrality desk", lambda: config.REVIEW_MODEL,
      "You are the NEUTRALITY AND SAFETY DESK. Find statements that take sides, speculate, predict, insult, blame a named person or "
-     "group without a source, or present an unconfirmed claim as fact."),
+     "group without a source, or present an unconfirmed claim as fact. In crime stories, also find any wording that treats "
+     "an unconvicted person as guilty, names a minor or a victim of a sexual offence, or gives graphic detail."),
     ("clarity desk", lambda: config.FAST_MODEL,
      "You are the CLARITY DESK. Find sentences that are confusing, repeat earlier text, contradict another sentence, are cut off, "
      "or are not plain English."),
