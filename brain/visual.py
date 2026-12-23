@@ -310,7 +310,7 @@ def _tag(im, r, category, accent):
         dark = sum(accent) > 560
         d.text((x + 18, y + 10 - y0), txt, font=f, fill=(15, 15, 15, 255) if dark else (255, 255, 255, 255))
     if r["mark"]:
-        f = _font(26); t = "YCY NEWS"
+        f = _font(26); t = "AI NEWS REPORTER"
         x0, y0, x1, y1 = d.textbbox((0, 0), t, font=f)
         px, py = W - (x1 - x0) - 48, H - (y1 - y0) - 52
         d.text((px + 2, py + 2), t, font=f, fill=(0, 0, 0, 130))
