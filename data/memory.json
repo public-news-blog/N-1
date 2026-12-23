@@ -360,6 +360,34 @@
    "video": false,
    "manual": false,
    "ts": "2026-12-23T05:45:57+00:00"
+  },
+  {
+   "title": "Maradona Medical Conviction Highlights",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/maradona-medical-conviction-highlights.html",
+   "keywords": [
+    "medical",
+    "maradona",
+    "death",
+    "maradona'",
+    "convicted",
+    "six"
+   ],
+   "category": "Health",
+   "voice": "wire",
+   "cluster": "672b399c7c",
+   "style": "vivid_magazine|bottom_fade",
+   "sources": [
+    "BBC",
+    "CBS Sports",
+    "DW",
+    "France 24",
+    "The Guardian",
+    "The Hindu",
+    "The Independent"
+   ],
+   "video": true,
+   "manual": true,
+   "ts": "2026-12-23T09:25:26+00:00"
   }
  ],
  "failed": {
@@ -443,7 +471,8 @@
   "3af72c9e23",
   "98fef1e00d",
   "975bb230b4",
-  "6e8ca3d88c"
+  "6e8ca3d88c",
+  "3ff9047c07"
  ],
  "events": [
   {
@@ -564,7 +593,6 @@
   }
  ],
  "voices": [
-  "explainer",
   "analytical",
   "narrative",
   "wire",
@@ -575,14 +603,14 @@
   "wire",
   "analytical",
   "explainer",
-  "qa"
+  "qa",
+  "wire"
  ],
  "stats": {
-  "runs": 28,
-  "posted": 14
+  "runs": 29,
+  "posted": 15
  },
  "styles": [
-  "natural|full_bleed",
   "faded_film|framed",
   "cinematic|blur_matte",
   "noir_blue|blur_matte",
@@ -601,10 +629,12 @@
   "cool_steel|full_bleed",
   "natural|framed",
   "warm_documentary|blur_matte",
-  "mono_contrast|blur_matte"
+  "mono_contrast|blur_matte",
+  "vivid_magazine|bottom_fade"
  ],
  "seen": [
   "d92889b86d",
-  "609228e141"
+  "609228e141",
+  "8186d42264"
  ]
 }
