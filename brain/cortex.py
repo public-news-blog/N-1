@@ -95,7 +95,7 @@ class Cortex:
             self.mem.d["used_images"].append(sha(cand["url"]))
         else:
             im, recipe = visual.brand_card(art["keyword"], art["category"]), {"grade": "brand_card", "layout": "card"}
-            credit, page = "YCY News graphic", ""
+            credit, page = "AI News Reporter graphic", ""
         path = visual.save(im, art["keyword"], "preview" if self.dry else "site_images")
         if self.dry:
             url = os.path.abspath(path)
@@ -172,6 +172,6 @@ def write_summary():
     if p:
         try:
             with open(p, "a", encoding="utf-8") as f:
-                f.write("### YCY Brain log\n```\n" + "\n".join(LOG[-60:]) + "\n```\n")
+                f.write("### AI News Reporter log\n```\n" + "\n".join(LOG[-60:]) + "\n```\n")
         except Exception:
             pass
