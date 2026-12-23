@@ -24,6 +24,9 @@ CAT_WORDS = {
     "Security": "hack cyber breach ransomware malware vulnerability",
     "Automotive": "car ev electric vehicle tesla ford toyota recall",
     "Travel": "airline flight airport tourism travel hotel",
+    "Crime": "police arrested charged murder suspect shooting stabbing robbery fraud court jailed sentenced trial",
+    "History": "archaeologists archaeology ancient fossil excavation century medieval artefact museum heritage",
+    "Future": "future futuristic quantum fusion breakthrough prototype humanoid next-generation",
     "Education": "school university student teacher exam college",
     "Weather": "storm hurricane typhoon heatwave snow forecast cyclone",
 }
