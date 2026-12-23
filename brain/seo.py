@@ -163,7 +163,7 @@ def _logo_url():
 def article_schema(art, image=None):
     """Basic NewsArticle: headline, publication time and publisher (name + logo).
     The theme merges this into its own full NewsArticle, so Google sees only one."""
-    site = (getattr(config, "SITE_URL", "") or "https://ycynews.blogspot.com").rstrip("/")
+    site = (getattr(config, "SITE_URL", "") or "https://ai-newsreporter.blogspot.com").rstrip("/")
     pub = {"@type": "NewsMediaOrganization", "name": config.SITE_NAME, "url": site + "/"}
     logo = _logo_url()
     if logo:
