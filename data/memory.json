@@ -434,6 +434,35 @@
    "video": true,
    "manual": true,
    "ts": "2026-12-23T13:52:10+00:00"
+  },
+  {
+   "title": "Lebanese Protests: Airport Struggles Amid Roadblocks",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/lebanese-protests-airport-struggles.html",
+   "keywords": [
+    "hezbollah",
+    "beirut",
+    "supporter",
+    "protest",
+    "road",
+    "block"
+   ],
+   "category": "World",
+   "voice": "analytical",
+   "cluster": "d3b2428260",
+   "style": "natural|full_bleed",
+   "sources": [
+    "ABC News",
+    "Al Jazeera",
+    "BBC",
+    "DW",
+    "Euronews",
+    "France 24",
+    "Hindustan Times",
+    "New York Times"
+   ],
+   "video": true,
+   "manual": false,
+   "ts": "2026-12-23T18:01:25+00:00"
   }
  ],
  "failed": {
@@ -454,7 +483,11 @@
   "3ffdea5880": 1798026334.1890662,
   "415571d63f": 1798027889.0582104,
   "ef93fde2bd": 1798028447.9701245,
-  "211349e10a": 1798032995.040755
+  "211349e10a": 1798032995.040755,
+  "98faa31bfc": 1798044044.1762455,
+  "adb751e8e5": 1798045070.3460898,
+  "52ae6c1370": 1798046161.4695845,
+  "1fa31f053c": 1798047692.582996
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -528,7 +561,8 @@
   "6e8ca3d88c",
   "3ff9047c07",
   "307d8d6074",
-  "cd5a0c7a79"
+  "cd5a0c7a79",
+  "163e5c8a23"
  ],
  "events": [
   {
@@ -661,25 +695,24 @@
   }
  ],
  "voices": [
-  "analytical",
-  "wire",
-  "narrative",
-  "qa",
-  "explainer",
   "wire",
   "analytical",
   "narrative",
   "qa",
   "wire",
   "explainer",
-  "narrative"
+  "narrative",
+  "analytical",
+  "qa",
+  "wire",
+  "explainer",
+  "analytical"
  ],
  "stats": {
-  "runs": 34,
-  "posted": 17
+  "runs": 36,
+  "posted": 18
  },
  "styles": [
-  "noir_blue|blur_matte",
   "sepia_soft|corner_cut",
   "noir_blue|bottom_fade",
   "natural|blur_matte",
@@ -698,12 +731,16 @@
   "mono_contrast|blur_matte",
   "vivid_magazine|bottom_fade",
   "cinematic|framed",
-  "vivid_magazine|side_bar"
+  "vivid_magazine|side_bar",
+  "natural|full_bleed"
  ],
  "seen": [
   "d92889b86d",
   "609228e141",
   "8186d42264",
-  "d4942b8218"
+  "d4942b8218",
+  "146e7760f8",
+  "ce0db22f7d",
+  "50117f3b45"
  ]
 }
