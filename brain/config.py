@@ -1,4 +1,4 @@
-"""YCY Brain - central configuration. Everything here is pre-filled; edit only if you want to."""
+"""AI News Reporter Brain - central configuration. Everything here is pre-filled; edit only if you want to."""
 import os
 from zoneinfo import ZoneInfo
 
@@ -8,7 +8,7 @@ def _i(k, d):
     except Exception:
         return d
 
-SITE_NAME = "YCY News"
+SITE_NAME = "AI News Reporter"
 SITE_URL = os.getenv("SITE_URL", "")      # your blog address, e.g. https://yourblog.blogspot.com (no trailing slash)
 LOGO_URL = os.getenv("LOGO_URL", "")      # optional: direct link to your logo image
 REPO = os.getenv("GITHUB_REPOSITORY", "")
@@ -54,8 +54,8 @@ MIN_SOURCES = _i("MIN_SOURCES", 3)       # a story must appear in this many diff
 MAX_AGE_HOURS = _i("MAX_AGE_HOURS", 36)
 
 # Site sections (they must match the menu labels in the theme)
-CATEGORIES = ["World", "Politics", "Business", "Technology", "Sports",
-              "Health", "AI", "Fact Check", "Entertainment", "Environment", "Education"]
+CATEGORIES = ["AI", "World", "Politics", "Business", "Technology", "Science", "Sports", "Health",
+              "Fact Check", "Entertainment", "Environment", "Education", "Crime", "History", "Future"]
 
 # (publisher, feed url, default category) - one publisher counts ONCE per story, however many feeds it has
 RSS_FEEDS = [
@@ -167,9 +167,23 @@ RSS_FEEDS += [
     ("BBC", "https://feeds.bbci.co.uk/news/education/rss.xml", "Education"),
 ]
 
+RSS_FEEDS += [
+    ("The Guardian", "https://www.theguardian.com/uk/ukcrime/rss", "Crime"),
+    ("The Guardian", "https://www.theguardian.com/us-news/us-crime/rss", "Crime"),
+    ("The Independent", "https://www.independent.co.uk/news/uk/crime/rss", "Crime"),
+    ("CBS News", "https://www.cbsnews.com/latest/rss/crime", "Crime"),
+    ("The Guardian", "https://www.theguardian.com/science/archaeology/rss", "History"),
+    ("Smithsonian", "https://www.smithsonianmag.com/rss/history/", "History"),
+    ("ScienceDaily", "https://www.sciencedaily.com/rss/fossils_ruins.xml", "History"),
+    ("Phys.org", "https://phys.org/rss-feed/science-news/archaeology-fossils/", "History"),
+    ("MIT Technology Review", "https://www.technologyreview.com/feed/", "Future"),
+    ("SingularityHub", "https://singularityhub.com/feed/", "Future"),
+    ("Futurism", "https://futurism.com/feed", "Future"),
+]
+
 # Other feed labels are filed under one of the sections. None = that feed is skipped.
 CATEGORY_MAP = {
-    "Science": "Technology", "Security": "Technology", "Automotive": "Technology",
+    "Security": "Technology", "Automotive": "Technology",
     "Economy": "Business", "Finance": "Business", "Markets": "Business", "Crypto": "Business", "Banking": "Business",
     "Real Estate": "Business", "Agriculture": "Business", "Energy": "Business",
     "Weather": "Environment", "Movies": "Entertainment", "Lifestyle": None, "Travel": None,
