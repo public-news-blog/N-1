@@ -43,6 +43,14 @@ def pick_voice(mem):
     mem.d["voices"].append(v)
     return v
 
+# extra newsroom rules for sensitive sections
+DESK_RULES = {
+    "Crime": "A suspect is innocent until convicted: write 'accused' or 'charged', attribute allegations, do not name minors or victims of sexual offences, no graphic detail.",
+    "History": "Separate established findings from researchers' interpretations and attribute each interpretation.",
+    "Future": "Report only announced plans or published research, say who expects what, and never present a forecast as fact.",
+    "Science": "Name who did the research and do not overstate what one study shows.",
+}
+
 def _facts_text(f):
     lines = ["CONFIRMED FACTS:"] + [f"- {x}" for x in f["confirmed"]]
     if f.get("claims"):
@@ -53,6 +61,8 @@ def _facts_text(f):
         lines += ["BACKGROUND:"] + [f"- {x}" for x in f["background"]]
     if f.get("unknowns"):
         lines += ["STILL UNKNOWN:"] + [f"- {x}" for x in f["unknowns"]]
+    if f.get("category") in DESK_RULES:
+        lines += ["EDITORIAL RULE (follow it, never quote it):", DESK_RULES[f["category"]]]
     return "\n".join(lines)
 
 # ---- the "human polish": machine-sounding phrases are replaced with what a reporter would write
