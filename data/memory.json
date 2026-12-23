@@ -333,14 +333,36 @@
    "video": true,
    "manual": true,
    "ts": "2026-12-22T19:36:14+00:00"
+  },
+  {
+   "title": "Las Vegas NBA",
+   "url": "https://ycynews.blogspot.com/2026/12/las-vegas-nba.html",
+   "keywords": [
+    "vega",
+    "las",
+    "nba",
+    "team",
+    "expansion",
+    "franchise"
+   ],
+   "category": "Sports",
+   "voice": "qa",
+   "cluster": "0a2b33efdb",
+   "style": "mono_contrast|blur_matte",
+   "sources": [
+    "BBC",
+    "CBS Sports",
+    "Japan Times",
+    "NBC News",
+    "Sky Sports",
+    "The Guardian"
+   ],
+   "video": false,
+   "manual": false,
+   "ts": "2026-12-23T05:45:57+00:00"
   }
  ],
  "failed": {
-  "e10e0250b3": 1797889502.1582038,
-  "dbf55923bb": 1797890595.4802158,
-  "08bb6692f4": 1797891304.768773,
-  "5bcfc3169f": 1797892155.5558393,
-  "0856c33e4f": 1797902187.2016277,
   "ae6f7d090f": 1797932922.4268475,
   "4d4f73d0d6": 1797937848.6778233,
   "17c6169227": 1797944638.9652932,
@@ -420,7 +442,8 @@
   "70ca36a335",
   "3af72c9e23",
   "98fef1e00d",
-  "975bb230b4"
+  "975bb230b4",
+  "6e8ca3d88c"
  ],
  "events": [
   {
@@ -541,7 +564,6 @@
   }
  ],
  "voices": [
-  "wire",
   "explainer",
   "analytical",
   "narrative",
@@ -552,14 +574,14 @@
   "narrative",
   "wire",
   "analytical",
-  "explainer"
+  "explainer",
+  "qa"
  ],
  "stats": {
-  "runs": 27,
-  "posted": 13
+  "runs": 28,
+  "posted": 14
  },
  "styles": [
-  "cool_steel|corner_cut",
   "natural|full_bleed",
   "faded_film|framed",
   "cinematic|blur_matte",
@@ -578,7 +600,8 @@
   "natural|blur_matte",
   "cool_steel|full_bleed",
   "natural|framed",
-  "warm_documentary|blur_matte"
+  "warm_documentary|blur_matte",
+  "mono_contrast|blur_matte"
  ],
  "seen": [
   "d92889b86d",
