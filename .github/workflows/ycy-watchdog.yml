@@ -14,16 +14,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Keep the brain alive
+      - name: Keep the timer and the brain alive
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh workflow enable ycy-brain.yml --repo "$GITHUB_REPOSITORY" || true
-          last=$(gh run list --workflow ycy-brain.yml --repo "$GITHUB_REPOSITORY" --limit 1 --json createdAt -q '.[0].createdAt' || true)
-          now=$(date +%s)
-          if [ -z "$last" ] || [ $(( now - $(date -d "$last" +%s) )) -gt 10800 ]; then
-            echo "main workflow silent for >3h - waking it up"
-            gh workflow run ycy-brain.yml --repo "$GITHUB_REPOSITORY" -f auto=true -f force=false -f posts=1 -f dry_run=false || true
+          gh workflow enable ycy-timer.yml --repo "$GITHUB_REPOSITORY" || true
+          active=$(gh run list --workflow ycy-timer.yml --repo "$GITHUB_REPOSITORY" --limit 10 --json status -q '[.[] | select(.status != "completed")] | length' || echo 0)
+          if [ "$active" = "0" ]; then
+            echo "timer is not running - starting it"
+            gh workflow run ycy-timer.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" || true
           fi
           # weekly keep-alive commit so GitHub never disables scheduled workflows (60-day rule)
           if [ "$(date +%u)" = "7" ]; then
