@@ -129,12 +129,12 @@ def _ld(d):
     """JSON-LD script tag; '</' is escaped so the data can never close the script early."""
     return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
-LOGO_PATH = "site_images/logo.png"
+LOGO_PATH = "site_images/anr-logo.png"
 
 def _logo_url():
     """Public URL of the publisher logo. Uses LOGO_URL if set; otherwise creates a simple
-    300x60 text logo once (site_images/logo.png) and serves it through jsDelivr.
-    Upload your own logo.png to site_images/ at any time and it is used automatically."""
+    300x60 text logo once (site_images/anr-logo.png) and serves it through jsDelivr.
+    Upload your own anr-logo.png to site_images/ at any time and it is used automatically."""
     if getattr(config, "LOGO_URL", ""):
         return config.LOGO_URL
     if not config.REPO:
@@ -193,7 +193,7 @@ def render(art, image, video, links, evidence):
     h.append(f'<p class="lead">{esc(art["lead"])}</p>')
     h.append('<figure class="separator">'
              f'<img src="{esc(image["url"])}" alt="{esc(image["alt"])}" width="{int(image.get("w") or 1600)}" height="{int(image.get("h") or 900)}" fetchpriority="high" decoding="async" />'
-             f'<figcaption>Image: {esc(image["credit"])}. Edited by YCY News.</figcaption></figure>')
+             f'<figcaption>Image: {esc(image["credit"])}. Edited by AI News Reporter.</figcaption></figure>')
     kps = clean_points(art.get("key_points"))
     if kps:
         h.append('<div class="key-points"><h2>Key points</h2><ul>' + "".join(f"<li>{esc(k)}</li>" for k in kps) + "</ul></div>")
@@ -220,7 +220,7 @@ def render(art, image, video, links, evidence):
         h.append("<h2>Frequently asked questions</h2>" +
                  "".join(f'<div class="faq-item"><h3>{esc(f["q"])}</h3><p>{esc(f["a"])}</p></div>' for f in art["faq"]))
     if links:
-        h.append("<h2>Related reading on YCY News</h2><ul>" +
+        h.append("<h2>Related reading on AI News Reporter</h2><ul>" +
                  "".join(f'<li><a href="{esc(l["url"])}">{esc(l["title"])}</a></li>' for l in links) + "</ul>")
     src = "".join(f'<li>{esc(e["publisher"])}: {esc(clip(e["title"], 110))}</li>' for e in evidence)
     h.append(f'<div class="sources"><h2>Sources</h2><ul>{src}</ul>'
