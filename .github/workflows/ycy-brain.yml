@@ -3,14 +3,14 @@ name: YCY Brain
 on:
   schedule:
     - cron: "7,27,47 * * * *"     # backup heartbeat (avoids the busy top of the hour)
-  workflow_dispatch:               # the manual button and the external timer
+  workflow_dispatch:               # the manual button and YCY Timer
     inputs:
       force:
         description: "Publish now (ignore the brain's own timing)"
         type: boolean
         default: true
       auto:
-        description: "Used by the watchdog and external timer - leave off"
+        description: "Used by the watchdog and YCY Timer - leave off"
         type: boolean
         default: false
       posts:
