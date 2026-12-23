@@ -388,6 +388,29 @@
    "video": true,
    "manual": true,
    "ts": "2026-12-23T09:25:26+00:00"
+  },
+  {
+   "title": "Cambridge Chancellor Under Pressure",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/cambridge-chancellor-under-pressure.html",
+   "keywords": [
+    "chancellor",
+    "cambridge",
+    "misconduct",
+    "vice-chancellor",
+    "university",
+    "resign"
+   ],
+   "category": "Education",
+   "voice": "wire",
+   "cluster": "3ff0d14bbf",
+   "style": "cinematic|framed",
+   "sources": [
+    "New York Times",
+    "The Guardian"
+   ],
+   "video": false,
+   "manual": true,
+   "ts": "2026-12-23T12:32:54+00:00"
   }
  ],
  "failed": {
@@ -407,7 +430,9 @@
   "98f2dbfda1": 1798023579.6590924,
   "0d0744958c": 1798024605.7726707,
   "d74d4beeb6": 1798025420.480958,
-  "3ffdea5880": 1798026334.1890662
+  "3ffdea5880": 1798026334.1890662,
+  "415571d63f": 1798027889.0582104,
+  "ef93fde2bd": 1798028447.9701245
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -479,7 +504,8 @@
   "98fef1e00d",
   "975bb230b4",
   "6e8ca3d88c",
-  "3ff9047c07"
+  "3ff9047c07",
+  "307d8d6074"
  ],
  "events": [
   {
@@ -612,9 +638,6 @@
   }
  ],
  "voices": [
-  "explainer",
-  "qa",
-  "wire",
   "narrative",
   "explainer",
   "analytical",
@@ -623,14 +646,16 @@
   "qa",
   "explainer",
   "wire",
-  "analytical"
+  "analytical",
+  "narrative",
+  "qa",
+  "wire"
  ],
  "stats": {
-  "runs": 32,
-  "posted": 15
+  "runs": 33,
+  "posted": 16
  },
  "styles": [
-  "faded_film|framed",
   "cinematic|blur_matte",
   "noir_blue|blur_matte",
   "sepia_soft|corner_cut",
@@ -649,7 +674,8 @@
   "natural|framed",
   "warm_documentary|blur_matte",
   "mono_contrast|blur_matte",
-  "vivid_magazine|bottom_fade"
+  "vivid_magazine|bottom_fade",
+  "cinematic|framed"
  ],
  "seen": [
   "d92889b86d",
