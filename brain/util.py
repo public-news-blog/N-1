@@ -3,7 +3,7 @@ from urllib.parse import urlparse
 import requests
 
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
-      "Chrome/124.0 Safari/537.36 YCYNewsBot/1.0")
+      "Chrome/124.0 Safari/537.36 AINewsReporterBot/1.0")
 LOG = []
 
 def log(*a):
