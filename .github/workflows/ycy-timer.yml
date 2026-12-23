@@ -25,20 +25,35 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Watch the clock and start the brain when a post is due
+      - name: Publish every post that is due, even if its time has passed
         run: |
           last=0
           end=$(( $(date +%s) + 20400 ))     # about 5h40m, then hand over
           while [ "$(date +%s)" -lt "$end" ]; do
             git fetch -q --depth 1 origin "$GITHUB_REF_NAME" && git reset -q --hard FETCH_HEAD || echo "could not refresh"
 
-            due=$(python3 -c 'from brain import chief; from brain.memory import Memory; from brain.util import utcnow; d = Memory.load().posts_today(); n = chief.due_now(utcnow()); print("yes" if d < n else "no", d, n)' || echo "error")
+            # owed = posts whose time has come (plus yesterday's missed ones) minus posts done
+            owed=$(python3 - <<'PY' || echo "error"
+          import datetime as dt
+          from brain import chief, config
+          from brain.memory import Memory
+          from brain.util import utcnow
+
+          now = utcnow()
+          today = now.astimezone(config.TIMEZONE).date()
+          yesterday = today - dt.timedelta(days=1)
+          done = [dt.datetime.fromisoformat(p["ts"]).astimezone(config.TIMEZONE).date()
+                  for p in Memory.load().d["posts"] if p.get("ts") and not p.get("manual")]
+          missed = max(0, config.daily_quota(yesterday.isoformat()) - done.count(yesterday))
+          print(max(0, missed + chief.due_now(now) - done.count(today)))
+          PY
+            )
             busy=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ycy-brain.yml --limit 10 --json status -q '[.[] | select(.status != "completed")] | length' || echo "unknown")
-            echo "$(date -u '+%H:%M UTC') due/done/expected=$due busy=$busy"
+            echo "$(date -u '+%H:%M UTC') posts owed=$owed busy=$busy"
 
             now=$(date +%s)
-            if [[ "$due" == yes* ]] && [ "$busy" = "0" ] && [ $(( now - last )) -ge 1800 ]; then
-              if gh workflow run ycy-brain.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f auto=true -f force=false -f posts=1 -f dry_run=false; then
+            if [[ "$owed" =~ ^[1-9][0-9]*$ ]] && [ "$busy" = "0" ] && [ $(( now - last )) -ge 1800 ]; then
+              if gh workflow run ycy-brain.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f auto=true -f force=true -f posts=1 -f dry_run=false; then
                 last=$now
                 echo "brain started"
               fi
