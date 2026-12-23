@@ -1,0 +1,51 @@
+name: YCY Timer
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/ycy-timer.yml"
+  schedule:
+    - cron: "13,43 * * * *"      # only restarts the clock if it ever stops
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: ycy-timer
+  cancel-in-progress: false
+
+jobs:
+  clock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Watch the clock and start the brain when a post is due
+        run: |
+          last=0
+          end=$(( $(date +%s) + 20400 ))     # about 5h40m, then hand over
+          while [ "$(date +%s)" -lt "$end" ]; do
+            git fetch -q --depth 1 origin "$GITHUB_REF_NAME" && git reset -q --hard FETCH_HEAD || echo "could not refresh"
+
+            due=$(python3 -c 'from brain import chief; from brain.memory import Memory; from brain.util import utcnow; d = Memory.load().posts_today(); n = chief.due_now(utcnow()); print("yes" if d < n else "no", d, n)' || echo "error")
+            busy=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ycy-brain.yml --limit 10 --json status -q '[.[] | select(.status != "completed")] | length' || echo "unknown")
+            echo "$(date -u '+%H:%M UTC') due/done/expected=$due busy=$busy"
+
+            now=$(date +%s)
+            if [[ "$due" == yes* ]] && [ "$busy" = "0" ] && [ $(( now - last )) -ge 1800 ]; then
+              if gh workflow run ycy-brain.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f auto=true -f force=false -f posts=1 -f dry_run=false; then
+                last=$now
+                echo "brain started"
+              fi
+            fi
+            sleep 300
+          done
+
+      - name: Hand over to the next clock
+        if: ${{ !cancelled() }}
+        run: gh workflow run ycy-timer.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
