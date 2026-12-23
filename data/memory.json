@@ -463,15 +463,37 @@
    "video": true,
    "manual": false,
    "ts": "2026-12-23T18:01:25+00:00"
+  },
+  {
+   "title": "Eisenkot-Trump Meeting: New Era for US-Israel Ties",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/eisenkot-trump-meeting-new-era-for-us.html",
+   "keywords": [
+    "eisenkot",
+    "trump",
+    "meeting",
+    "prime",
+    "mar-a-lago",
+    "minister"
+   ],
+   "category": "Politics",
+   "voice": "analytical",
+   "cluster": "3350155f0c",
+   "style": "natural|corner_cut",
+   "sources": [
+    "BBC",
+    "CBS News",
+    "France 24",
+    "NPR",
+    "New York Times",
+    "The Guardian",
+    "The Hindu"
+   ],
+   "video": true,
+   "manual": false,
+   "ts": "2026-12-23T22:50:25+00:00"
   }
  ],
  "failed": {
-  "87c6767468": 1797963982.6369724,
-  "49440334a7": 1797964834.3529813,
-  "214eb0d232": 1797965448.211354,
-  "fe36cbf893": 1797966351.0074334,
-  "d0a197a007": 1797967069.9633048,
-  "d26a0c6adf": 1797967752.1918132,
   "5e8d4b437f": 1798019400.9363513,
   "1f23ebfb4f": 1798020174.4033942,
   "cb634c4dc1": 1798020916.1518524,
@@ -487,7 +509,11 @@
   "98faa31bfc": 1798044044.1762455,
   "adb751e8e5": 1798045070.3460898,
   "52ae6c1370": 1798046161.4695845,
-  "1fa31f053c": 1798047692.582996
+  "1fa31f053c": 1798047692.582996,
+  "85e0ddf28a": 1798061531.2878258,
+  "72432a7147": 1798062614.4645998,
+  "10e16fd019": 1798063738.377922,
+  "019d78e7d2": 1798064933.5807164
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -562,7 +588,8 @@
   "3ff9047c07",
   "307d8d6074",
   "cd5a0c7a79",
-  "163e5c8a23"
+  "163e5c8a23",
+  "8a7e639bf0"
  ],
  "events": [
   {
@@ -695,25 +722,24 @@
   }
  ],
  "voices": [
-  "wire",
-  "analytical",
-  "narrative",
-  "qa",
-  "wire",
   "explainer",
   "narrative",
   "analytical",
   "qa",
   "wire",
+  "explainer",
+  "analytical",
+  "qa",
+  "wire",
+  "narrative",
   "explainer",
   "analytical"
  ],
  "stats": {
-  "runs": 36,
-  "posted": 18
+  "runs": 38,
+  "posted": 19
  },
  "styles": [
-  "sepia_soft|corner_cut",
   "noir_blue|bottom_fade",
   "natural|blur_matte",
   "cool_steel|full_bleed",
@@ -732,7 +758,8 @@
   "vivid_magazine|bottom_fade",
   "cinematic|framed",
   "vivid_magazine|side_bar",
-  "natural|full_bleed"
+  "natural|full_bleed",
+  "natural|corner_cut"
  ],
  "seen": [
   "d92889b86d",
@@ -741,6 +768,9 @@
   "d4942b8218",
   "146e7760f8",
   "ce0db22f7d",
-  "50117f3b45"
+  "50117f3b45",
+  "ef59c345f6",
+  "2ef2c9dab1",
+  "e605c2befe"
  ]
 }
