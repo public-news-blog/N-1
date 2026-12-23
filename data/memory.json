@@ -590,6 +590,10 @@
   {
    "t": "2026-12-22T10:10:35+00:00",
    "m": "panel failed: BrowserType.launch: Executable doesn't exist at /home/runner/.cache/ms-playwright/chromium_headless_shell-1187/chrome-linux/headless_shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the foll"
+  },
+  {
+   "t": "2026-12-23T09:26:06+00:00",
+   "m": "panel failed: Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"text=/^\\\\s*Search description\\\\s*$/i\").filter(visible=True).first to be visible\n"
   }
  ],
  "voices": [
