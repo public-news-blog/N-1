@@ -411,11 +411,32 @@
    "video": false,
    "manual": true,
    "ts": "2026-12-23T12:32:54+00:00"
+  },
+  {
+   "title": "Aristotle Mosaic Discovery",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/aristotle-mosaic-discovery.html",
+   "keywords": [
+    "great",
+    "aristotle",
+    "taught",
+    "archaeologist",
+    "mosaic",
+    "alexander"
+   ],
+   "category": "History",
+   "voice": "narrative",
+   "cluster": "de57d25548",
+   "style": "vivid_magazine|side_bar",
+   "sources": [
+    "ABC News",
+    "The Guardian"
+   ],
+   "video": true,
+   "manual": true,
+   "ts": "2026-12-23T13:52:10+00:00"
   }
  ],
  "failed": {
-  "17c6169227": 1797944638.9652932,
-  "29d51ed003": 1797945942.42273,
   "87c6767468": 1797963982.6369724,
   "49440334a7": 1797964834.3529813,
   "214eb0d232": 1797965448.211354,
@@ -432,7 +453,8 @@
   "d74d4beeb6": 1798025420.480958,
   "3ffdea5880": 1798026334.1890662,
   "415571d63f": 1798027889.0582104,
-  "ef93fde2bd": 1798028447.9701245
+  "ef93fde2bd": 1798028447.9701245,
+  "211349e10a": 1798032995.040755
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -505,7 +527,8 @@
   "975bb230b4",
   "6e8ca3d88c",
   "3ff9047c07",
-  "307d8d6074"
+  "307d8d6074",
+  "cd5a0c7a79"
  ],
  "events": [
   {
@@ -638,8 +661,6 @@
   }
  ],
  "voices": [
-  "narrative",
-  "explainer",
   "analytical",
   "wire",
   "narrative",
@@ -649,14 +670,15 @@
   "analytical",
   "narrative",
   "qa",
-  "wire"
+  "wire",
+  "explainer",
+  "narrative"
  ],
  "stats": {
-  "runs": 33,
-  "posted": 16
+  "runs": 34,
+  "posted": 17
  },
  "styles": [
-  "cinematic|blur_matte",
   "noir_blue|blur_matte",
   "sepia_soft|corner_cut",
   "noir_blue|bottom_fade",
@@ -675,11 +697,13 @@
   "warm_documentary|blur_matte",
   "mono_contrast|blur_matte",
   "vivid_magazine|bottom_fade",
-  "cinematic|framed"
+  "cinematic|framed",
+  "vivid_magazine|side_bar"
  ],
  "seen": [
   "d92889b86d",
   "609228e141",
-  "8186d42264"
+  "8186d42264",
+  "d4942b8218"
  ]
 }
