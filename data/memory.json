@@ -391,8 +391,6 @@
   }
  ],
  "failed": {
-  "ae6f7d090f": 1797932922.4268475,
-  "4d4f73d0d6": 1797937848.6778233,
   "17c6169227": 1797944638.9652932,
   "29d51ed003": 1797945942.42273,
   "87c6767468": 1797963982.6369724,
@@ -400,7 +398,16 @@
   "214eb0d232": 1797965448.211354,
   "fe36cbf893": 1797966351.0074334,
   "d0a197a007": 1797967069.9633048,
-  "d26a0c6adf": 1797967752.1918132
+  "d26a0c6adf": 1797967752.1918132,
+  "5e8d4b437f": 1798019400.9363513,
+  "1f23ebfb4f": 1798020174.4033942,
+  "cb634c4dc1": 1798020916.1518524,
+  "3f13b66e2a": 1798021917.695444,
+  "e6aa053d64": 1798022846.7271826,
+  "98f2dbfda1": 1798023579.6590924,
+  "0d0744958c": 1798024605.7726707,
+  "d74d4beeb6": 1798025420.480958,
+  "3ffdea5880": 1798026334.1890662
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -594,24 +601,32 @@
   {
    "t": "2026-12-23T09:26:06+00:00",
    "m": "panel failed: Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"text=/^\\\\s*Search description\\\\s*$/i\").filter(visible=True).first to be visible\n"
+  },
+  {
+   "t": "2026-12-23T09:47:29+00:00",
+   "m": "writer failed: plan invalid"
+  },
+  {
+   "t": "2026-12-23T09:50:00+00:00",
+   "m": "writer failed: 'int' object is not iterable"
   }
  ],
  "voices": [
-  "analytical",
-  "narrative",
-  "wire",
-  "qa",
-  "analytical",
-  "explainer",
-  "narrative",
-  "wire",
-  "analytical",
   "explainer",
   "qa",
-  "wire"
+  "wire",
+  "narrative",
+  "explainer",
+  "analytical",
+  "wire",
+  "narrative",
+  "qa",
+  "explainer",
+  "wire",
+  "analytical"
  ],
  "stats": {
-  "runs": 29,
+  "runs": 32,
   "posted": 15
  },
  "styles": [
