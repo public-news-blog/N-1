@@ -520,20 +520,36 @@
    "video": true,
    "manual": false,
    "ts": "2026-12-24T08:33:09+00:00"
+  },
+  {
+   "title": "Tesla CyberCab Delivered Autonomously",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/tesla-cybercab-delivered-autonomously.html",
+   "keywords": [
+    "cybercab",
+    "tesla",
+    "customer",
+    "private",
+    "deliver",
+    "buyer"
+   ],
+   "category": "Technology",
+   "voice": "narrative",
+   "cluster": "5b2a04982b",
+   "style": "cinematic|blur_matte",
+   "sources": [
+    "Electrek",
+    "Engadget",
+    "Motor1",
+    "Straits Times",
+    "TechCrunch",
+    "The Verge"
+   ],
+   "video": false,
+   "manual": false,
+   "ts": "2026-12-24T12:29:54+00:00"
   }
  ],
  "failed": {
-  "5e8d4b437f": 1798019400.9363513,
-  "1f23ebfb4f": 1798020174.4033942,
-  "cb634c4dc1": 1798020916.1518524,
-  "3f13b66e2a": 1798021917.695444,
-  "e6aa053d64": 1798022846.7271826,
-  "98f2dbfda1": 1798023579.6590924,
-  "0d0744958c": 1798024605.7726707,
-  "d74d4beeb6": 1798025420.480958,
-  "3ffdea5880": 1798026334.1890662,
-  "415571d63f": 1798027889.0582104,
-  "ef93fde2bd": 1798028447.9701245,
   "211349e10a": 1798032995.040755,
   "98faa31bfc": 1798044044.1762455,
   "adb751e8e5": 1798045070.3460898,
@@ -550,9 +566,9 @@
   "b7f4f2c85c": 1798082086.5893435,
   "b690a41917": 1798082969.5872967,
   "967d85453e": 1798083899.6082478,
-  "12782ea7c0": 1798084834.5710804,
+  "12782ea7c0": 1798113834.9872384,
   "6d7d7bb1fe": 1798085651.502041,
-  "1a705144fd": 1798087112.536025,
+  "1a705144fd": 1798114886.3879418,
   "2dab22e56e": 1798088026.224973,
   "f8f62b615f": 1798088978.9425435,
   "9d1500502c": 1798090133.2565434,
@@ -566,7 +582,8 @@
   "b6832b65c7": 1798097479.6246517,
   "2e3c3219e2": 1798098759.5957983,
   "402cdb331d": 1798099417.2099898,
-  "a0acc79823": 1798100547.9293687
+  "a0acc79823": 1798100547.9293687,
+  "5a05b3d2e9": 1798113064.4358344
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -643,7 +660,8 @@
   "cd5a0c7a79",
   "163e5c8a23",
   "8a7e639bf0",
-  "e04fc53451"
+  "e04fc53451",
+  "578448a21b"
  ],
  "events": [
   {
@@ -779,6 +797,7 @@
   "qa",
   "explainer",
   "narrative",
+  "analytical",
   "wire",
   "qa",
   "explainer",
@@ -786,15 +805,13 @@
   "analytical",
   "wire",
   "qa",
-  "explainer",
   "narrative"
  ],
  "stats": {
-  "runs": 47,
-  "posted": 20
+  "runs": 49,
+  "posted": 21
  },
  "styles": [
-  "natural|blur_matte",
   "cool_steel|full_bleed",
   "mono_contrast|blur_matte",
   "natural|corner_cut",
@@ -813,7 +830,8 @@
   "vivid_magazine|side_bar",
   "natural|full_bleed",
   "natural|corner_cut",
-  "natural|side_bar"
+  "natural|side_bar",
+  "cinematic|blur_matte"
  ],
  "seen": [
   "d92889b86d",
