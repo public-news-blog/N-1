@@ -547,13 +547,35 @@
    "video": false,
    "manual": false,
    "ts": "2026-12-24T12:29:54+00:00"
+  },
+  {
+   "title": "ISS Cooling Pump Spacewalk",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/iss-cooling-pump-spacewalk.html",
+   "keywords": [
+    "spacewalk",
+    "astronaut",
+    "cooling",
+    "iss",
+    "pump",
+    "replace"
+   ],
+   "category": "Science",
+   "voice": "analytical",
+   "cluster": "2a1d58bf9e",
+   "style": "cool_steel|full_bleed",
+   "sources": [
+    "CBS News",
+    "France 24",
+    "Phys.org",
+    "SCMP",
+    "Straits Times"
+   ],
+   "video": true,
+   "manual": false,
+   "ts": "2026-12-24T17:25:39+00:00"
   }
  ],
  "failed": {
-  "211349e10a": 1798032995.040755,
-  "98faa31bfc": 1798044044.1762455,
-  "adb751e8e5": 1798045070.3460898,
-  "52ae6c1370": 1798046161.4695845,
   "1fa31f053c": 1798047692.582996,
   "85e0ddf28a": 1798061531.2878258,
   "72432a7147": 1798062614.4645998,
@@ -583,7 +605,13 @@
   "2e3c3219e2": 1798098759.5957983,
   "402cdb331d": 1798099417.2099898,
   "a0acc79823": 1798100547.9293687,
-  "5a05b3d2e9": 1798113064.4358344
+  "5a05b3d2e9": 1798113064.4358344,
+  "9e0df407c4": 1798130204.8882492,
+  "f10a5a0d9a": 1798130712.002024,
+  "7f3bda58e3": 1798131342.4490864,
+  "895b85ca65": 1798131904.9914656,
+  "996cfb1fb8": 1798132311.222591,
+  "a1a873f753": 1798132813.0804455
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -661,7 +689,8 @@
   "163e5c8a23",
   "8a7e639bf0",
   "e04fc53451",
-  "578448a21b"
+  "578448a21b",
+  "4f0754938b"
  ],
  "events": [
   {
@@ -794,25 +823,24 @@
   }
  ],
  "voices": [
-  "qa",
-  "explainer",
   "narrative",
   "analytical",
   "wire",
   "qa",
-  "explainer",
   "narrative",
   "analytical",
-  "wire",
+  "explainer",
   "qa",
-  "narrative"
+  "narrative",
+  "wire",
+  "explainer",
+  "analytical"
  ],
  "stats": {
-  "runs": 49,
-  "posted": 21
+  "runs": 52,
+  "posted": 22
  },
  "styles": [
-  "cool_steel|full_bleed",
   "mono_contrast|blur_matte",
   "natural|corner_cut",
   "warm_documentary|framed",
@@ -831,7 +859,8 @@
   "natural|full_bleed",
   "natural|corner_cut",
   "natural|side_bar",
-  "cinematic|blur_matte"
+  "cinematic|blur_matte",
+  "cool_steel|full_bleed"
  ],
  "seen": [
   "d92889b86d",
@@ -845,6 +874,8 @@
   "2ef2c9dab1",
   "e605c2befe",
   "8f8b853302",
-  "f67ff6fce1"
+  "f67ff6fce1",
+  "b73882a8f0",
+  "e4fe5eef11"
  ]
 }
