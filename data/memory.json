@@ -522,7 +522,16 @@
   "b690a41917": 1798082969.5872967,
   "967d85453e": 1798083899.6082478,
   "12782ea7c0": 1798084834.5710804,
-  "6d7d7bb1fe": 1798085651.502041
+  "6d7d7bb1fe": 1798085651.502041,
+  "1a705144fd": 1798087112.536025,
+  "2dab22e56e": 1798088026.224973,
+  "f8f62b615f": 1798088978.9425435,
+  "9d1500502c": 1798090133.2565434,
+  "8ec4fca66c": 1798091196.70066,
+  "406ff1f24b": 1798092064.6044908,
+  "a4fe880788": 1798092929.2797396,
+  "61b9be52d0": 1798093808.3107946,
+  "dcd408778f": 1798094820.7559206
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -731,21 +740,21 @@
   }
  ],
  "voices": [
-  "narrative",
   "explainer",
-  "analytical",
-  "qa",
+  "narrative",
   "wire",
-  "explainer",
-  "narrative",
-  "analytical",
   "qa",
   "explainer",
   "narrative",
-  "wire"
+  "wire",
+  "qa",
+  "explainer",
+  "narrative",
+  "wire",
+  "qa"
  ],
  "stats": {
-  "runs": 41,
+  "runs": 44,
   "posted": 19
  },
  "styles": [
