@@ -573,14 +573,32 @@
    "video": true,
    "manual": false,
    "ts": "2026-12-24T17:25:39+00:00"
+  },
+  {
+   "title": "South Africa Lightning Soccer Wins National Championship",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/south-africa-lightning-soccer-wins.html",
+   "keywords": [
+    "lightning",
+    "africa",
+    "strike",
+    "south",
+    "tournament",
+    "soccer"
+   ],
+   "category": "Sports",
+   "voice": "explainer",
+   "cluster": "39c291e900",
+   "style": "cinematic|corner_cut",
+   "sources": [
+    "ABC News",
+    "The Independent"
+   ],
+   "video": false,
+   "manual": false,
+   "ts": "2026-12-24T22:37:45+00:00"
   }
  ],
  "failed": {
-  "1fa31f053c": 1798047692.582996,
-  "85e0ddf28a": 1798061531.2878258,
-  "72432a7147": 1798062614.4645998,
-  "10e16fd019": 1798063738.377922,
-  "019d78e7d2": 1798064933.5807164,
   "d34b6e27f3": 1798078550.3755891,
   "89dd4a0740": 1798079460.4540014,
   "bd44a8032f": 1798080484.2179964,
@@ -611,7 +629,13 @@
   "7f3bda58e3": 1798131342.4490864,
   "895b85ca65": 1798131904.9914656,
   "996cfb1fb8": 1798132311.222591,
-  "a1a873f753": 1798132813.0804455
+  "a1a873f753": 1798132813.0804455,
+  "48bddc85ae": 1798147435.9551504,
+  "139fba8eaf": 1798148231.0373769,
+  "678a1776c7": 1798149072.8435247,
+  "e5fbfcdd91": 1798150036.1609995,
+  "883c7e3899": 1798150548.7406495,
+  "0b3009145d": 1798151213.3964834
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -690,7 +714,8 @@
   "8a7e639bf0",
   "e04fc53451",
   "578448a21b",
-  "4f0754938b"
+  "4f0754938b",
+  "9a39d7f301"
  ],
  "events": [
   {
@@ -823,25 +848,24 @@
   }
  ],
  "voices": [
-  "narrative",
-  "analytical",
-  "wire",
-  "qa",
-  "narrative",
-  "analytical",
-  "explainer",
   "qa",
   "narrative",
   "wire",
   "explainer",
-  "analytical"
+  "analytical",
+  "qa",
+  "wire",
+  "explainer",
+  "analytical",
+  "narrative",
+  "wire",
+  "explainer"
  ],
  "stats": {
-  "runs": 52,
-  "posted": 22
+  "runs": 55,
+  "posted": 23
  },
  "styles": [
-  "mono_contrast|blur_matte",
   "natural|corner_cut",
   "warm_documentary|framed",
   "cinematic|corner_cut",
@@ -860,7 +884,8 @@
   "natural|corner_cut",
   "natural|side_bar",
   "cinematic|blur_matte",
-  "cool_steel|full_bleed"
+  "cool_steel|full_bleed",
+  "cinematic|corner_cut"
  ],
  "seen": [
   "d92889b86d",
