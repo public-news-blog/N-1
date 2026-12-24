@@ -491,6 +491,35 @@
    "video": true,
    "manual": false,
    "ts": "2026-12-23T22:50:25+00:00"
+  },
+  {
+   "title": "US-China Trade Truce Extended",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/us-china-trade-truce-extended.html",
+   "keywords": [
+    "trade",
+    "truce",
+    "extend",
+    "china",
+    "month",
+    "six"
+   ],
+   "category": "Business",
+   "voice": "narrative",
+   "cluster": "d34b6e27f3",
+   "style": "natural|side_bar",
+   "sources": [
+    "Al Jazeera",
+    "BBC",
+    "CBS News",
+    "CNBC",
+    "DW",
+    "France 24",
+    "Japan Times",
+    "MarketWatch"
+   ],
+   "video": true,
+   "manual": false,
+   "ts": "2026-12-24T08:33:09+00:00"
   }
  ],
  "failed": {
@@ -531,7 +560,13 @@
   "406ff1f24b": 1798092064.6044908,
   "a4fe880788": 1798092929.2797396,
   "61b9be52d0": 1798093808.3107946,
-  "dcd408778f": 1798094820.7559206
+  "dcd408778f": 1798094820.7559206,
+  "3a8e9b2d81": 1798095963.5807445,
+  "76dbdc00a6": 1798096643.0844111,
+  "b6832b65c7": 1798097479.6246517,
+  "2e3c3219e2": 1798098759.5957983,
+  "402cdb331d": 1798099417.2099898,
+  "a0acc79823": 1798100547.9293687
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -607,7 +642,8 @@
   "307d8d6074",
   "cd5a0c7a79",
   "163e5c8a23",
-  "8a7e639bf0"
+  "8a7e639bf0",
+  "e04fc53451"
  ],
  "events": [
   {
@@ -740,9 +776,6 @@
   }
  ],
  "voices": [
-  "explainer",
-  "narrative",
-  "wire",
   "qa",
   "explainer",
   "narrative",
@@ -750,15 +783,17 @@
   "qa",
   "explainer",
   "narrative",
+  "analytical",
   "wire",
-  "qa"
+  "qa",
+  "explainer",
+  "narrative"
  ],
  "stats": {
-  "runs": 44,
-  "posted": 19
+  "runs": 47,
+  "posted": 20
  },
  "styles": [
-  "noir_blue|bottom_fade",
   "natural|blur_matte",
   "cool_steel|full_bleed",
   "mono_contrast|blur_matte",
@@ -777,7 +812,8 @@
   "cinematic|framed",
   "vivid_magazine|side_bar",
   "natural|full_bleed",
-  "natural|corner_cut"
+  "natural|corner_cut",
+  "natural|side_bar"
  ],
  "seen": [
   "d92889b86d",
@@ -789,6 +825,8 @@
   "50117f3b45",
   "ef59c345f6",
   "2ef2c9dab1",
-  "e605c2befe"
+  "e605c2befe",
+  "8f8b853302",
+  "f67ff6fce1"
  ]
 }
