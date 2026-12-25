@@ -619,6 +619,35 @@
    "video": false,
    "manual": false,
    "ts": "2026-12-25T03:32:22+00:00"
+  },
+  {
+   "title": "King Charles AI could eclipse humanity",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/king-charles-ai-could-eclipse-humanity.html",
+   "keywords": [
+    "king",
+    "charle",
+    "message",
+    "humanity",
+    "christma",
+    "iii"
+   ],
+   "category": "World",
+   "voice": "wire",
+   "cluster": "79ff7a3ceb",
+   "style": "warm_documentary|bottom_fade",
+   "sources": [
+    "ABC News",
+    "CBS News",
+    "Euronews",
+    "France 24",
+    "Hindustan Times",
+    "NBC News",
+    "New York Times",
+    "SCMP"
+   ],
+   "video": true,
+   "manual": false,
+   "ts": "2026-12-25T19:12:48+00:00"
   }
  ],
  "failed": {
@@ -634,9 +663,9 @@
   "3dda722c2c": 1798167692.4452977,
   "38f29bccdb": 1798168729.2319887,
   "5d341f2ce9": 1798198937.9016645,
-  "cc92e6d49d": 1798199399.5013514,
+  "cc92e6d49d": 1798224454.8590193,
   "fdb07cc912": 1798199948.1373956,
-  "4afe300bcc": 1798200367.5993636,
+  "4afe300bcc": 1798223639.4274557,
   "09199f08df": 1798200885.300892,
   "126d43a430": 1798201354.7833145,
   "32cdf7b0d1": 1798202031.698875,
@@ -659,7 +688,9 @@
   "b6d1703c7f": 1798217777.933126,
   "4460b3cb82": 1798219352.7701962,
   "22d8b987d2": 1798220541.0242794,
-  "f5019638cc": 1798221824.5443208
+  "f5019638cc": 1798221824.5443208,
+  "3026f899ad": 1798223101.006677,
+  "bcb7101a63": 1798225290.5544372
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -740,7 +771,8 @@
   "578448a21b",
   "4f0754938b",
   "9a39d7f301",
-  "6241c25e87"
+  "6241c25e87",
+  "ef398e19ec"
  ],
  "events": [
   {
@@ -881,25 +913,24 @@
   }
  ],
  "voices": [
-  "explainer",
-  "qa",
-  "wire",
-  "narrative",
-  "explainer",
   "analytical",
   "qa",
   "wire",
   "explainer",
   "narrative",
   "analytical",
+  "wire",
+  "qa",
+  "narrative",
+  "analytical",
+  "explainer",
   "wire"
  ],
  "stats": {
-  "runs": 66,
-  "posted": 24
+  "runs": 68,
+  "posted": 25
  },
  "styles": [
-  "warm_documentary|framed",
   "cinematic|corner_cut",
   "cinematic|blur_matte",
   "vivid_magazine|side_bar",
@@ -918,7 +949,8 @@
   "cinematic|blur_matte",
   "cool_steel|full_bleed",
   "cinematic|corner_cut",
-  "natural|bottom_fade"
+  "natural|bottom_fade",
+  "warm_documentary|bottom_fade"
  ],
  "seen": [
   "d92889b86d",
@@ -934,6 +966,11 @@
   "8f8b853302",
   "f67ff6fce1",
   "b73882a8f0",
-  "e4fe5eef11"
+  "e4fe5eef11",
+  "536d8f838a",
+  "5d77982377",
+  "7af31889d6",
+  "24af33bcd2",
+  "02f0750b4e"
  ]
 }
