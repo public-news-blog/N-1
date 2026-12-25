@@ -596,15 +596,32 @@
    "video": false,
    "manual": false,
    "ts": "2026-12-24T22:37:45+00:00"
+  },
+  {
+   "title": "Cambridge Allegations: Leadership Calls",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/cambridge-allegations-leadership-calls.html",
+   "keywords": [
+    "university",
+    "cambridge",
+    "resign",
+    "omni-crisi",
+    "inappropriate",
+    "behaviour"
+   ],
+   "category": "Education",
+   "voice": "analytical",
+   "cluster": "6208afcc03",
+   "style": "natural|bottom_fade",
+   "sources": [
+    "The Guardian",
+    "The Hindu"
+   ],
+   "video": false,
+   "manual": false,
+   "ts": "2026-12-25T03:32:22+00:00"
   }
  ],
  "failed": {
-  "d34b6e27f3": 1798078550.3755891,
-  "89dd4a0740": 1798079460.4540014,
-  "bd44a8032f": 1798080484.2179964,
-  "57a1eabafc": 1798081352.3320858,
-  "b7f4f2c85c": 1798082086.5893435,
-  "b690a41917": 1798082969.5872967,
   "967d85453e": 1798083899.6082478,
   "12782ea7c0": 1798113834.9872384,
   "6d7d7bb1fe": 1798085651.502041,
@@ -635,7 +652,12 @@
   "678a1776c7": 1798149072.8435247,
   "e5fbfcdd91": 1798150036.1609995,
   "883c7e3899": 1798150548.7406495,
-  "0b3009145d": 1798151213.3964834
+  "0b3009145d": 1798151213.3964834,
+  "ac9647739f": 1798165056.3672466,
+  "5e8d4b437f": 1798165912.2666469,
+  "aaa2dbe192": 1798166723.2189355,
+  "3dda722c2c": 1798167692.4452977,
+  "38f29bccdb": 1798168729.2319887
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -715,7 +737,8 @@
   "e04fc53451",
   "578448a21b",
   "4f0754938b",
-  "9a39d7f301"
+  "9a39d7f301",
+  "6241c25e87"
  ],
  "events": [
   {
@@ -845,28 +868,31 @@
   {
    "t": "2026-12-23T09:50:00+00:00",
    "m": "writer failed: 'int' object is not iterable"
+  },
+  {
+   "t": "2026-12-25T02:02:37+00:00",
+   "m": "writer failed: plan invalid"
   }
  ],
  "voices": [
-  "qa",
+  "wire",
+  "explainer",
+  "analytical",
   "narrative",
   "wire",
   "explainer",
   "analytical",
   "qa",
   "wire",
-  "explainer",
-  "analytical",
   "narrative",
-  "wire",
-  "explainer"
+  "explainer",
+  "analytical"
  ],
  "stats": {
-  "runs": 55,
-  "posted": 23
+  "runs": 57,
+  "posted": 24
  },
  "styles": [
-  "natural|corner_cut",
   "warm_documentary|framed",
   "cinematic|corner_cut",
   "cinematic|blur_matte",
@@ -885,7 +911,8 @@
   "natural|side_bar",
   "cinematic|blur_matte",
   "cool_steel|full_bleed",
-  "cinematic|corner_cut"
+  "cinematic|corner_cut",
+  "natural|bottom_fade"
  ],
  "seen": [
   "d92889b86d",
