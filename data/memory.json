@@ -648,12 +648,32 @@
    "video": true,
    "manual": false,
    "ts": "2026-12-25T19:12:48+00:00"
+  },
+  {
+   "title": "Anacron Backdoor Raises Linux Security Concerns",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/anacron-backdoor-raises-linux-security.html",
+   "keywords": [
+    "anacron",
+    "google",
+    "backdoor",
+    "linux",
+    "debian",
+    "ubuntu"
+   ],
+   "category": "Technology",
+   "voice": "qa",
+   "cluster": "2c0c1ca040",
+   "style": "natural|bottom_fade",
+   "sources": [
+    "BleepingComputer",
+    "The Hacker News"
+   ],
+   "video": false,
+   "manual": false,
+   "ts": "2026-12-25T22:27:57+00:00"
   }
  ],
  "failed": {
-  "e5fbfcdd91": 1798150036.1609995,
-  "883c7e3899": 1798150548.7406495,
-  "0b3009145d": 1798151213.3964834,
   "ac9647739f": 1798165056.3672466,
   "5e8d4b437f": 1798165912.2666469,
   "aaa2dbe192": 1798166723.2189355,
@@ -786,7 +806,8 @@
   "4f0754938b",
   "9a39d7f301",
   "6241c25e87",
-  "ef398e19ec"
+  "ef398e19ec",
+  "ea65f19753"
  ],
  "events": [
   {
@@ -935,7 +956,6 @@
   }
  ],
  "voices": [
-  "analytical",
   "explainer",
   "narrative",
   "wire",
@@ -946,14 +966,14 @@
   "wire",
   "explainer",
   "analytical",
-  "narrative"
+  "narrative",
+  "qa"
  ],
  "stats": {
-  "runs": 74,
-  "posted": 25
+  "runs": 75,
+  "posted": 26
  },
  "styles": [
-  "cinematic|corner_cut",
   "cinematic|blur_matte",
   "vivid_magazine|side_bar",
   "natural|full_bleed",
@@ -972,7 +992,8 @@
   "cool_steel|full_bleed",
   "cinematic|corner_cut",
   "natural|bottom_fade",
-  "warm_documentary|bottom_fade"
+  "warm_documentary|bottom_fade",
+  "natural|bottom_fade"
  ],
  "seen": [
   "d92889b86d",
