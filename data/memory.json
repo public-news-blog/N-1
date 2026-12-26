@@ -752,6 +752,30 @@
    "video": true,
    "manual": true,
    "ts": "2026-12-26T09:25:42+00:00"
+  },
+  {
+   "title": "Manchester United's history vs. bottom spot",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/manchester-uniteds-history-vs-bottom.html",
+   "keywords": [
+    "manchester",
+    "united",
+    "league",
+    "premier",
+    "team",
+    "forest"
+   ],
+   "category": "Sports",
+   "voice": "qa",
+   "cluster": "4901378c7a",
+   "style": "cool_steel|side_bar",
+   "sources": [
+    "Al Jazeera",
+    "France 24",
+    "The Guardian"
+   ],
+   "video": false,
+   "manual": true,
+   "ts": "2026-12-26T11:04:52+00:00"
   }
  ],
  "failed": {
@@ -819,7 +843,14 @@
   "10a7b0cfc1": 1798255214.2613482,
   "20e8d04c58": 1798255925.9315956,
   "cd168b1025": 1798257351.976596,
-  "200d8a6d2b": 1798259792.8581703
+  "200d8a6d2b": 1798259792.8581703,
+  "8da36d773c": 1798279242.1281555,
+  "09f11d2467": 1798279754.3367648,
+  "64e1c45950": 1798280126.0232427,
+  "842ec78e6f": 1798280724.6072068,
+  "5e9742e057": 1798281301.6082678,
+  "11f1ddbb04": 1798281960.315477,
+  "c67e7c48e3": 1798282539.0014505
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -905,7 +936,8 @@
   "ea65f19753",
   "9968a6e423",
   "117bd4e5f0",
-  "b1e91f060d"
+  "b1e91f060d",
+  "c7dbd2d6a5"
  ],
  "events": [
   {
@@ -1058,25 +1090,24 @@
   }
  ],
  "voices": [
-  "qa",
-  "explainer",
-  "narrative",
-  "analytical",
-  "qa",
-  "wire",
-  "narrative",
-  "analytical",
   "explainer",
   "wire",
   "qa",
-  "analytical"
+  "analytical",
+  "narrative",
+  "explainer",
+  "wire",
+  "analytical",
+  "narrative",
+  "explainer",
+  "wire",
+  "qa"
  ],
  "stats": {
-  "runs": 84,
-  "posted": 29
+  "runs": 87,
+  "posted": 30
  },
  "styles": [
-  "natural|blur_matte",
   "cool_steel|full_bleed",
   "natural|framed",
   "warm_documentary|blur_matte",
@@ -1095,7 +1126,8 @@
   "natural|bottom_fade",
   "vivid_magazine|blur_matte",
   "cool_steel|corner_cut",
-  "natural|side_bar"
+  "natural|side_bar",
+  "cool_steel|side_bar"
  ],
  "seen": [
   "d92889b86d",
