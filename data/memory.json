@@ -671,6 +671,29 @@
    "video": false,
    "manual": false,
    "ts": "2026-12-25T22:27:57+00:00"
+  },
+  {
+   "title": "Bears-Packers clinch 2nd straight playoff berth",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/bears-packers-clinch-2nd-straight.html",
+   "keywords": [
+    "packer",
+    "playoff",
+    "bear",
+    "clinch",
+    "swift",
+    "jordan"
+   ],
+   "category": "Sports",
+   "voice": "explainer",
+   "cluster": "bc9918e102",
+   "style": "vivid_magazine|blur_matte",
+   "sources": [
+    "Sky Sports",
+    "The Guardian"
+   ],
+   "video": false,
+   "manual": false,
+   "ts": "2026-12-26T01:30:42+00:00"
   }
  ],
  "failed": {
@@ -732,7 +755,10 @@
   "c787845349": 1798241101.8158944,
   "e0bfb2e0f0": 1798241627.550014,
   "139fba8eaf": 1798242348.5282273,
-  "678a1776c7": 1798242974.686001
+  "678a1776c7": 1798242974.686001,
+  "cd9886bfa0": 1798245200.2196043,
+  "90a8778f32": 1798246343.992493,
+  "896cc760a7": 1798247554.4011953
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -815,7 +841,8 @@
   "9a39d7f301",
   "6241c25e87",
   "ef398e19ec",
-  "ea65f19753"
+  "ea65f19753",
+  "9968a6e423"
  ],
  "events": [
   {
@@ -961,13 +988,13 @@
   {
    "t": "2026-12-25T22:03:04+00:00",
    "m": "writer failed: plan invalid"
+  },
+  {
+   "t": "2026-12-26T01:14:26+00:00",
+   "m": "writer failed: plan invalid"
   }
  ],
  "voices": [
-  "analytical",
-  "narrative",
-  "qa",
-  "explainer",
   "wire",
   "narrative",
   "qa",
@@ -975,14 +1002,17 @@
   "wire",
   "explainer",
   "qa",
-  "narrative"
+  "narrative",
+  "analytical",
+  "wire",
+  "qa",
+  "explainer"
  ],
  "stats": {
-  "runs": 78,
-  "posted": 26
+  "runs": 80,
+  "posted": 27
  },
  "styles": [
-  "cinematic|blur_matte",
   "vivid_magazine|side_bar",
   "natural|full_bleed",
   "natural|blur_matte",
@@ -1001,7 +1031,8 @@
   "cinematic|corner_cut",
   "natural|bottom_fade",
   "warm_documentary|bottom_fade",
-  "natural|bottom_fade"
+  "natural|bottom_fade",
+  "vivid_magazine|blur_matte"
  ],
  "seen": [
   "d92889b86d",
