@@ -799,6 +799,29 @@
    "video": false,
    "manual": false,
    "ts": "2026-12-26T15:30:13+00:00"
+  },
+  {
+   "title": "Entertainment Industry Deals: Key Deal Set for 2027",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/entertainment-industry-deals-key-deal.html",
+   "keywords": [
+    "biggest",
+    "biz",
+    "international",
+    "storie",
+    "film",
+    "2026"
+   ],
+   "category": "Entertainment",
+   "voice": "qa",
+   "cluster": "9c410328c9",
+   "style": "cinematic|full_bleed",
+   "sources": [
+    "CBS News",
+    "Deadline"
+   ],
+   "video": false,
+   "manual": false,
+   "ts": "2026-12-26T17:26:37+00:00"
   }
  ],
  "failed": {
@@ -806,12 +829,7 @@
   "cc92e6d49d": 1798224454.8590193,
   "4afe300bcc": 1798223639.4274557,
   "0a494f4581": 1798233651.9996748,
-  "8073a1a8eb": 1798213213.5193472,
-  "3841bee698": 1798214328.7425804,
   "7fe7be6079": 1798258816.8380845,
-  "5e47f693ae": 1798216590.9410222,
-  "b6d1703c7f": 1798217777.933126,
-  "4460b3cb82": 1798219352.7701962,
   "22d8b987d2": 1798220541.0242794,
   "f5019638cc": 1798221824.5443208,
   "3026f899ad": 1798223101.006677,
@@ -843,7 +861,7 @@
   "678a1776c7": 1798242974.686001,
   "cd9886bfa0": 1798245200.2196043,
   "90a8778f32": 1798297254.0554848,
-  "896cc760a7": 1798247554.4011953,
+  "896cc760a7": 1798302882.177125,
   "b4020807ad": 1798251507.5051358,
   "b29a1ac0da": 1798252942.1902235,
   "274829492f": 1798254222.2549605,
@@ -859,7 +877,10 @@
   "11f1ddbb04": 1798281960.315477,
   "c67e7c48e3": 1798282539.0014505,
   "9ad02017c8": 1798296074.6641374,
-  "b50e83af0e": 1798298365.7662508
+  "b50e83af0e": 1798298365.7662508,
+  "f7d21a6846": 1798303633.583018,
+  "996751a62b": 1798304711.338444,
+  "4c72d7bb21": 1798305500.3443193
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -947,7 +968,8 @@
   "117bd4e5f0",
   "b1e91f060d",
   "c7dbd2d6a5",
-  "0dd839387c"
+  "0dd839387c",
+  "da0b29c268"
  ],
  "events": [
   {
@@ -1104,25 +1126,24 @@
   }
  ],
  "voices": [
-  "narrative",
-  "explainer",
-  "wire",
-  "analytical",
-  "narrative",
   "explainer",
   "wire",
   "qa",
   "analytical",
   "explainer",
   "wire",
-  "narrative"
+  "narrative",
+  "qa",
+  "analytical",
+  "explainer",
+  "wire",
+  "qa"
  ],
  "stats": {
-  "runs": 89,
-  "posted": 31
+  "runs": 91,
+  "posted": 32
  },
  "styles": [
-  "natural|framed",
   "warm_documentary|blur_matte",
   "mono_contrast|blur_matte",
   "vivid_magazine|bottom_fade",
@@ -1141,7 +1162,8 @@
   "cool_steel|corner_cut",
   "natural|side_bar",
   "cool_steel|side_bar",
-  "mono_contrast|bottom_fade"
+  "mono_contrast|bottom_fade",
+  "cinematic|full_bleed"
  ],
  "seen": [
   "d92889b86d",
