@@ -46,7 +46,9 @@ def bing(url, site):
     if r.status_code != 200:
         # never log the request address: it contains the API key
         raise RuntimeError(f"HTTP {r.status_code} {r.text[:200]}")
-    return "URL submitted"
+    f = requests.post("https://ssl.bing.com/webmaster/api.svc/json/SubmitFeed",
+                      params={"apikey": key}, json={"siteUrl": site, "feedUrl": site + "sitemap.xml"}, timeout=30)
+    return "URL submitted, sitemap " + ("submitted" if f.status_code == 200 else f"failed (HTTP {f.status_code})")
 
 def yandex(url, site):
     token = _env("YANDEX_TOKEN")
@@ -64,11 +66,15 @@ def yandex(url, site):
     host = urlsplit(site).netloc
     for h in get(f"/{uid}/hosts")["hosts"]:
         if urlsplit(h["ascii_host_url"]).netloc.split(":")[0] == host and h.get("verified"):
-            r = requests.post(f"{api}/{uid}/hosts/{quote(h['host_id'], safe='')}/recrawl/queue",
+            base = f"{api}/{uid}/hosts/{quote(h['host_id'], safe='')}"
+            m = requests.post(f"{base}/user-added-sitemaps", headers=head, json={"url": site + "sitemap.xml"}, timeout=30)
+            # 409 means the sitemap was already added earlier
+            sitemap = "added" if m.status_code in (201, 409) else f"failed (HTTP {m.status_code})"
+            r = requests.post(f"{base}/recrawl/queue",
                               headers=head, json={"url": url}, timeout=30)
             if r.status_code != 202:
                 raise RuntimeError(f"HTTP {r.status_code} {r.text[:200]}")
-            return "recrawl queued"
+            return f"recrawl queued, sitemap {sitemap}"
     raise RuntimeError(f"{host} is not a verified site in this Yandex account")
 
 def notify(url):
