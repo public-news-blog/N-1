@@ -723,6 +723,35 @@
    "video": false,
    "manual": false,
    "ts": "2026-12-26T04:47:34+00:00"
+  },
+  {
+   "title": "Trump Signs AI Chips Bill: US Limits China Access",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/trump-signs-ai-chips-bill-us-limits.html",
+   "keywords": [
+    "chip",
+    "bill",
+    "sign",
+    "trump",
+    "export",
+    "access"
+   ],
+   "category": "Politics",
+   "voice": "analytical",
+   "cluster": "15af499f07",
+   "style": "natural|side_bar",
+   "sources": [
+    "ABC News",
+    "Japan Times",
+    "NBC News",
+    "NPR",
+    "New York Times",
+    "The Guardian",
+    "The Hill",
+    "The Hindu"
+   ],
+   "video": true,
+   "manual": true,
+   "ts": "2026-12-26T09:25:42+00:00"
   }
  ],
  "failed": {
@@ -875,7 +904,8 @@
   "ef398e19ec",
   "ea65f19753",
   "9968a6e423",
-  "117bd4e5f0"
+  "117bd4e5f0",
+  "b1e91f060d"
  ],
  "events": [
   {
@@ -1028,7 +1058,6 @@
   }
  ],
  "voices": [
-  "wire",
   "qa",
   "explainer",
   "narrative",
@@ -1039,14 +1068,14 @@
   "analytical",
   "explainer",
   "wire",
-  "qa"
+  "qa",
+  "analytical"
  ],
  "stats": {
-  "runs": 83,
-  "posted": 28
+  "runs": 84,
+  "posted": 29
  },
  "styles": [
-  "natural|full_bleed",
   "natural|blur_matte",
   "cool_steel|full_bleed",
   "natural|framed",
@@ -1065,7 +1094,8 @@
   "warm_documentary|bottom_fade",
   "natural|bottom_fade",
   "vivid_magazine|blur_matte",
-  "cool_steel|corner_cut"
+  "cool_steel|corner_cut",
+  "natural|side_bar"
  ],
  "seen": [
   "d92889b86d",
@@ -1086,6 +1116,7 @@
   "5d77982377",
   "7af31889d6",
   "24af33bcd2",
-  "02f0750b4e"
+  "02f0750b4e",
+  "a9507b7b9e"
  ]
 }
