@@ -38,6 +38,9 @@ env:
   MIN_SOURCES: ${{ vars.MIN_SOURCES || '3' }}
   BLOGGER_SESSION: ${{ secrets.BLOGGER_SESSION }}
   ROBOTS_TAGS: ${{ vars.ROBOTS_TAGS || 'all' }}
+  GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
+  BING_API_KEY: ${{ secrets.BING_API_KEY }}
+  YANDEX_TOKEN: ${{ secrets.YANDEX_TOKEN }}
 
 jobs:
   plan:
