@@ -776,29 +776,36 @@
    "video": false,
    "manual": true,
    "ts": "2026-12-26T11:04:52+00:00"
+  },
+  {
+   "title": "Global South Photos",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/global-south-photos.html",
+   "keywords": [
+    "photo",
+    "behind",
+    "storie",
+    "2026",
+    "global",
+    "stirring"
+   ],
+   "category": "Health",
+   "voice": "narrative",
+   "cluster": "be118847a3",
+   "style": "mono_contrast|bottom_fade",
+   "sources": [
+    "BBC",
+    "NPR"
+   ],
+   "video": false,
+   "manual": false,
+   "ts": "2026-12-26T15:30:13+00:00"
   }
  ],
  "failed": {
   "ac9647739f": 1798243555.9535615,
-  "5d341f2ce9": 1798198937.9016645,
   "cc92e6d49d": 1798224454.8590193,
-  "fdb07cc912": 1798199948.1373956,
   "4afe300bcc": 1798223639.4274557,
-  "09199f08df": 1798200885.300892,
-  "126d43a430": 1798201354.7833145,
-  "32cdf7b0d1": 1798202031.698875,
-  "7ca35df114": 1798202660.7420342,
-  "8b38ae3a78": 1798203133.3240497,
-  "8eb334b11e": 1798204297.8301635,
-  "982d9d3516": 1798205104.1947296,
-  "58fedcab72": 1798205732.6551697,
-  "c91aab4e3c": 1798206518.7394724,
-  "3ad6ed8aee": 1798207286.8352935,
-  "b6c228b9a8": 1798207987.5843918,
-  "7497a6340d": 1798208978.236102,
-  "4bddbb2b8e": 1798209672.4860592,
   "0a494f4581": 1798233651.9996748,
-  "ec2a0b74d1": 1798211833.5722837,
   "8073a1a8eb": 1798213213.5193472,
   "3841bee698": 1798214328.7425804,
   "7fe7be6079": 1798258816.8380845,
@@ -835,7 +842,7 @@
   "139fba8eaf": 1798242348.5282273,
   "678a1776c7": 1798242974.686001,
   "cd9886bfa0": 1798245200.2196043,
-  "90a8778f32": 1798246343.992493,
+  "90a8778f32": 1798297254.0554848,
   "896cc760a7": 1798247554.4011953,
   "b4020807ad": 1798251507.5051358,
   "b29a1ac0da": 1798252942.1902235,
@@ -850,7 +857,9 @@
   "842ec78e6f": 1798280724.6072068,
   "5e9742e057": 1798281301.6082678,
   "11f1ddbb04": 1798281960.315477,
-  "c67e7c48e3": 1798282539.0014505
+  "c67e7c48e3": 1798282539.0014505,
+  "9ad02017c8": 1798296074.6641374,
+  "b50e83af0e": 1798298365.7662508
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -937,7 +946,8 @@
   "9968a6e423",
   "117bd4e5f0",
   "b1e91f060d",
-  "c7dbd2d6a5"
+  "c7dbd2d6a5",
+  "0dd839387c"
  ],
  "events": [
   {
@@ -1087,28 +1097,31 @@
   {
    "t": "2026-12-26T01:14:26+00:00",
    "m": "writer failed: plan invalid"
+  },
+  {
+   "t": "2026-12-26T15:02:27+00:00",
+   "m": "writer failed: plan invalid"
   }
  ],
  "voices": [
+  "narrative",
+  "explainer",
+  "wire",
+  "analytical",
+  "narrative",
   "explainer",
   "wire",
   "qa",
   "analytical",
-  "narrative",
   "explainer",
   "wire",
-  "analytical",
-  "narrative",
-  "explainer",
-  "wire",
-  "qa"
+  "narrative"
  ],
  "stats": {
-  "runs": 87,
-  "posted": 30
+  "runs": 89,
+  "posted": 31
  },
  "styles": [
-  "cool_steel|full_bleed",
   "natural|framed",
   "warm_documentary|blur_matte",
   "mono_contrast|blur_matte",
@@ -1127,7 +1140,8 @@
   "vivid_magazine|blur_matte",
   "cool_steel|corner_cut",
   "natural|side_bar",
-  "cool_steel|side_bar"
+  "cool_steel|side_bar",
+  "mono_contrast|bottom_fade"
  ],
  "seen": [
   "d92889b86d",
