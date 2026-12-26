@@ -694,14 +694,39 @@
    "video": false,
    "manual": false,
    "ts": "2026-12-26T01:30:42+00:00"
+  },
+  {
+   "title": "Russian Plane Near Finland: Conflict Escalation?",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/russian-plane-near-finland-conflict.html",
+   "keywords": [
+    "finland",
+    "russian",
+    "missile",
+    "object",
+    "cruise",
+    "downed"
+   ],
+   "category": "World",
+   "voice": "qa",
+   "cluster": "6e85409341",
+   "style": "cool_steel|corner_cut",
+   "sources": [
+    "ABC News",
+    "CBS News",
+    "DW",
+    "France 24",
+    "Hindustan Times",
+    "Japan Times",
+    "New York Times",
+    "SCMP"
+   ],
+   "video": false,
+   "manual": false,
+   "ts": "2026-12-26T04:47:34+00:00"
   }
  ],
  "failed": {
   "ac9647739f": 1798243555.9535615,
-  "5e8d4b437f": 1798165912.2666469,
-  "aaa2dbe192": 1798166723.2189355,
-  "3dda722c2c": 1798167692.4452977,
-  "38f29bccdb": 1798168729.2319887,
   "5d341f2ce9": 1798198937.9016645,
   "cc92e6d49d": 1798224454.8590193,
   "fdb07cc912": 1798199948.1373956,
@@ -723,7 +748,7 @@
   "ec2a0b74d1": 1798211833.5722837,
   "8073a1a8eb": 1798213213.5193472,
   "3841bee698": 1798214328.7425804,
-  "7fe7be6079": 1798215375.9870417,
+  "7fe7be6079": 1798258816.8380845,
   "5e47f693ae": 1798216590.9410222,
   "b6d1703c7f": 1798217777.933126,
   "4460b3cb82": 1798219352.7701962,
@@ -758,7 +783,14 @@
   "678a1776c7": 1798242974.686001,
   "cd9886bfa0": 1798245200.2196043,
   "90a8778f32": 1798246343.992493,
-  "896cc760a7": 1798247554.4011953
+  "896cc760a7": 1798247554.4011953,
+  "b4020807ad": 1798251507.5051358,
+  "b29a1ac0da": 1798252942.1902235,
+  "274829492f": 1798254222.2549605,
+  "10a7b0cfc1": 1798255214.2613482,
+  "20e8d04c58": 1798255925.9315956,
+  "cd168b1025": 1798257351.976596,
+  "200d8a6d2b": 1798259792.8581703
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -842,7 +874,8 @@
   "6241c25e87",
   "ef398e19ec",
   "ea65f19753",
-  "9968a6e423"
+  "9968a6e423",
+  "117bd4e5f0"
  ],
  "events": [
   {
@@ -996,24 +1029,23 @@
  ],
  "voices": [
   "wire",
-  "narrative",
   "qa",
-  "analytical",
-  "wire",
   "explainer",
-  "qa",
   "narrative",
   "analytical",
-  "wire",
   "qa",
-  "explainer"
+  "wire",
+  "narrative",
+  "analytical",
+  "explainer",
+  "wire",
+  "qa"
  ],
  "stats": {
-  "runs": 80,
-  "posted": 27
+  "runs": 83,
+  "posted": 28
  },
  "styles": [
-  "vivid_magazine|side_bar",
   "natural|full_bleed",
   "natural|blur_matte",
   "cool_steel|full_bleed",
@@ -1032,7 +1064,8 @@
   "natural|bottom_fade",
   "warm_documentary|bottom_fade",
   "natural|bottom_fade",
-  "vivid_magazine|blur_matte"
+  "vivid_magazine|blur_matte",
+  "cool_steel|corner_cut"
  ],
  "seen": [
   "d92889b86d",
