@@ -1,0 +1,29 @@
+name: GSC Verify
+
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: "First run: token. After pasting the line in Blogger: verify"
+        type: choice
+        options:
+          - token
+          - verify
+        default: token
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install "google-auth>=2.29" requests
+      - run: python tools/gsc_verify.py ${{ inputs.step }}
+        env:
+          GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
