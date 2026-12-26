@@ -1,6 +1,7 @@
 """NEURON 12 - Publisher: posts to Blogger with the OAuth refresh token (never expires if the app is 'In production')."""
 import os, time
 import requests
+from . import indexer
 from .util import log
 
 API = "https://www.googleapis.com/blogger/v3"
@@ -58,6 +59,7 @@ class Blogger:
     def insert(self, title, content, labels):
         j = self._req("POST", "/posts", params={"isDraft": "false"}, json={"kind": "blogger#post", "title": title, "content": content, "labels": labels})
         log("blogger: published", j.get("url"))
+        indexer.notify(j.get("url"))
         return j
 
     def get(self, post_id):
