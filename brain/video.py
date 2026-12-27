@@ -51,8 +51,8 @@ def stories(items, videos, terms=(), used=()):
             continue
         count = Counter(t for i in found for t in set(tokens(i.title)))
         kws = sorted(count, key=lambda t: (t not in words, -count[t], t))[:6]
-        hit = any(len(t) >= 2 and len(t & words) >= 2 for t in trends)
-        score = math.log10(popularity(v) + 10) * 10 + len(pubs) * 3 + (12 if hit else 0)
+        hit = any((len(t) >= 2 and len(t & words) >= 2) or (len(t) == 1 and len(next(iter(t))) >= 5 and t <= words) for t in trends)
+        score = math.log10(popularity(v) + 10) * 10 + len(pubs) * 3 + (25 if hit else 0)
         cid = hashlib.sha1(" ".join(sorted(kws[:4])).encode()).hexdigest()[:10]
         out.append(Cluster(cid, found, kws, score, pubs, [v], classify(found), hit))
     out.sort(key=lambda c: -c.score)
