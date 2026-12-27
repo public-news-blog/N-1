@@ -1,6 +1,6 @@
 """THE BRAIN: wires all neurons together. Every neuron is isolated - if one fails, a fallback neuron takes over."""
 import os, time, json, random, traceback
-from . import config, llm, scout, trend, chief, research, writer, editor, council, visual, video, seo, gitio, panel
+from . import config, llm, scout, trend, chief, research, writer, editor, council, video, seo, gitio, panel
 from .blogger import Blogger, AuthError
 from .util import log, LOG, sha, utcnow, slugify
 
@@ -35,7 +35,11 @@ class Cortex:
         items = self.fire("scout-rss", scout.scout_rss, fallback=lambda: []) or []
         vids = self.fire("scout-video", scout.scout_videos, self.mem, fallback=lambda: []) or []
         terms = self.fire("scout-trends", scout.scout_trends, fallback=lambda: []) or []
-        return self.fire("trend", trend.build_clusters, items + vids, terms, fallback=lambda: []) or []
+        clusters = self.fire("trend", trend.build_clusters, items + vids, terms, fallback=lambda: []) or []
+        self.videos, used = vids, self.mem.d.get("used_videos", [])
+        ready = [c for c in clusters if video.matches(c, vids, used)]      # no video, no post
+        log(f"video-gate: {len(ready)} of {len(clusters)} stories have a matching video")
+        return ready
 
     def plan(self, force=False):
         clusters = self.sense()
@@ -46,6 +50,9 @@ class Cortex:
     # ---- one full article
     def produce(self, cluster):
         log(f"=== producing: {cluster.keywords[:4]} | {len(cluster.publishers)} publishers | {cluster.category}")
+        vid = self.fire("video-scout", video.pick, cluster, pool=self.videos, used=self.mem.d.get("used_videos", []))
+        if not vid:
+            raise Abort("no embeddable video for this story")
         ev = self.fire("researcher", research.gather, cluster)
         if not ev:
             raise Abort("no evidence")
@@ -80,31 +87,8 @@ class Cortex:
         if editor.word_count(art) < 250 or len(art["sections"]) < 2 or not art["title"]:
             raise Abort(f"article too weak ({editor.word_count(art)} words)")
 
-        # ---- visuals
-        cand = self.fire("image-scout", visual.collect_candidates, cluster, self.mem) or \
-            self.fire("openverse", visual.openverse_fallback, art["keyword"])
-        if cand:
-            recipe = self.fire("art-director", visual.direct, art["title"], art["category"], art["keyword"], cand["img"], self.mem,
-                               fallback=lambda: visual.random_recipe(self.mem.d.get("styles", [])[-8:], bool(visual.GRIM.search(art["title"]))))
-            res = self.fire("retoucher", visual.process, cand, recipe, art["category"], art["keyword"], self.mem)
-        else:
-            res = None
-        if res:
-            im, recipe = res
-            credit, page = cand["credit"], cand.get("page", "")
-            self.mem.d["used_images"].append(sha(cand["url"]))
-        else:
-            im, recipe = visual.brand_card(art["keyword"], art["category"]), {"grade": "brand_card", "layout": "card"}
-            credit, page = "AI News Reporter graphic", ""
-        path = visual.save(im, art["keyword"], "preview" if self.dry else "site_images")
-        if self.dry:
-            url = os.path.abspath(path)
-        else:
-            sha_ = gitio.push([path], f"image: {art['keyword'][:50]}")
-            url = gitio.pick_live(*gitio.image_urls(path, sha_))
-        image = {"url": url, "alt": art["title"], "credit": credit, "page": page, "w": im.width, "h": im.height}
-
-        vid = self.fire("video-scout", video.pick, cluster, art["keyword"])
+        # ---- the video is the post's only visual; its thumbnail is used for cards and social sharing
+        image = {"url": vid["thumb"], "alt": art["title"], "w": vid["w"], "h": vid["h"]}
         posts = []
         if self.blog.ready:
             posts = self.fire("linker", self.blog.recent_posts, fallback=lambda: []) or []
@@ -125,8 +109,8 @@ class Cortex:
         chk = self.fire("verifier", self.blog.get, post["id"])
         log(f"verified status: {(chk or {}).get('status')}")
         self.mem.add_post({"title": art["title"], "url": post.get("url", ""), "keywords": cluster.keywords, "category": art["category"],
-                           "voice": voice, "cluster": cluster.id, "style": f"{recipe.get('grade')}|{recipe.get('layout')}",
-                           "sources": sorted(cluster.publishers)[:8], "video": bool(vid), "manual": config.manual_run()})
+                           "voice": voice, "cluster": cluster.id, "video_id": vid["id"], "sources": sorted(cluster.publishers)[:8], "video": True, "manual": config.manual_run()})
+        self.mem.d["used_videos"] = (self.mem.d.get("used_videos", []) + [vid["id"]])[-800:]
         self.mem.d["seen"] += [sha(i.link) for i in cluster.items if i.link]
         self.mem.save()                                          # never lose the record of a published post
         gitio.push(["data/memory.json"], "brain: memory after publish")
