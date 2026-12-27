@@ -41,6 +41,8 @@ env:
   GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
   BING_API_KEY: ${{ secrets.BING_API_KEY }}
   YANDEX_TOKEN: ${{ secrets.YANDEX_TOKEN }}
+  YT_PROXY_USER: ${{ secrets.YT_PROXY_USER }}
+  YT_PROXY_PASS: ${{ secrets.YT_PROXY_PASS }}
 
 jobs:
   plan:
