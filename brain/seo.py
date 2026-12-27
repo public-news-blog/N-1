@@ -141,16 +141,15 @@ def _logo_url():
         return ""
     try:
         if not os.path.exists(LOGO_PATH):
-            from PIL import Image, ImageDraw
-            from .visual import _font
+            from PIL import Image, ImageDraw, ImageFont
             os.makedirs("site_images", exist_ok=True)
             im = Image.new("RGB", (300, 60), (200, 16, 46))
             d = ImageDraw.Draw(im)
             txt, size = config.SITE_NAME.upper(), 34
-            f = _font(size)
+            f = ImageFont.load_default(size)
             while size > 12 and d.textlength(txt, font=f) > 270:
                 size -= 2
-                f = _font(size)
+                f = ImageFont.load_default(size)
             d.text(((300 - d.textlength(txt, font=f)) / 2, 30), txt, font=f, fill=(255, 255, 255), anchor="lm")
             im.save(LOGO_PATH, "PNG", optimize=True)
             gitio.push([LOGO_PATH], "brand: publisher logo")
