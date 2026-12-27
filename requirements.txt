@@ -8,8 +8,3 @@ trafilatura>=1.9
 youtube-transcript-api>=1.2,<2
 playwright==1.55.0
 google-auth>=2.29
---extra-index-url https://download.pytorch.org/whl/cpu
-torch==2.8.0+cpu
-diffusers==0.35.1
-transformers==4.56.1
-accelerate==1.10.1
