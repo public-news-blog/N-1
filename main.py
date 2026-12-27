@@ -11,7 +11,7 @@ def out(k, v):
             f.write(f"{k}={v}\n")
 
 def main():
-    upgrades.install()          # local AI pictures + linked sources
+    upgrades.install()          # linked sources
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["plan", "run"])
     ap.add_argument("--force", action="store_true")
