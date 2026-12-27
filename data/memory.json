@@ -926,14 +926,33 @@
    "video": true,
    "manual": true,
    "ts": "2026-12-27T15:25:35+00:00"
+  },
+  {
+   "title": "Rogers Data Breach",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/rogers-data-breach.html",
+   "keywords": [
+    "customer",
+    "data",
+    "accessed",
+    "cyberattack",
+    "may",
+    "roger"
+   ],
+   "category": "Technology",
+   "voice": "explainer",
+   "cluster": "8da6419c14",
+   "video_id": "9Fz6ie78cq8",
+   "sources": [
+    "BleepingComputer",
+    "The Independent"
+   ],
+   "video": true,
+   "manual": true,
+   "ts": "2026-12-27T17:23:36+00:00"
   }
  ],
  "failed": {
   "90a8778f32": 1798382913.9055998,
-  "896cc760a7": 1798302882.177125,
-  "f7d21a6846": 1798303633.583018,
-  "996751a62b": 1798304711.338444,
-  "4c72d7bb21": 1798305500.3443193,
   "24c443ebd9": 1798328689.8436363,
   "315c3cb62f": 1798329022.5291548,
   "6dd8401783": 1798329814.6859932,
@@ -962,7 +981,9 @@
   "d90c148a07": 1798382264.7051713,
   "aa4c15b2cb": 1798383363.216097,
   "41623d0dd2": 1798383939.6554081,
-  "6618a85d79": 1798384720.9752302
+  "6618a85d79": 1798384720.9752302,
+  "18fc79d912": 1798390745.94604,
+  "056d82fb79": 1798391494.1912162
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -989,7 +1010,43 @@
   "@Vox": "UCLXo7UDZvByw2ixzpQCufnA",
   "@euronews": "UCSrZ3UV4jOidv8ppoVuvW9Q",
   "@ESPN": "UCiWLfSweyRNmLpgEHekhoAg",
-  "@SkySportsFootball": "UCZ7wY7MRDSygp63HIEfdQZA"
+  "@SkySportsFootball": "UCZ7wY7MRDSygp63HIEfdQZA",
+  "@PBSNewsHour": "UC6ZFN9Tx6xh-skXCuRHCDpQ",
+  "@itvnews": "UCFQgi22Ht00CpaOQLtvZx2A",
+  "@FoxNews": "UCXIJgqnII2ZOINSWNOGFThA",
+  "@Channel4News": "UCTrQ7HXWRRxr7OsOtodr2_w",
+  "@CBCNews": "UCuFFtHWoLl5fauMMD5Ww2jA",
+  "@IndiaToday": "UCYPvAwZP8pZhSMW8qs7cVCw",
+  "@abcnewsaustralia": "UCVgO39Bk5sMo66-6o6Spn6Q",
+  "@ndtv": "UCZFMm1mMw0F81Z37aaEzTUA",
+  "@TRTWorld": "UC7fWeaHhqgM4Ry-RMpM2YYw",
+  "@Firstpost": "UCz8QaiQxApLq8sLNcszYyJw",
+  "@FinancialTimes": "UCoUxsWakJucWg46KW5RsvPw",
+  "@wsj": "UCK7tptUDHh-RYDsdxO1-5QQ",
+  "@YahooFinance": "UCEAZeUIeJs0IjQiqTCdVSIg",
+  "@markets": "UCIALMKvObZNtJ6AmdCLP7Lg",
+  "@business": "UCUMZ7gohGI9HcU9VNsr2FJQ",
+  "@nytimes": "UCqnbDFdCpuN8CMEg0VuEBqA",
+  "@washingtonpost": "UCHd62-u_v4DvJ8TCFtpi4GA",
+  "@TheEconomist": "UC0p5jTq6Xx_DosDFxVXnWaQ",
+  "@WIRED": "UCftwRNsjfRo08xYE31tkiyw",
+  "@politico": "UCgjtvMmHXbutALaw9XzRkAg",
+  "@axios": "UCfU4-ArXuSX0tpyApyklMAg",
+  "@twominutepapers": "UCbfYPyITQ-7l4upoX8nvctg",
+  "@Engadget": "UC-6OW5aJYBFM33zXQlBKPNA",
+  "@NatGeo": "UCpVm7bg6pXKo1Pr6k5kxG9A",
+  "@CNET": "UCOmcA3f_RrH6b9NmcNa4tdg",
+  "@Veritasium": "UCHnyfMqiRRG1u-2MsSQLbXA",
+  "@THR": "UCQ40-Mozk1-iAkmiJMtCCNg",
+  "@kurzgesagt": "UCsXVk37bltHxD1rDPwtNM8Q",
+  "@WHO": "UC07-dOwgza1IguKA86jqxNA",
+  "@NASASpaceflight": "UCSUu1lih2RifWkKtDOJdsBA",
+  "@Variety": "UCgRQHK8Ttr1j9xCEpCAlgbQ",
+  "@CBSSports": "UCja8sZ2T4ylIqjggA1Zuukg",
+  "@NFL": "UCDVYQ4Zhbm3S2dlz7P1GBDg",
+  "@FOXSports": "UCwNqHDsnBCKT-olwJwIFyfg",
+  "@ICC": "UCt2JXOLNxqry7B_4rRZME3Q",
+  "@NBA": "UCWJ2lWNubArHWmf3FIHbfcQ"
  },
  "used_images": [
   "2ae61db989",
@@ -1219,9 +1276,6 @@
   }
  ],
  "voices": [
-  "explainer",
-  "wire",
-  "qa",
   "narrative",
   "analytical",
   "wire",
@@ -1230,11 +1284,14 @@
   "narrative",
   "analytical",
   "wire",
-  "qa"
+  "qa",
+  "narrative",
+  "analytical",
+  "explainer"
  ],
  "stats": {
-  "runs": 104,
-  "posted": 36
+  "runs": 105,
+  "posted": 37
  },
  "styles": [
   "cinematic|framed",
@@ -1298,9 +1355,12 @@
   "b7a8198a3a",
   "a6f39f40ee",
   "e5a205045a",
-  "d2cdcef002"
+  "d2cdcef002",
+  "00d69a82ea",
+  "ad1d4603fe"
  ],
  "used_videos": [
-  "m5G9COhOrRI"
+  "m5G9COhOrRI",
+  "9Fz6ie78cq8"
  ]
 }
