@@ -822,17 +822,41 @@
    "video": false,
    "manual": false,
    "ts": "2026-12-26T17:26:37+00:00"
+  },
+  {
+   "title": "Kyiv missile attacks amid ceasefire",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/kyiv-missile-attacks-amid-ceasefire.html",
+   "keywords": [
+    "kyiv",
+    "ceasefire",
+    "russia",
+    "ends",
+    "christma",
+    "truce"
+   ],
+   "category": "World",
+   "voice": "narrative",
+   "cluster": "cf25f31195",
+   "style": "cool_steel|framed",
+   "sources": [
+    "ABC News",
+    "BBC",
+    "CBS News",
+    "France 24",
+    "NPR",
+    "New York Times",
+    "Straits Times",
+    "The Guardian"
+   ],
+   "video": true,
+   "manual": false,
+   "ts": "2026-12-27T03:44:35+00:00"
   }
  ],
  "failed": {
   "7fe7be6079": 1798258816.8380845,
   "90a8778f32": 1798297254.0554848,
   "896cc760a7": 1798302882.177125,
-  "b4020807ad": 1798251507.5051358,
-  "b29a1ac0da": 1798252942.1902235,
-  "274829492f": 1798254222.2549605,
-  "10a7b0cfc1": 1798255214.2613482,
-  "20e8d04c58": 1798255925.9315956,
   "cd168b1025": 1798257351.976596,
   "200d8a6d2b": 1798259792.8581703,
   "8da36d773c": 1798279242.1281555,
@@ -855,7 +879,13 @@
   "77b31ae885": 1798332222.4352746,
   "0dd7eb942f": 1798333046.1824458,
   "7c38fe6e12": 1798333854.1796377,
-  "94453f8b7a": 1798334647.1475663
+  "94453f8b7a": 1798334647.1475663,
+  "0d73531cf0": 1798336255.8565962,
+  "67a959a245": 1798337392.660169,
+  "71b95eddc7": 1798338866.7675252,
+  "5d48fd1711": 1798339805.5060797,
+  "4a1437f2b1": 1798340957.0724895,
+  "5b3e0949d5": 1798342111.9881184
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -944,7 +974,8 @@
   "b1e91f060d",
   "c7dbd2d6a5",
   "0dd839387c",
-  "da0b29c268"
+  "da0b29c268",
+  "b222761a35"
  ],
  "events": [
   {
@@ -1109,25 +1140,24 @@
   }
  ],
  "voices": [
-  "explainer",
-  "wire",
-  "qa",
-  "analytical",
-  "narrative",
-  "explainer",
-  "wire",
   "qa",
   "narrative",
   "analytical",
   "explainer",
-  "qa"
+  "qa",
+  "narrative",
+  "wire",
+  "analytical",
+  "qa",
+  "explainer",
+  "wire",
+  "narrative"
  ],
  "stats": {
-  "runs": 94,
-  "posted": 32
+  "runs": 97,
+  "posted": 33
  },
  "styles": [
-  "warm_documentary|blur_matte",
   "mono_contrast|blur_matte",
   "vivid_magazine|bottom_fade",
   "cinematic|framed",
@@ -1146,7 +1176,8 @@
   "natural|side_bar",
   "cool_steel|side_bar",
   "mono_contrast|bottom_fade",
-  "cinematic|full_bleed"
+  "cinematic|full_bleed",
+  "cool_steel|framed"
  ],
  "seen": [
   "d92889b86d",
@@ -1168,6 +1199,19 @@
   "7af31889d6",
   "24af33bcd2",
   "02f0750b4e",
-  "a9507b7b9e"
+  "a9507b7b9e",
+  "f510d763cd",
+  "51774f72db",
+  "fdb85e5a40",
+  "302083ad3a",
+  "4542545449",
+  "6a26eed544",
+  "2245cffe49",
+  "b72f831ef4",
+  "a8b12fdc7e",
+  "73d310faea",
+  "4a0af652b8",
+  "f151bbc817",
+  "f7f36f51ba"
  ]
 }
