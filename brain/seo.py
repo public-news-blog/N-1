@@ -108,11 +108,11 @@ def dedupe(art):
     return a
 
 def video_block(video):
-    if not video:
-        return ""
-    return (f'<h2>Watch: {esc(clip(video["title"], 80))}</h2>'
-            f'<iframe src="https://www.youtube-nocookie.com/embed/{video["id"]}" title="{esc(video["title"])}" width="560" height="315" '
-            f'loading="lazy" allowfullscreen="allowfullscreen" frameborder="0"></iframe>'
+    """The hidden <img> gives Blogger and the theme a thumbnail for cards and sharing; readers see only the player."""
+    return (f'<img src="{esc(video["thumb"])}" alt="{esc(video["title"])}" width="{video["w"]}" height="{video["h"]}" style="display:none" />'
+            f'<iframe src="https://www.youtube-nocookie.com/embed/{video["id"]}?rel=0&amp;playsinline=1" title="{esc(video["title"])}" '
+            f'width="1280" height="720" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0" '
+            f'allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen="allowfullscreen" frameborder="0"></iframe>'
             f'<p><small>Video: {esc(video["channel"])} (YouTube). '
             f'Embedded from the official player; all rights belong to the channel.</small></p>')
 
@@ -120,9 +120,9 @@ def video_schema(video):
     if not video:
         return ""
     d = {"@context": "https://schema.org", "@type": "VideoObject", "name": video["title"], "description": video["title"],
-         "thumbnailUrl": [f'https://i.ytimg.com/vi/{video["id"]}/hqdefault.jpg'],
+         "thumbnailUrl": [video["thumb"]],
          "uploadDate": dt.datetime.utcfromtimestamp(video["ts"]).strftime("%Y-%m-%dT%H:%M:%SZ"),
-         "embedUrl": f'https://www.youtube.com/embed/{video["id"]}', "contentUrl": video["url"]}
+         "embedUrl": f'https://www.youtube.com/embed/{video["id"]}'}
     return _ld(d)
 
 def _ld(d):
@@ -187,13 +187,11 @@ def article_schema(art, image=None):
     return _ld(d) + "\n" + _ld(trail)
 
 def render(art, image, video, links, evidence):
-    """image: {url, alt, credit, page}"""
+    """image: {url, alt, w, h} = the video thumbnail"""
     art = dedupe(art)
     h = []
     h.append(f'<p class="lead">{esc(art["lead"])}</p>')
-    h.append('<figure class="separator">'
-             f'<img src="{esc(image["url"])}" alt="{esc(image["alt"])}" width="{int(image.get("w") or 1600)}" height="{int(image.get("h") or 900)}" fetchpriority="high" decoding="async" />'
-             f'<figcaption>Image: {esc(image["credit"])}. Edited by AI News Reporter.</figcaption></figure>')
+    h.append(video_block(video))
     kps = clean_points(art.get("key_points"))
     if kps:
         h.append('<div class="key-points"><h2>Key points</h2><ul>' + "".join(f"<li>{esc(k)}</li>" for k in kps) + "</ul></div>")
@@ -202,8 +200,6 @@ def render(art, image, video, links, evidence):
         ids.append(f"s{i + 1}-" + (slugify(s["h2"], 40) or "section"))
     for i, s in enumerate(art["sections"]):
         h.append(f'<h2 id="{ids[i]}">{esc(s["h2"])}</h2>' + "".join(f"<p>{emphasise(p)}</p>" for p in s["paras"]))
-        if i == 0:
-            h.append(video_block(video))
     if art["confirmed"] or art["claims"]:
         h.append("<h2>What is confirmed and what is still claimed</h2>")
         if art["confirmed"]:
