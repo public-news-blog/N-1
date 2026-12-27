@@ -1,6 +1,6 @@
 """THE BRAIN: wires all neurons together. Every neuron is isolated - if one fails, a fallback neuron takes over."""
 import os, time, json, random, traceback
-from . import config, llm, scout, trend, chief, research, writer, editor, council, video, seo, gitio, panel
+from . import config, llm, scout, chief, research, writer, editor, council, video, seo, gitio, panel
 from .blogger import Blogger, AuthError
 from .util import log, LOG, sha, utcnow, slugify
 
@@ -35,10 +35,9 @@ class Cortex:
         items = self.fire("scout-rss", scout.scout_rss, fallback=lambda: []) or []
         vids = self.fire("scout-video", scout.scout_videos, self.mem, fallback=lambda: []) or []
         terms = self.fire("scout-trends", scout.scout_trends, fallback=lambda: []) or []
-        clusters = self.fire("trend", trend.build_clusters, items + vids, terms, fallback=lambda: []) or []
-        self.videos, used = vids, self.mem.d.get("used_videos", [])
-        ready = [c for c in clusters if video.matches(c, vids, used)]      # no video, no post
-        log(f"video-gate: {len(ready)} of {len(clusters)} stories have a matching video")
+        used = self.mem.d.get("used_videos", [])
+        ready = self.fire("topics", video.stories, items, vids, terms, used, fallback=lambda: []) or []
+        log(f"topics: {len(ready)} popular video topics backed by RSS; top = {[(c.category, c.videos[0].title[:40]) for c in ready[:3]]}")
         return ready
 
     def plan(self, force=False):
@@ -50,7 +49,7 @@ class Cortex:
     # ---- one full article
     def produce(self, cluster):
         log(f"=== producing: {cluster.keywords[:4]} | {len(cluster.publishers)} publishers | {cluster.category}")
-        vid = self.fire("video-scout", video.pick, cluster, pool=self.videos, used=self.mem.d.get("used_videos", []))
+        vid = self.fire("video-scout", video.pick, cluster, used=self.mem.d.get("used_videos", []))
         if not vid:
             raise Abort("no embeddable video for this story")
         ev = self.fire("researcher", research.gather, cluster)
@@ -111,7 +110,7 @@ class Cortex:
         self.mem.add_post({"title": art["title"], "url": post.get("url", ""), "keywords": cluster.keywords, "category": art["category"],
                            "voice": voice, "cluster": cluster.id, "video_id": vid["id"], "sources": sorted(cluster.publishers)[:8], "video": True, "manual": config.manual_run()})
         self.mem.d["used_videos"] = (self.mem.d.get("used_videos", []) + [vid["id"]])[-800:]
-        self.mem.d["seen"] += [sha(i.link) for i in cluster.items if i.link]
+        self.mem.d["seen"] += [sha(i.link or i.title.lower()) for i in cluster.items]
         self.mem.save()                                          # never lose the record of a published post
         gitio.push(["data/memory.json"], "brain: memory after publish")
         if os.getenv("BLOGGER_SESSION"):                        # search description + robots tags
