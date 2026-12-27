@@ -1,6 +1,6 @@
 """THE BRAIN: wires all neurons together. Every neuron is isolated - if one fails, a fallback neuron takes over."""
 import os, time, json, random, traceback
-from . import config, llm, scout, chief, research, writer, editor, council, video, seo, gitio, panel
+from . import config, llm, scout, chief, research, writer, editor, council, video, seo, gitio, panel, transcript
 from .blogger import Blogger, AuthError
 from .util import log, LOG, sha, utcnow, slugify
 
@@ -55,6 +55,10 @@ class Cortex:
         ev = self.fire("researcher", research.gather, cluster)
         if not ev:
             raise Abort("no evidence")
+        said = transcript.fetch(vid["id"])
+        if said:                                  # one more source; its statements must be attributed
+            ev.append({"publisher": vid["channel"], "title": vid["title"], "image": "", "ts": vid["ts"], "link": vid["url"],
+                       "text": "VIDEO TRANSCRIPT (auto captions, may mishear names; treat as claims by this channel): " + said})
         facts = self.fire("analyst", research.factsheet, cluster, ev, fallback=lambda: research.basic_factsheet(cluster, ev))
         if not facts or not facts.get("confirmed"):
             raise Abort("no facts")
@@ -85,6 +89,9 @@ class Cortex:
             art = editor.heal(art, editor.critique(art, blob), blob, facts)
         if editor.word_count(art) < 250 or len(art["sections"]) < 2 or not art["title"]:
             raise Abort(f"article too weak ({editor.word_count(art)} words)")
+
+        if self.mem.title_used(art["title"]):
+            raise Abort("headline too close to an earlier post")
 
         # ---- the video is the post's only visual; its thumbnail is used for cards and social sharing
         image = {"url": vid["thumb"], "alt": art["title"], "w": vid["w"], "h": vid["h"]}
