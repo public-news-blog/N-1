@@ -899,13 +899,38 @@
    "video": false,
    "manual": false,
    "ts": "2026-12-27T12:30:34+00:00"
+  },
+  {
+   "title": "Cuba Military Action Threatens",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/cuba-military-action-threatens.html",
+   "keywords": [
+    "cuba",
+    "military",
+    "near",
+    "sign",
+    "action",
+    "trump"
+   ],
+   "category": "World",
+   "voice": "qa",
+   "cluster": "502aa56c0f",
+   "video_id": "m5G9COhOrRI",
+   "sources": [
+    "CBS News",
+    "France 24",
+    "Hindustan Times",
+    "NBC News",
+    "Straits Times",
+    "The Hill"
+   ],
+   "video": true,
+   "manual": true,
+   "ts": "2026-12-27T15:25:35+00:00"
   }
  ],
  "failed": {
-  "90a8778f32": 1798297254.0554848,
+  "90a8778f32": 1798382913.9055998,
   "896cc760a7": 1798302882.177125,
-  "9ad02017c8": 1798296074.6641374,
-  "b50e83af0e": 1798298365.7662508,
   "f7d21a6846": 1798303633.583018,
   "996751a62b": 1798304711.338444,
   "4c72d7bb21": 1798305500.3443193,
@@ -933,7 +958,11 @@
   "56efdb46be": 1798352037.5514412,
   "c6d8bc939c": 1798353014.3488016,
   "87b8ff62f2": 1798354032.3603442,
-  "ef0f07d6e7": 1798355222.050826
+  "ef0f07d6e7": 1798355222.050826,
+  "d90c148a07": 1798382264.7051713,
+  "aa4c15b2cb": 1798383363.216097,
+  "41623d0dd2": 1798383939.6554081,
+  "6618a85d79": 1798384720.9752302
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -1190,22 +1219,22 @@
   }
  ],
  "voices": [
-  "qa",
-  "analytical",
-  "explainer",
-  "narrative",
-  "qa",
-  "analytical",
   "explainer",
   "wire",
   "qa",
   "narrative",
   "analytical",
-  "wire"
+  "wire",
+  "qa",
+  "explainer",
+  "narrative",
+  "analytical",
+  "wire",
+  "qa"
  ],
  "stats": {
-  "runs": 102,
-  "posted": 35
+  "runs": 104,
+  "posted": 36
  },
  "styles": [
   "cinematic|framed",
@@ -1262,6 +1291,16 @@
   "73d310faea",
   "4a0af652b8",
   "f151bbc817",
-  "f7f36f51ba"
+  "f7f36f51ba",
+  "9e097a20f2",
+  "50c3039d19",
+  "5164be11ff",
+  "b7a8198a3a",
+  "a6f39f40ee",
+  "e5a205045a",
+  "d2cdcef002"
+ ],
+ "used_videos": [
+  "m5G9COhOrRI"
  ]
 }
