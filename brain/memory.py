@@ -55,7 +55,7 @@ class Memory:
     def seen_before(self, cluster):
         """True if any source article of this story was already used for a post (kept forever)."""
         seen = set(self.d["seen"])
-        return any(sha(i.link) in seen for i in cluster.items if i.link)
+        return any(sha(i.link or i.title.lower()) in seen for i in cluster.items)
 
     def minutes_since_last(self):
         if not self.d["posts"]:
