@@ -65,7 +65,8 @@ def _one_rss(cfg):
     pub, url, cat = cfg
     d = _fetch_feed(url)
     out = []
-    if not d:
+    if not d or not d.entries:
+        log(f"scout: empty or broken feed: {url}")
         return out
     for e in d.entries[:40]:
         t = _clean(e.get("title", ""))
@@ -80,6 +81,7 @@ def scout_rss():
         for res in ex.map(_one_rss, config.RSS_FEEDS):
             items += res
     cutoff = time.time() - config.MAX_AGE_HOURS * 3600
+    log(f"scout: {len(items)} entries read from {len(config.RSS_FEEDS)} feeds")
     items = [i for i in items if i.ts >= cutoff and i.ts <= time.time() + 3600]
     seen, uniq = set(), []
     for i in items:
@@ -109,6 +111,7 @@ def scout_videos(mem):
     def one(handle):
         cid = _resolve_channel(handle, mem)
         if not cid:
+            log(f"scout: channel not found: {handle}")
             return []
         d = _fetch_feed(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}")
         out = []
@@ -131,7 +134,7 @@ def scout_videos(mem):
     with ThreadPoolExecutor(max_workers=8) as ex:
         for res in ex.map(one, config.YOUTUBE_CHANNELS):
             items += res
-    cutoff = time.time() - 5 * 86400
+    cutoff = time.time() - config.MAX_AGE_HOURS * 3600
     items = [i for i in items if i.ts >= cutoff and len(i.title) > 10]
     log(f"scout: {len(items)} recent videos from {len(set(i.channel for i in items))} channels")
     return items
