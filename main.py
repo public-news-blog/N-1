@@ -2,7 +2,7 @@ import argparse, os, sys, traceback
 from brain.memory import Memory
 from brain.cortex import Cortex, write_summary
 from brain.util import log
-from brain import config
+from brain import config, upgrades
 
 def out(k, v):
     p = os.getenv("GITHUB_OUTPUT")
@@ -11,6 +11,7 @@ def out(k, v):
             f.write(f"{k}={v}\n")
 
 def main():
+    upgrades.install()          # local AI pictures + linked sources
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["plan", "run"])
     ap.add_argument("--force", action="store_true")
