@@ -121,7 +121,7 @@ Return JSON with keys:
 "faq": 3 or 4 questions a reader would really ask,
 "tags": 2 to 4 short topic labels (places, organisations, people or subjects named in the facts, 1-3 words each),
 "image_alt": a literal 8-14 word description of a suitable news photo."""
-    j = llm.chat_json(prompt, SYSTEM, config.FAST_MODEL, 0.5, 1100)
+    j = llm.chat_json(prompt, SYSTEM, config.FAST_MODEL, 0.5, 1700)
     ok = isinstance(j, dict) and j.get("title") and j.get("lead")
     if not ok:
         raise ValueError("plan invalid")
