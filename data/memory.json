@@ -876,18 +876,34 @@
    "video": false,
    "manual": false,
    "ts": "2026-12-27T07:12:04+00:00"
+  },
+  {
+   "title": "US-China Trade: China Holds Back US Probes Findings",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/us-china-trade-china-holds-back-us.html",
+   "keywords": [
+    "barrier",
+    "probe",
+    "trade",
+    "finding",
+    "complete",
+    "china"
+   ],
+   "category": "Business",
+   "voice": "wire",
+   "cluster": "5081e4a7ea",
+   "style": "natural|full_bleed",
+   "sources": [
+    "Hindustan Times",
+    "Straits Times"
+   ],
+   "video": false,
+   "manual": false,
+   "ts": "2026-12-27T12:30:34+00:00"
   }
  ],
  "failed": {
   "90a8778f32": 1798297254.0554848,
   "896cc760a7": 1798302882.177125,
-  "8da36d773c": 1798279242.1281555,
-  "09f11d2467": 1798279754.3367648,
-  "64e1c45950": 1798280126.0232427,
-  "842ec78e6f": 1798280724.6072068,
-  "5e9742e057": 1798281301.6082678,
-  "11f1ddbb04": 1798281960.315477,
-  "c67e7c48e3": 1798282539.0014505,
   "9ad02017c8": 1798296074.6641374,
   "b50e83af0e": 1798298365.7662508,
   "f7d21a6846": 1798303633.583018,
@@ -1008,7 +1024,8 @@
   "0dd839387c",
   "da0b29c268",
   "b222761a35",
-  "a38d68fd23"
+  "a38d68fd23",
+  "2e37f3dc49"
  ],
  "events": [
   {
@@ -1173,7 +1190,6 @@
   }
  ],
  "voices": [
-  "narrative",
   "qa",
   "analytical",
   "explainer",
@@ -1184,14 +1200,14 @@
   "wire",
   "qa",
   "narrative",
-  "analytical"
+  "analytical",
+  "wire"
  ],
  "stats": {
-  "runs": 101,
-  "posted": 34
+  "runs": 102,
+  "posted": 35
  },
  "styles": [
-  "vivid_magazine|bottom_fade",
   "cinematic|framed",
   "vivid_magazine|side_bar",
   "natural|full_bleed",
@@ -1210,7 +1226,8 @@
   "mono_contrast|bottom_fade",
   "cinematic|full_bleed",
   "cool_steel|framed",
-  "warm_documentary|side_bar"
+  "warm_documentary|side_bar",
+  "natural|full_bleed"
  ],
  "seen": [
   "d92889b86d",
