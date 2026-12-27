@@ -1,6 +1,6 @@
 """Long-term memory of the brain (committed back to the repo after each run)."""
 import json, os, time
-from .util import utcnow, sha
+from .util import utcnow, sha, tokens
 from . import config
 
 PATH = "data/memory.json"
@@ -70,20 +70,38 @@ class Memory:
     def recent(self, n=6):
         return self.d["posts"][-n:]
 
-    def is_duplicate(self, keywords, days=14):
+    def _today(self):
+        """Posts (automatic and manual) of the current US Eastern day."""
         import datetime as dt
-        ks = set(keywords)
-        if not ks:
-            return False
+        day = utcnow().astimezone(config.TIMEZONE).date()
+        out = []
         for p in self.d["posts"]:
             try:
-                age = (utcnow() - dt.datetime.fromisoformat(p["ts"])).total_seconds() / 86400
+                t = dt.datetime.fromisoformat(p["ts"])
             except Exception:
                 continue
-            if age > days:
-                continue
-            pk = set(p.get("keywords", []))
-            if pk and len(ks & pk) / max(1, min(len(ks), len(pk))) >= 0.6:
+            if t.tzinfo is None:
+                t = t.replace(tzinfo=dt.timezone.utc)
+            if t.astimezone(config.TIMEZONE).date() == day:
+                out.append(p)
+        return out
+
+    def is_duplicate(self, keywords):
+        """One topic once a day: 2 shared topic words with a post of today means the same topic."""
+        ks = set(tokens(" ".join(keywords)))
+        for p in self._today():
+            pk = set(tokens(" ".join(p.get("keywords", [])) + " " + p.get("title", "")))
+            if len(ks & pk) >= 2:
+                return True
+        return False
+
+    def title_used(self, title):
+        """Same check on the finished headline, again for today only."""
+        new = set(tokens(title))
+        for p in self._today():
+            old = set(tokens(p.get("title", "")))
+            common = len(new & old)
+            if common >= 2 and common / min(len(new), len(old)) >= 0.5:
                 return True
         return False
 
