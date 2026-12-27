@@ -51,7 +51,7 @@ def slots(quota):
     return out
 
 MIN_SOURCES = _i("MIN_SOURCES", 3)       # a story must appear in this many different publishers
-MAX_AGE_HOURS = _i("MAX_AGE_HOURS", 36)
+MAX_AGE_HOURS = _i("MAX_AGE_HOURS", 24)
 
 # Site sections (they must match the menu labels in the theme)
 CATEGORIES = ["AI", "World", "Politics", "Business", "Technology", "Science", "Sports", "Health",
@@ -181,6 +181,49 @@ RSS_FEEDS += [
     ("Futurism", "https://futurism.com/feed", "Future"),
 ]
 
+RSS_FEEDS += [
+    ('BBC', 'https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml', 'World'),
+    ('BBC', 'https://feeds.bbci.co.uk/news/world/asia/rss.xml', 'World'),
+    ('The Guardian', 'https://www.theguardian.com/us-news/rss', 'World'),
+    ('New York Times', 'https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml', 'World'),
+    ('Washington Post', 'https://feeds.washingtonpost.com/rss/politics', 'Politics'),
+    ('Washington Post', 'https://feeds.washingtonpost.com/rss/business/technology', 'Technology'),
+    ('NPR', 'https://feeds.npr.org/1001/rss.xml', 'World'),
+    ('PBS NewsHour', 'https://www.pbs.org/newshour/feeds/rss/headlines', 'World'),
+    ('Axios', 'https://api.axios.com/feed/', 'World'),
+    ('Time', 'https://time.com/feed/', 'World'),
+    ('Newsweek', 'https://www.newsweek.com/rss', 'World'),
+    ('Fox News', 'https://moxie.foxnews.com/google-publisher/latest.xml', 'World'),
+    ('Fox News', 'https://moxie.foxnews.com/google-publisher/politics.xml', 'Politics'),
+    ('CBC', 'https://www.cbc.ca/webfeed/rss/rss-world', 'World'),
+    ('ABC Australia', 'https://www.abc.net.au/news/feed/51120/rss.xml', 'World'),
+    ('Indian Express', 'https://indianexpress.com/section/world/feed/', 'World'),
+    ('NDTV', 'https://feeds.feedburner.com/ndtvnews-world-news', 'World'),
+    ('Dawn', 'https://www.dawn.com/feeds/world', 'World'),
+    ('The Daily Star', 'https://www.thedailystar.net/news/world/rss.xml', 'World'),
+    ('Middle East Eye', 'https://www.middleeasteye.net/rss', 'World'),
+    ('UN News', 'https://news.un.org/feed/subscribe/en/news/all/rss.xml', 'World'),
+    ('Business Insider', 'https://www.businessinsider.com/rss', 'Business'),
+    ('Fortune', 'https://fortune.com/feed/', 'Business'),
+    ('Forbes', 'https://www.forbes.com/business/feed/', 'Business'),
+    ('VentureBeat', 'https://venturebeat.com/category/ai/feed/', 'AI'),
+    ('Wired', 'https://www.wired.com/feed/tag/ai/latest/rss', 'AI'),
+    ('ZDNet', 'https://www.zdnet.com/news/rss.xml', 'Technology'),
+    ('9to5Mac', 'https://9to5mac.com/feed/', 'Technology'),
+    ('Android Authority', 'https://www.androidauthority.com/feed/', 'Technology'),
+    ('BBC', 'https://feeds.bbci.co.uk/sport/football/rss.xml', 'Sports'),
+    ('The Guardian', 'https://www.theguardian.com/football/rss', 'Sports'),
+    ('ESPN', 'https://www.espn.com/espn/rss/soccer/news', 'Sports'),
+    ('ESPNcricinfo', 'https://www.espncricinfo.com/rss/content/story/feeds/0.xml', 'Sports'),
+    ('Medical Xpress', 'https://medicalxpress.com/rss-feed/', 'Health'),
+    ('Live Science', 'https://www.livescience.com/feeds/all', 'Science'),
+    ('New Scientist', 'https://www.newscientist.com/feed/home/', 'Science'),
+    ('Nature', 'https://www.nature.com/nature.rss', 'Science'),
+    ('Variety', 'https://variety.com/v/film/feed/', 'Entertainment'),
+    ('Rolling Stone', 'https://www.rollingstone.com/feed/', 'Entertainment'),
+    ('Carbon Brief', 'https://www.carbonbrief.org/feed/', 'Environment'),
+]
+
 # Other feed labels are filed under one of the sections. None = that feed is skipped.
 CATEGORY_MAP = {
     "Security": "Technology", "Automotive": "Technology",
@@ -196,6 +239,7 @@ YOUTUBE_CHANNELS = [
     "@Reuters", "@AssociatedPress", "@BloombergTelevision", "@CNBCtelevision", "@NBCNews",
     "@ABCNews", "@CBSNews", "@CNN", "@guardiannews", "@TheVerge", "@mkbhd", "@TechCrunch",
     "@TED", "@NASA", "@Vox", "@johnnyharris", "@cnaglobal", "@euronews", "@ESPN", "@SkySportsFootball",
+    "@MSNBC", "@FoxNews", "@PBSNewsHour", "@Channel4News", "@itvnews", "@CBCNews", "@abcnewsaustralia", "@ndtv", "@IndiaToday", "@Firstpost", "@TRTWorld", "@business", "@markets", "@YahooFinance", "@FinancialTimes", "@wsj", "@nytimes", "@washingtonpost", "@TheEconomist", "@axios", "@politico", "@WIRED", "@Engadget", "@CNET", "@twominutepapers", "@NatGeo", "@Veritasium", "@kurzgesagt", "@NASASpaceflight", "@WHO", "@Variety", "@THR", "@CBSSports", "@FOXSports", "@NBA", "@NFL", "@ICC",
 ]
 
 # Extra "what is trending right now" signal (not used as article sources)
@@ -203,4 +247,7 @@ TREND_FEEDS = [
     "https://trends.google.com/trending/rss?geo=US",
     "https://trends.google.com/trending/rss?geo=GB",
     "https://trends.google.com/trending/rss?geo=IN",
+    "https://trends.google.com/trending/rss?geo=CA",
+    "https://trends.google.com/trending/rss?geo=AU",
+    "https://trends.google.com/trending/rss?geo=BD",
 ]
