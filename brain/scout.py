@@ -19,6 +19,7 @@ class Item:
     image: str = ""
     video_id: str = ""
     channel: str = ""
+    views: int = 0
 
 def _ts(e):
     for k in ("published_parsed", "updated_parsed"):
@@ -118,9 +119,13 @@ def scout_videos(mem):
             thumb = ""
             if e.get("media_thumbnail"):
                 thumb = e["media_thumbnail"][0].get("url", "")
+            try:
+                views = int((e.get("media_statistics") or {}).get("views", 0))
+            except Exception:
+                views = 0
             out.append(Item(_clean(e.get("title", "")), e.get("link", f"https://www.youtube.com/watch?v={vid}"),
                             _clean(e.get("summary", ""))[:300], _ts(e), "YouTube:" + (e.get("author") or handle),
-                            "video", "", thumb, vid, e.get("author") or handle))
+                            "video", "", thumb, vid, e.get("author") or handle, views))
         return out
     items = []
     with ThreadPoolExecutor(max_workers=8) as ex:
