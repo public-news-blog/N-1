@@ -978,6 +978,30 @@
    "video": true,
    "manual": false,
    "ts": "2026-12-27T18:32:21+00:00"
+  },
+  {
+   "title": "US Air Force Preparedness: Secret Study Warns Vulnerability",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/us-air-force-preparedness-secret-study.html",
+   "keywords": [
+    "awami",
+    "hasina",
+    "iran",
+    "league",
+    "unprepared",
+    "war"
+   ],
+   "category": "World",
+   "voice": "narrative",
+   "cluster": "fc79d0ac6d",
+   "video_id": "EecoSHdqfcY",
+   "sources": [
+    "NDTV",
+    "New York Times",
+    "The Independent"
+   ],
+   "video": true,
+   "manual": false,
+   "ts": "2026-12-27T22:20:43+00:00"
   }
  ],
  "failed": {
@@ -1026,7 +1050,9 @@
   "6b4ec2b43e": 1798403475.559285,
   "4679f90470": 1798404784.961713,
   "7a539a3278": 1798406003.5449812,
-  "a08df225ba": 1798407117.7925367
+  "a08df225ba": 1798407117.7925367,
+  "2a1d58bf9e": 1798408612.8241003,
+  "aa795a3a18": 1798409489.344531
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -1319,9 +1345,6 @@
   }
  ],
  "voices": [
-  "analytical",
-  "explainer",
-  "wire",
   "qa",
   "analytical",
   "narrative",
@@ -1330,11 +1353,14 @@
   "qa",
   "narrative",
   "wire",
-  "explainer"
+  "explainer",
+  "qa",
+  "analytical",
+  "narrative"
  ],
  "stats": {
-  "runs": 110,
-  "posted": 38
+  "runs": 111,
+  "posted": 39
  },
  "styles": [
   "cinematic|framed",
@@ -1431,11 +1457,16 @@
   "8cecb5080f",
   "b54f9c13ab",
   "9f514b437b",
-  "dbac01c42e"
+  "dbac01c42e",
+  "cac09f5a5b",
+  "58178bc196",
+  "efc572fc80",
+  "bf8b739e9b"
  ],
  "used_videos": [
   "m5G9COhOrRI",
   "9Fz6ie78cq8",
-  "LuTy7FYCgq0"
+  "LuTy7FYCgq0",
+  "EecoSHdqfcY"
  ]
 }
