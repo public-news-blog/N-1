@@ -949,6 +949,35 @@
    "video": true,
    "manual": true,
    "ts": "2026-12-27T17:23:36+00:00"
+  },
+  {
+   "title": "Hezbollah Commander Funeral Highlights Tensions",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/hezbollah-commander-funeral-highlights.html",
+   "keywords": [
+    "strike",
+    "hezbollah",
+    "israeli",
+    "killed",
+    "chief",
+    "staff"
+   ],
+   "category": "World",
+   "voice": "wire",
+   "cluster": "c8b5dd36a8",
+   "video_id": "LuTy7FYCgq0",
+   "sources": [
+    "Al Jazeera",
+    "Axios",
+    "BBC",
+    "CBS News",
+    "DW",
+    "Dawn",
+    "Euronews",
+    "France 24"
+   ],
+   "video": true,
+   "manual": false,
+   "ts": "2026-12-27T18:32:21+00:00"
   }
  ],
  "failed": {
@@ -983,7 +1012,12 @@
   "41623d0dd2": 1798383939.6554081,
   "6618a85d79": 1798384720.9752302,
   "18fc79d912": 1798390745.94604,
-  "056d82fb79": 1798391494.1912162
+  "056d82fb79": 1798391494.1912162,
+  "645486f1d1": 1798393484.408989,
+  "719fbc2d4b": 1798394082.0652275,
+  "f5d0905dd2": 1798394558.2783492,
+  "5ecb5f637a": 1798395384.5699205,
+  "09c9b030ad": 1798395976.5526483
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -1276,22 +1310,22 @@
   }
  ],
  "voices": [
-  "narrative",
   "analytical",
   "wire",
   "qa",
+  "narrative",
+  "analytical",
   "explainer",
-  "narrative",
-  "analytical",
   "wire",
   "qa",
   "narrative",
   "analytical",
-  "explainer"
+  "explainer",
+  "wire"
  ],
  "stats": {
-  "runs": 105,
-  "posted": 37
+  "runs": 107,
+  "posted": 38
  },
  "styles": [
   "cinematic|framed",
@@ -1357,10 +1391,42 @@
   "e5a205045a",
   "d2cdcef002",
   "00d69a82ea",
-  "ad1d4603fe"
+  "ad1d4603fe",
+  "31b68a6f74",
+  "3ed929f752",
+  "42e09cce50",
+  "30f30f488e",
+  "9f9487a63b",
+  "1627f64418",
+  "2207849221",
+  "6dabce1299",
+  "4fd484f199",
+  "34deebf9e1",
+  "1eda70fa02",
+  "00c11af58a",
+  "d583d1b1d2",
+  "ca6ad2c528",
+  "a2d5bd6fbe",
+  "11f594da6f",
+  "27468b3d60",
+  "8481961307",
+  "61078e86db",
+  "b5aa528efd",
+  "c767445f29",
+  "ece1e57682",
+  "6bd43cd635",
+  "27468b3d60",
+  "e547ba8c93",
+  "0afd224398",
+  "e934d5ef2d",
+  "8cecb5080f",
+  "b54f9c13ab",
+  "9f514b437b",
+  "dbac01c42e"
  ],
  "used_videos": [
   "m5G9COhOrRI",
-  "9Fz6ie78cq8"
+  "9Fz6ie78cq8",
+  "LuTy7FYCgq0"
  ]
 }
