@@ -851,6 +851,31 @@
    "video": true,
    "manual": false,
    "ts": "2026-12-27T03:44:35+00:00"
+  },
+  {
+   "title": "Israeli Protests Escalate",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/israeli-protests-escalate.html",
+   "keywords": [
+    "government",
+    "severe",
+    "violence",
+    "eisenkot",
+    "pro-netanyahu",
+    "erupt"
+   ],
+   "category": "Politics",
+   "voice": "analytical",
+   "cluster": "c8ae55d55d",
+   "style": "warm_documentary|side_bar",
+   "sources": [
+    "NPR",
+    "New York Times",
+    "The Guardian",
+    "The Independent"
+   ],
+   "video": false,
+   "manual": false,
+   "ts": "2026-12-27T07:12:04+00:00"
   }
  ],
  "failed": {
@@ -891,7 +916,8 @@
   "4fa281d597": 1798350529.68561,
   "56efdb46be": 1798352037.5514412,
   "c6d8bc939c": 1798353014.3488016,
-  "87b8ff62f2": 1798354032.3603442
+  "87b8ff62f2": 1798354032.3603442,
+  "ef0f07d6e7": 1798355222.050826
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -981,7 +1007,8 @@
   "c7dbd2d6a5",
   "0dd839387c",
   "da0b29c268",
-  "b222761a35"
+  "b222761a35",
+  "a38d68fd23"
  ],
  "events": [
   {
@@ -1146,8 +1173,6 @@
   }
  ],
  "voices": [
-  "explainer",
-  "wire",
   "narrative",
   "qa",
   "analytical",
@@ -1157,14 +1182,15 @@
   "analytical",
   "explainer",
   "wire",
-  "qa"
+  "qa",
+  "narrative",
+  "analytical"
  ],
  "stats": {
-  "runs": 100,
-  "posted": 33
+  "runs": 101,
+  "posted": 34
  },
  "styles": [
-  "mono_contrast|blur_matte",
   "vivid_magazine|bottom_fade",
   "cinematic|framed",
   "vivid_magazine|side_bar",
@@ -1183,7 +1209,8 @@
   "cool_steel|side_bar",
   "mono_contrast|bottom_fade",
   "cinematic|full_bleed",
-  "cool_steel|framed"
+  "cool_steel|framed",
+  "warm_documentary|side_bar"
  ],
  "seen": [
   "d92889b86d",
