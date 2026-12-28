@@ -1031,23 +1031,33 @@
    "video": true,
    "manual": false,
    "ts": "2026-12-28T02:34:56+00:00"
+  },
+  {
+   "title": "Steelers QB Changes After Poor Performance",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/steelers-qb-changes-after-poor.html",
+   "keywords": [
+    "panther",
+    "steeler",
+    "mccarthy",
+    "16",
+    "beat",
+    "brown"
+   ],
+   "category": "Sports",
+   "voice": "qa",
+   "cluster": "78faeb7191",
+   "video_id": "wLpU-fHdZi8",
+   "sources": [
+    "CBS Sports",
+    "The Guardian"
+   ],
+   "video": true,
+   "manual": false,
+   "ts": "2026-12-28T13:24:09+00:00"
   }
  ],
  "failed": {
   "90a8778f32": 1798382913.9055998,
-  "5d48fd1711": 1798339805.5060797,
-  "4a1437f2b1": 1798340957.0724895,
-  "5b3e0949d5": 1798342111.9881184,
-  "38739ab3ab": 1798344997.0538504,
-  "d1133158c3": 1798346150.975865,
-  "259e15d140": 1798347447.1543708,
-  "0287ac7644": 1798348653.6681876,
-  "3995583b7e": 1798349362.1731238,
-  "4fa281d597": 1798350529.68561,
-  "56efdb46be": 1798352037.5514412,
-  "c6d8bc939c": 1798353014.3488016,
-  "87b8ff62f2": 1798354032.3603442,
-  "ef0f07d6e7": 1798355222.050826,
   "d90c148a07": 1798382264.7051713,
   "aa4c15b2cb": 1798383363.216097,
   "41623d0dd2": 1798383939.6554081,
@@ -1070,7 +1080,12 @@
   "a08df225ba": 1798407117.7925367,
   "2a1d58bf9e": 1798408612.8241003,
   "aa795a3a18": 1798409489.344531,
-  "121274b913": 1798424460.2701256
+  "121274b913": 1798424460.2701256,
+  "081b231d05": 1798458714.2353761,
+  "7077b31f0b": 1798459775.9092598,
+  "beb1518846": 1798461018.923393,
+  "1cd5076934": 1798462104.5955868,
+  "c4629154f1": 1798463340.8930435
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -1363,22 +1378,22 @@
   }
  ],
  "voices": [
-  "narrative",
-  "wire",
-  "explainer",
-  "qa",
-  "narrative",
-  "wire",
   "explainer",
   "qa",
   "analytical",
   "narrative",
   "explainer",
+  "qa",
+  "analytical",
+  "wire",
+  "narrative",
+  "explainer",
+  "analytical",
   "qa"
  ],
  "stats": {
-  "runs": 112,
-  "posted": 40
+  "runs": 114,
+  "posted": 41
  },
  "styles": [
   "cinematic|framed",
@@ -1492,13 +1507,16 @@
   "09ca389376",
   "ac3ca63650",
   "2a19e2514f",
-  "e5cbc8f197"
+  "e5cbc8f197",
+  "f363cbd4e2",
+  "8b714e051d"
  ],
  "used_videos": [
   "m5G9COhOrRI",
   "9Fz6ie78cq8",
   "LuTy7FYCgq0",
   "EecoSHdqfcY",
-  "ZUxTp5-UdKc"
+  "ZUxTp5-UdKc",
+  "wLpU-fHdZi8"
  ]
 }
