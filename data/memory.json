@@ -1054,13 +1054,38 @@
    "video": true,
    "manual": false,
    "ts": "2026-12-28T13:24:09+00:00"
+  },
+  {
+   "title": "US-Cuba Airstrikes: Stock Sinks, China Responds",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/us-cuba-airstrikes-stock-sinks-china.html",
+   "keywords": [
+    "cuba",
+    "attack",
+    "chip",
+    "stock",
+    "export",
+    "state"
+   ],
+   "category": "World",
+   "voice": "narrative",
+   "cluster": "68405bc7ce",
+   "video_id": "16HVld8Brro",
+   "sources": [
+    "ABC News",
+    "Al Jazeera",
+    "Axios",
+    "CBS News",
+    "CNBC",
+    "Cointelegraph",
+    "DW",
+    "Deadline"
+   ],
+   "video": true,
+   "manual": false,
+   "ts": "2026-12-28T20:15:03+00:00"
   }
  ],
  "failed": {
-  "1cc756a26a": 1798398162.09827,
-  "06797b0b34": 1798399250.940915,
-  "f830e45320": 1798400461.8778865,
-  "af78467591": 1798401527.8529303,
   "0370281a5d": 1798402517.6596994,
   "6b4ec2b43e": 1798403475.559285,
   "4679f90470": 1798404784.961713,
@@ -1082,7 +1107,11 @@
   "86ab2a6e5e": 1798480606.0580144,
   "459f416914": 1798481878.6843758,
   "8697fd10b8": 1798482590.3781517,
-  "1b077c64bb": 1798483479.3870153
+  "1b077c64bb": 1798483479.3870153,
+  "632f3803c8": 1798485093.5387404,
+  "575817e63f": 1798486111.3437421,
+  "52c4f958d2": 1798486913.3430407,
+  "34a7338f05": 1798487792.369894
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -1379,22 +1408,22 @@
   }
  ],
  "voices": [
-  "explainer",
-  "analytical",
-  "qa",
-  "narrative",
-  "wire",
   "analytical",
   "explainer",
   "narrative",
   "qa",
   "analytical",
   "wire",
-  "explainer"
+  "explainer",
+  "narrative",
+  "analytical",
+  "qa",
+  "wire",
+  "narrative"
  ],
  "stats": {
-  "runs": 117,
-  "posted": 41
+  "runs": 119,
+  "posted": 42
  },
  "styles": [
   "cinematic|framed",
@@ -1510,7 +1539,28 @@
   "2a19e2514f",
   "e5cbc8f197",
   "f363cbd4e2",
-  "8b714e051d"
+  "8b714e051d",
+  "de0bfabcb1",
+  "ab4de0fbb1",
+  "159ad53aae",
+  "b5ded0b753",
+  "c7c8c2cd5d",
+  "0aa6ed7889",
+  "532887ac7d",
+  "6591450cc4",
+  "6b0e34b889",
+  "2aa4b59523",
+  "6eec0c98bd",
+  "d0ae86eb0b",
+  "84b6dce3f0",
+  "02c105bcdf",
+  "14bc62d40b",
+  "0c054ba3e3",
+  "ff04983a26",
+  "d3467fef28",
+  "d1a17a0e56",
+  "3910dd213c",
+  "b9bc6f52eb"
  ],
  "used_videos": [
   "m5G9COhOrRI",
@@ -1518,6 +1568,7 @@
   "LuTy7FYCgq0",
   "EecoSHdqfcY",
   "ZUxTp5-UdKc",
-  "wLpU-fHdZi8"
+  "wLpU-fHdZi8",
+  "16HVld8Brro"
  ]
 }
