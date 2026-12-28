@@ -1002,22 +1002,39 @@
    "video": true,
    "manual": false,
    "ts": "2026-12-27T22:20:43+00:00"
+  },
+  {
+   "title": "Serbia Presidential Election: Saicic Wins",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/serbia-presidential-election-saicic-wins.html",
+   "keywords": [
+    "presidential",
+    "election",
+    "serbia",
+    "vote",
+    "blast",
+    "deadly"
+   ],
+   "category": "Politics",
+   "voice": "qa",
+   "cluster": "18fc79d912",
+   "video_id": "ZUxTp5-UdKc",
+   "sources": [
+    "ABC News",
+    "Al Jazeera",
+    "BBC",
+    "France 24",
+    "Hindustan Times",
+    "NPR",
+    "PBS NewsHour",
+    "SCMP"
+   ],
+   "video": true,
+   "manual": false,
+   "ts": "2026-12-28T02:34:56+00:00"
   }
  ],
  "failed": {
   "90a8778f32": 1798382913.9055998,
-  "24c443ebd9": 1798328689.8436363,
-  "315c3cb62f": 1798329022.5291548,
-  "6dd8401783": 1798329814.6859932,
-  "a3806c54c1": 1798330605.9953048,
-  "e0133dfd6f": 1798331506.5512204,
-  "77b31ae885": 1798332222.4352746,
-  "0dd7eb942f": 1798333046.1824458,
-  "7c38fe6e12": 1798333854.1796377,
-  "94453f8b7a": 1798334647.1475663,
-  "0d73531cf0": 1798336255.8565962,
-  "67a959a245": 1798337392.660169,
-  "71b95eddc7": 1798338866.7675252,
   "5d48fd1711": 1798339805.5060797,
   "4a1437f2b1": 1798340957.0724895,
   "5b3e0949d5": 1798342111.9881184,
@@ -1052,7 +1069,8 @@
   "7a539a3278": 1798406003.5449812,
   "a08df225ba": 1798407117.7925367,
   "2a1d58bf9e": 1798408612.8241003,
-  "aa795a3a18": 1798409489.344531
+  "aa795a3a18": 1798409489.344531,
+  "121274b913": 1798424460.2701256
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -1345,8 +1363,6 @@
   }
  ],
  "voices": [
-  "qa",
-  "analytical",
   "narrative",
   "wire",
   "explainer",
@@ -1356,11 +1372,13 @@
   "explainer",
   "qa",
   "analytical",
-  "narrative"
+  "narrative",
+  "explainer",
+  "qa"
  ],
  "stats": {
-  "runs": 111,
-  "posted": 39
+  "runs": 112,
+  "posted": 40
  },
  "styles": [
   "cinematic|framed",
@@ -1461,12 +1479,26 @@
   "cac09f5a5b",
   "58178bc196",
   "efc572fc80",
-  "bf8b739e9b"
+  "bf8b739e9b",
+  "81b572d2ad",
+  "8e425b6ece",
+  "09ca389376",
+  "825b0b325d",
+  "ee0bb57b29",
+  "f18f368b31",
+  "e069f628a9",
+  "93f4f6d863",
+  "b55c952ed3",
+  "09ca389376",
+  "ac3ca63650",
+  "2a19e2514f",
+  "e5cbc8f197"
  ],
  "used_videos": [
   "m5G9COhOrRI",
   "9Fz6ie78cq8",
   "LuTy7FYCgq0",
-  "EecoSHdqfcY"
+  "EecoSHdqfcY",
+  "ZUxTp5-UdKc"
  ]
 }
