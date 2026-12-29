@@ -1141,11 +1141,38 @@
    "video": true,
    "manual": false,
    "ts": "2026-12-29T02:35:38+00:00"
+  },
+  {
+   "title": "US-Cuba Strikes: Trump Warns Ahead",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/us-cuba-strikes-trump-warns-ahead.html",
+   "keywords": [
+    "cuba",
+    "strike",
+    "havana",
+    "launche",
+    "view",
+    "trump"
+   ],
+   "category": "World",
+   "voice": "analytical",
+   "cluster": "d98bb33f95",
+   "video_id": "F0_tOiQD7t0",
+   "sources": [
+    "ABC News",
+    "Al Jazeera",
+    "Axios",
+    "BBC",
+    "CBS News",
+    "Dawn",
+    "Euronews",
+    "Forbes"
+   ],
+   "video": true,
+   "manual": false,
+   "ts": "2026-12-29T12:26:18+00:00"
   }
  ],
  "failed": {
-  "081b231d05": 1798458714.2353761,
-  "7077b31f0b": 1798459775.9092598,
   "beb1518846": 1798461018.923393,
   "1cd5076934": 1798462104.5955868,
   "c4629154f1": 1798463340.8930435,
@@ -1170,7 +1197,10 @@
   "6552fb9755": 1798500783.9060552,
   "061f2951d7": 1798502179.7299013,
   "9dd6c0cf65": 1798510307.9597864,
-  "135a57cb89": 1798511006.6016715
+  "135a57cb89": 1798511006.6016715,
+  "57f991eaad": 1798544676.465656,
+  "7f09a88f12": 1798545525.0573943,
+  "5bf43977a9": 1798546289.92746
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -1471,13 +1501,13 @@
   }
  ],
  "voices": [
-  "narrative",
-  "analytical",
-  "qa",
-  "wire",
   "explainer",
   "narrative",
   "qa",
+  "analytical",
+  "wire",
+  "explainer",
+  "narrative",
   "analytical",
   "wire",
   "explainer",
@@ -1485,8 +1515,8 @@
   "analytical"
  ],
  "stats": {
-  "runs": 123,
-  "posted": 44
+  "runs": 125,
+  "posted": 45
  },
  "styles": [
   "cinematic|framed",
@@ -1648,7 +1678,56 @@
   "92bf68b824",
   "d4b4bc3c1c",
   "39a998c88c",
-  "e66f96f00e"
+  "e66f96f00e",
+  "c95dcc6b67",
+  "5f794cd643",
+  "b04c2ca781",
+  "f77a81159f",
+  "5ee2348958",
+  "de033a6d74",
+  "732e1dd459",
+  "6b382ab02d",
+  "d10b1e2c65",
+  "8e6bac93aa",
+  "42623cc872",
+  "c63f700b8f",
+  "a681cb9a95",
+  "80ea0558ee",
+  "9fec6e0f80",
+  "79a8c781f0",
+  "5f8164c8d2",
+  "1add2e4944",
+  "0a6c4b6309",
+  "a0cae16652",
+  "3bdba4badf",
+  "8ad37d212f",
+  "9f82a15ad3",
+  "88ac796acd",
+  "ec5a35f276",
+  "92c335e338",
+  "94ee4e75a2",
+  "cea3c7a0ef",
+  "d3633e0293",
+  "0fcb04a6f9",
+  "54a70ed148",
+  "b635db7034",
+  "21d3be0e64",
+  "349bbe509d",
+  "4603c6f52d",
+  "7b9a90a8cb",
+  "e275828e3b",
+  "e7beccd9a6",
+  "de64d0c00d",
+  "b14182841a",
+  "e302ee6d09",
+  "24e924aa22",
+  "07040282f3",
+  "864b564929",
+  "0756853501",
+  "8c4f657796",
+  "4a4b03052e",
+  "c69f6bcbbd",
+  "497287dc33"
  ],
  "used_videos": [
   "m5G9COhOrRI",
@@ -1659,6 +1738,7 @@
   "wLpU-fHdZi8",
   "16HVld8Brro",
   "bN0wh7LRMFs",
-  "iorV6J8VoDY"
+  "iorV6J8VoDY",
+  "F0_tOiQD7t0"
  ]
 }
