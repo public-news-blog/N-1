@@ -1193,12 +1193,33 @@
    "video": true,
    "manual": true,
    "ts": "2026-12-29T15:25:26+00:00"
+  },
+  {
+   "title": "Jarman Impey: Murray River Tragedy",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/jarman-impey-murray-river-tragedy.html",
+   "keywords": [
+    "impey",
+    "jarman",
+    "player",
+    "accident",
+    "afl",
+    "boating"
+   ],
+   "category": "Sports",
+   "voice": "explainer",
+   "cluster": "8945671c6d",
+   "video_id": "_AhKNspADn0",
+   "sources": [
+    "ABC Australia",
+    "BBC",
+    "The Guardian"
+   ],
+   "video": true,
+   "manual": false,
+   "ts": "2026-12-29T17:23:04+00:00"
   }
  ],
  "failed": {
-  "d9694eecd4": 1798476317.3765721,
-  "dce2ff1917": 1798477241.174119,
-  "e6ce5790b9": 1798478046.1644025,
   "6f935095a3": 1798479197.1910565,
   "8b5b2f1044": 1798479994.4598505,
   "86ab2a6e5e": 1798480606.0580144,
@@ -1222,7 +1243,9 @@
   "7f09a88f12": 1798545525.0573943,
   "5bf43977a9": 1798546289.92746,
   "120b8aaae4": 1798556324.3163362,
-  "5f5c2d0548": 1798557238.9235039
+  "5f5c2d0548": 1798557238.9235039,
+  "353d592b40": 1798562729.092228,
+  "48f0840462": 1798563706.762261
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -1523,9 +1546,6 @@
   }
  ],
  "voices": [
-  "analytical",
-  "wire",
-  "explainer",
   "narrative",
   "analytical",
   "wire",
@@ -1534,11 +1554,14 @@
   "analytical",
   "wire",
   "explainer",
-  "narrative"
+  "narrative",
+  "qa",
+  "wire",
+  "explainer"
  ],
  "stats": {
-  "runs": 126,
-  "posted": 46
+  "runs": 127,
+  "posted": 47
  },
  "styles": [
   "cinematic|framed",
@@ -1751,7 +1774,11 @@
   "c69f6bcbbd",
   "497287dc33",
   "716a47d365",
-  "7579533469"
+  "7579533469",
+  "4fb93d6278",
+  "808972917f",
+  "722f977021",
+  "52ae7d3618"
  ],
  "used_videos": [
   "m5G9COhOrRI",
@@ -1764,6 +1791,7 @@
   "bN0wh7LRMFs",
   "iorV6J8VoDY",
   "F0_tOiQD7t0",
-  "ZbrY3QWMi40"
+  "ZbrY3QWMi40",
+  "_AhKNspADn0"
  ]
 }
