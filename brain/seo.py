@@ -1,4 +1,4 @@
-"""NEURON 11 - SEO Architect: builds theme-compatible HTML, internal links only (no outbound links), video schema, labels."""
+"""NEURON 11 - SEO Architect: builds theme-compatible HTML, internal links only (no outbound links), labels."""
 import html, json, os, re, datetime as dt
 from . import config, gitio
 from .util import tokens, clip, slugify, log
@@ -108,22 +108,26 @@ def dedupe(art):
     return a
 
 def video_block(video):
-    """The hidden <img> gives Blogger and the theme a thumbnail for cards and sharing; readers see only the player."""
-    return (f'<img src="{esc(video["thumb"])}" alt="{esc(video["title"])}" width="{video["w"]}" height="{video["h"]}" style="display:none" />'
-            f'<iframe src="https://www.youtube-nocookie.com/embed/{video["id"]}?rel=0&amp;playsinline=1" title="{esc(video["title"])}" '
-            f'width="1280" height="720" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0" '
-            f'allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen="allowfullscreen" frameborder="0"></iframe>'
+    """Click-to-play thumbnail. There is no <iframe> or video markup until a reader taps it, so Google treats
+    the page as a news article and not as a (failed) video watch page. The <img> is also the card thumbnail."""
+    play = ("var f=document.createElement('iframe');"
+            "f.src='https://www.youtube-nocookie.com/embed/'+this.getAttribute('data-id')+'?autoplay=1&rel=0&playsinline=1';"
+            "f.title=this.getAttribute('aria-label');"
+            "f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';"
+            "f.allowFullscreen=true;"
+            "f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0';"
+            "this.innerHTML='';this.appendChild(f);this.onclick=null;this.onkeydown=null;")
+    key = "if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"
+    return (f'<div class="yt-lite" data-id="{esc(video["id"])}" role="button" tabindex="0" aria-label="Play video: {esc(video["title"])}" '
+            f'style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#000;cursor:pointer" '
+            f'onclick="{esc(play)}" onkeydown="{esc(key)}">'
+            f'<img src="{esc(video["thumb"])}" alt="{esc(video["title"])}" width="{video["w"]}" height="{video["h"]}" '
+            f'style="display:block;width:100%;height:100%!important;object-fit:cover;margin:0" />'
+            f'<span aria-hidden="true" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:68px;height:48px;'
+            f'border-radius:12px;background:#c00;color:#fff;font-size:22px;line-height:48px;text-align:center">&#9654;</span>'
+            f'</div>'
             f'<p><small>Video: {esc(video["channel"])} (YouTube). '
-            f'Embedded from the official player; all rights belong to the channel.</small></p>')
-
-def video_schema(video):
-    if not video:
-        return ""
-    d = {"@context": "https://schema.org", "@type": "VideoObject", "name": video["title"], "description": video["title"],
-         "thumbnailUrl": [video["thumb"]],
-         "uploadDate": dt.datetime.utcfromtimestamp(video["ts"]).strftime("%Y-%m-%dT%H:%M:%SZ"),
-         "embedUrl": f'https://www.youtube.com/embed/{video["id"]}'}
-    return _ld(d)
+            f'Plays in the official player; all rights belong to the channel.</small></p>')
 
 def _ld(d):
     """JSON-LD script tag; '</' is escaped so the data can never close the script early."""
@@ -222,5 +226,4 @@ def render(art, image, video, links, evidence):
              '<p>This report was compiled from the outlets above, written with AI assistance, and checked automatically against those sources. '
              'Figures and quotes that could not be matched to a source were removed. See our <a href="/p/editorial-policy.html">editorial policy</a>.</p></div>')
     h.append(article_schema(art, image))
-    h.append(video_schema(video))
     return "\n".join(x for x in h if x)
