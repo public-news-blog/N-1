@@ -1217,14 +1217,38 @@
    "video": true,
    "manual": false,
    "ts": "2026-12-29T17:23:04+00:00"
+  },
+  {
+   "title": "Pope Leo XIV's New Puppy Highlights Cultural Connection",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/pope-leo-xivs-new-puppy-highlights.html",
+   "keywords": [
+    "pope",
+    "puppy",
+    "leo",
+    "welcome",
+    "chow",
+    "max"
+   ],
+   "category": "World",
+   "voice": "wire",
+   "cluster": "0d65c225ca",
+   "video_id": "J-wVXjiJbyg",
+   "sources": [
+    "ABC Australia",
+    "ABC News",
+    "BBC",
+    "CBS News",
+    "PBS NewsHour",
+    "Straits Times",
+    "The Hill",
+    "The Independent"
+   ],
+   "video": true,
+   "manual": true,
+   "ts": "2026-12-29T18:39:32+00:00"
   }
  ],
  "failed": {
-  "6f935095a3": 1798479197.1910565,
-  "8b5b2f1044": 1798479994.4598505,
-  "86ab2a6e5e": 1798480606.0580144,
-  "459f416914": 1798481878.6843758,
-  "8697fd10b8": 1798482590.3781517,
   "1b077c64bb": 1798483479.3870153,
   "632f3803c8": 1798485093.5387404,
   "575817e63f": 1798486111.3437421,
@@ -1245,7 +1269,10 @@
   "120b8aaae4": 1798556324.3163362,
   "5f5c2d0548": 1798557238.9235039,
   "353d592b40": 1798562729.092228,
-  "48f0840462": 1798563706.762261
+  "48f0840462": 1798563706.762261,
+  "9ed64591d7": 1798567501.4198766,
+  "7ca35df114": 1798568247.0583513,
+  "9a0142e587": 1798569037.5323987
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -1551,17 +1578,17 @@
   "wire",
   "explainer",
   "narrative",
-  "analytical",
+  "qa",
   "wire",
   "explainer",
   "narrative",
   "qa",
-  "wire",
-  "explainer"
+  "analytical",
+  "wire"
  ],
  "stats": {
-  "runs": 127,
-  "posted": 47
+  "runs": 129,
+  "posted": 48
  },
  "styles": [
   "cinematic|framed",
@@ -1778,7 +1805,17 @@
   "4fb93d6278",
   "808972917f",
   "722f977021",
-  "52ae7d3618"
+  "52ae7d3618",
+  "d6046dbcbe",
+  "78dc40aea4",
+  "80e4ee6f7d",
+  "8bc557f83c",
+  "e71e070d75",
+  "445fb6db1e",
+  "5eeb55db6f",
+  "d145cbedce",
+  "abac06d84a",
+  "7476b028ca"
  ],
  "used_videos": [
   "m5G9COhOrRI",
@@ -1792,6 +1829,7 @@
   "iorV6J8VoDY",
   "F0_tOiQD7t0",
   "ZbrY3QWMi40",
-  "_AhKNspADn0"
+  "_AhKNspADn0",
+  "J-wVXjiJbyg"
  ]
 }
