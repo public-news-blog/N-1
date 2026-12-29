@@ -1170,12 +1170,32 @@
    "video": true,
    "manual": false,
    "ts": "2026-12-29T12:26:18+00:00"
+  },
+  {
+   "title": "ISS Spacewalk Fixes Cooling Pump",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/iss-spacewalk-fixes-cooling-pump.html",
+   "keywords": [
+    "astronaut",
+    "iss",
+    "spacewalk",
+    "fix",
+    "pump",
+    "broken"
+   ],
+   "category": "Science",
+   "voice": "narrative",
+   "cluster": "d036f99ea1",
+   "video_id": "ZbrY3QWMi40",
+   "sources": [
+    "France 24",
+    "Space.com"
+   ],
+   "video": true,
+   "manual": true,
+   "ts": "2026-12-29T15:25:26+00:00"
   }
  ],
  "failed": {
-  "beb1518846": 1798461018.923393,
-  "1cd5076934": 1798462104.5955868,
-  "c4629154f1": 1798463340.8930435,
   "d9694eecd4": 1798476317.3765721,
   "dce2ff1917": 1798477241.174119,
   "e6ce5790b9": 1798478046.1644025,
@@ -1200,7 +1220,9 @@
   "135a57cb89": 1798511006.6016715,
   "57f991eaad": 1798544676.465656,
   "7f09a88f12": 1798545525.0573943,
-  "5bf43977a9": 1798546289.92746
+  "5bf43977a9": 1798546289.92746,
+  "120b8aaae4": 1798556324.3163362,
+  "5f5c2d0548": 1798557238.9235039
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -1501,9 +1523,6 @@
   }
  ],
  "voices": [
-  "explainer",
-  "narrative",
-  "qa",
   "analytical",
   "wire",
   "explainer",
@@ -1512,11 +1531,14 @@
   "wire",
   "explainer",
   "narrative",
-  "analytical"
+  "analytical",
+  "wire",
+  "explainer",
+  "narrative"
  ],
  "stats": {
-  "runs": 125,
-  "posted": 45
+  "runs": 126,
+  "posted": 46
  },
  "styles": [
   "cinematic|framed",
@@ -1727,7 +1749,9 @@
   "8c4f657796",
   "4a4b03052e",
   "c69f6bcbbd",
-  "497287dc33"
+  "497287dc33",
+  "716a47d365",
+  "7579533469"
  ],
  "used_videos": [
   "m5G9COhOrRI",
@@ -1739,6 +1763,7 @@
   "16HVld8Brro",
   "bN0wh7LRMFs",
   "iorV6J8VoDY",
-  "F0_tOiQD7t0"
+  "F0_tOiQD7t0",
+  "ZbrY3QWMi40"
  ]
 }
