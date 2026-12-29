@@ -1083,15 +1083,38 @@
    "video": true,
    "manual": false,
    "ts": "2026-12-28T20:15:03+00:00"
+  },
+  {
+   "title": "Megaspeed Nvidia Charges",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/megaspeed-nvidia-charges.html",
+   "keywords": [
+    "megaspeed",
+    "charge",
+    "singapore",
+    "alleged",
+    "criminal",
+    "162"
+   ],
+   "category": "Technology",
+   "voice": "wire",
+   "cluster": "2f30278e86",
+   "video_id": "bN0wh7LRMFs",
+   "sources": [
+    "ABC News",
+    "BBC",
+    "CBS News",
+    "CNBC",
+    "Dawn",
+    "Japan Times",
+    "NBC News",
+    "NPR"
+   ],
+   "video": true,
+   "manual": false,
+   "ts": "2026-12-29T00:09:51+00:00"
   }
  ],
  "failed": {
-  "6b4ec2b43e": 1798403475.559285,
-  "4679f90470": 1798404784.961713,
-  "7a539a3278": 1798406003.5449812,
-  "a08df225ba": 1798407117.7925367,
-  "2a1d58bf9e": 1798408612.8241003,
-  "aa795a3a18": 1798409489.344531,
   "121274b913": 1798424460.2701256,
   "081b231d05": 1798458714.2353761,
   "7077b31f0b": 1798459775.9092598,
@@ -1110,7 +1133,14 @@
   "632f3803c8": 1798485093.5387404,
   "575817e63f": 1798486111.3437421,
   "52c4f958d2": 1798486913.3430407,
-  "34a7338f05": 1798487792.369894
+  "34a7338f05": 1798487792.369894,
+  "a3be56f969": 1798493519.9392776,
+  "0986f60894": 1798494997.7693214,
+  "00f8cdc8e0": 1798496444.151745,
+  "1f0fb663a2": 1798498007.9222882,
+  "88219ff481": 1798499053.7977517,
+  "6552fb9755": 1798500783.9060552,
+  "061f2951d7": 1798502179.7299013
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -1408,21 +1438,21 @@
  ],
  "voices": [
   "analytical",
-  "explainer",
-  "narrative",
   "qa",
-  "analytical",
   "wire",
-  "explainer",
   "narrative",
   "analytical",
   "qa",
   "wire",
-  "narrative"
+  "explainer",
+  "narrative",
+  "qa",
+  "analytical",
+  "wire"
  ],
  "stats": {
-  "runs": 119,
-  "posted": 42
+  "runs": 122,
+  "posted": 43
  },
  "styles": [
   "cinematic|framed",
@@ -1559,7 +1589,21 @@
   "d3467fef28",
   "d1a17a0e56",
   "3910dd213c",
-  "b9bc6f52eb"
+  "b9bc6f52eb",
+  "eddee7f5ef",
+  "ecdba45285",
+  "9d33b648d1",
+  "318c5ed3be",
+  "2e6f3095ec",
+  "92c4f76095",
+  "318c5ed3be",
+  "491f8e981d",
+  "69a0a02bfe",
+  "3763ce3f64",
+  "4b422e8ac0",
+  "79c921b364",
+  "8d3229aee1",
+  "4b422e8ac0"
  ],
  "used_videos": [
   "m5G9COhOrRI",
@@ -1568,6 +1612,7 @@
   "EecoSHdqfcY",
   "ZUxTp5-UdKc",
   "wLpU-fHdZi8",
-  "16HVld8Brro"
+  "16HVld8Brro",
+  "bN0wh7LRMFs"
  ]
 }
