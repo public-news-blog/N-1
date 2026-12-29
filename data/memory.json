@@ -1246,19 +1246,33 @@
    "video": true,
    "manual": true,
    "ts": "2026-12-29T18:39:32+00:00"
+  },
+  {
+   "title": "Iran Talks Amid Trump's Military Options",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/iran-talks-amid-trumps-military-options.html",
+   "keywords": [
+    "trump",
+    "america",
+    "coalition",
+    "leader",
+    "meet",
+    "shield"
+   ],
+   "category": "Politics",
+   "voice": "wire",
+   "cluster": "14980288d4",
+   "video_id": "wmzQUvrJSMw",
+   "sources": [
+    "Axios",
+    "Fox News",
+    "The Hill"
+   ],
+   "video": true,
+   "manual": false,
+   "ts": "2026-12-29T23:32:05+00:00"
   }
  ],
  "failed": {
-  "1b077c64bb": 1798483479.3870153,
-  "632f3803c8": 1798485093.5387404,
-  "575817e63f": 1798486111.3437421,
-  "52c4f958d2": 1798486913.3430407,
-  "34a7338f05": 1798487792.369894,
-  "a3be56f969": 1798493519.9392776,
-  "0986f60894": 1798494997.7693214,
-  "00f8cdc8e0": 1798496444.151745,
-  "1f0fb663a2": 1798498007.9222882,
-  "88219ff481": 1798499053.7977517,
   "6552fb9755": 1798500783.9060552,
   "061f2951d7": 1798502179.7299013,
   "9dd6c0cf65": 1798510307.9597864,
@@ -1272,7 +1286,14 @@
   "48f0840462": 1798563706.762261,
   "9ed64591d7": 1798567501.4198766,
   "7ca35df114": 1798568247.0583513,
-  "9a0142e587": 1798569037.5323987
+  "9a0142e587": 1798569037.5323987,
+  "131bcc3cd6": 1798579767.4997714,
+  "a731b8572b": 1798580983.7090888,
+  "afabf4bc23": 1798582243.7411985,
+  "a3c1211c78": 1798583284.28503,
+  "eba2e0a6df": 1798583902.8078446,
+  "caaa995fad": 1798585016.0580287,
+  "f9458d8e31": 1798586190.4214048
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -1574,21 +1595,21 @@
  ],
  "voices": [
   "narrative",
+  "qa",
   "analytical",
   "wire",
   "explainer",
-  "narrative",
   "qa",
+  "narrative",
   "wire",
   "explainer",
-  "narrative",
-  "qa",
   "analytical",
+  "narrative",
   "wire"
  ],
  "stats": {
-  "runs": 129,
-  "posted": 48
+  "runs": 132,
+  "posted": 49
  },
  "styles": [
   "cinematic|framed",
@@ -1815,7 +1836,10 @@
   "5eeb55db6f",
   "d145cbedce",
   "abac06d84a",
-  "7476b028ca"
+  "7476b028ca",
+  "375849547c",
+  "2a21677871",
+  "fc0b5d6606"
  ],
  "used_videos": [
   "m5G9COhOrRI",
@@ -1830,6 +1854,7 @@
   "F0_tOiQD7t0",
   "ZbrY3QWMi40",
   "_AhKNspADn0",
-  "J-wVXjiJbyg"
+  "J-wVXjiJbyg",
+  "wmzQUvrJSMw"
  ]
 }
