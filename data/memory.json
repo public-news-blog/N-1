@@ -1112,10 +1112,38 @@
    "video": true,
    "manual": false,
    "ts": "2026-12-29T00:09:51+00:00"
+  },
+  {
+   "title": "Sikh Temple Shooting: One Dead, Five Injured",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/sikh-temple-shooting-one-dead-five.html",
+   "keywords": [
+    "california",
+    "shooting",
+    "sikh",
+    "temple",
+    "dead",
+    "five"
+   ],
+   "category": "Crime",
+   "voice": "analytical",
+   "cluster": "28013dbab6",
+   "video_id": "iorV6J8VoDY",
+   "sources": [
+    "Al Jazeera",
+    "CBS News",
+    "NBC News",
+    "New York Times",
+    "SCMP",
+    "Straits Times",
+    "The Guardian",
+    "The Hill"
+   ],
+   "video": true,
+   "manual": false,
+   "ts": "2026-12-29T02:35:38+00:00"
   }
  ],
  "failed": {
-  "121274b913": 1798424460.2701256,
   "081b231d05": 1798458714.2353761,
   "7077b31f0b": 1798459775.9092598,
   "beb1518846": 1798461018.923393,
@@ -1140,7 +1168,9 @@
   "1f0fb663a2": 1798498007.9222882,
   "88219ff481": 1798499053.7977517,
   "6552fb9755": 1798500783.9060552,
-  "061f2951d7": 1798502179.7299013
+  "061f2951d7": 1798502179.7299013,
+  "9dd6c0cf65": 1798510307.9597864,
+  "135a57cb89": 1798511006.6016715
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -1434,12 +1464,13 @@
   {
    "t": "2026-12-28T18:03:25+00:00",
    "m": "writer failed: 'float' object is not iterable"
+  },
+  {
+   "t": "2026-12-29T02:27:04+00:00",
+   "m": "writer failed: plan invalid"
   }
  ],
  "voices": [
-  "analytical",
-  "qa",
-  "wire",
   "narrative",
   "analytical",
   "qa",
@@ -1448,11 +1479,14 @@
   "narrative",
   "qa",
   "analytical",
-  "wire"
+  "wire",
+  "explainer",
+  "narrative",
+  "analytical"
  ],
  "stats": {
-  "runs": 122,
-  "posted": 43
+  "runs": 123,
+  "posted": 44
  },
  "styles": [
   "cinematic|framed",
@@ -1603,7 +1637,18 @@
   "4b422e8ac0",
   "79c921b364",
   "8d3229aee1",
-  "4b422e8ac0"
+  "4b422e8ac0",
+  "d2e0f361da",
+  "4d2daab18f",
+  "133d8c6904",
+  "6d7d107bb5",
+  "2d6516b310",
+  "fab14375fa",
+  "7e3e8186b4",
+  "92bf68b824",
+  "d4b4bc3c1c",
+  "39a998c88c",
+  "e66f96f00e"
  ],
  "used_videos": [
   "m5G9COhOrRI",
@@ -1613,6 +1658,7 @@
   "ZUxTp5-UdKc",
   "wLpU-fHdZi8",
   "16HVld8Brro",
-  "bN0wh7LRMFs"
+  "bN0wh7LRMFs",
+  "iorV6J8VoDY"
  ]
 }
