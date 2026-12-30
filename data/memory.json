@@ -1293,6 +1293,35 @@
    "video": true,
    "manual": false,
    "ts": "2026-12-30T03:35:34+00:00"
+  },
+  {
+   "title": "Cuba Strikes: Trump's Escalation",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/cuba-strikes-trumps-escalation.html",
+   "keywords": [
+    "cuba",
+    "strike",
+    "trump",
+    "waltz",
+    "right",
+    "damn"
+   ],
+   "category": "World",
+   "voice": "analytical",
+   "cluster": "4c09493ada",
+   "video_id": "WYpK9y28E0U",
+   "sources": [
+    "ABC News",
+    "Axios",
+    "BBC",
+    "CBS News",
+    "CNA",
+    "CNBC",
+    "Euronews",
+    "Forbes"
+   ],
+   "video": true,
+   "manual": false,
+   "ts": "2026-12-30T11:41:50+00:00"
   }
  ],
  "failed": {
@@ -1619,7 +1648,6 @@
   }
  ],
  "voices": [
-  "wire",
   "explainer",
   "analytical",
   "narrative",
@@ -1630,11 +1658,12 @@
   "wire",
   "qa",
   "narrative",
-  "explainer"
+  "explainer",
+  "analytical"
  ],
  "stats": {
-  "runs": 135,
-  "posted": 50
+  "runs": 136,
+  "posted": 51
  },
  "styles": [
   "cinematic|framed",
@@ -1868,7 +1897,78 @@
   "aeeac2025d",
   "0a974d934c",
   "08d02307ac",
-  "3576a304e9"
+  "3576a304e9",
+  "62dffe3950",
+  "bf85d011f1",
+  "14365655fd",
+  "15c1248a1b",
+  "bda614d65a",
+  "857dc6197e",
+  "424239285f",
+  "826a6269a3",
+  "8272e67c31",
+  "16428ddddf",
+  "2388a2884f",
+  "f2cc1b80ed",
+  "cd655efcb2",
+  "393eaf8f89",
+  "449d50cede",
+  "88fa691b94",
+  "0f455e3801",
+  "6944b6f3bc",
+  "a6330731b7",
+  "917520215b",
+  "7116e5571e",
+  "dbefcd178c",
+  "e4fd28ebee",
+  "23e895b9f4",
+  "46fe3ac761",
+  "54993e0741",
+  "2fd9c8cad4",
+  "baf8845cca",
+  "7291a5d786",
+  "9f83584179",
+  "634cd838f1",
+  "e275246a0a",
+  "1c70af4a2a",
+  "80effb0b0f",
+  "fff283733f",
+  "1c70af4a2a",
+  "9c0da16176",
+  "c6fc699926",
+  "f95b57b2b9",
+  "12d1bc7e44",
+  "ca611be303",
+  "2d57cc0a77",
+  "efc815028c",
+  "f092f5ea4e",
+  "0608093cbb",
+  "939565dec7",
+  "c3219f770e",
+  "4d6ac5618d",
+  "aaacf3b8a9",
+  "a7a3d93a08",
+  "121ed29fd0",
+  "2ce7236ee9",
+  "cdb818154a",
+  "9f80e15125",
+  "4282172c3f",
+  "735c8e2697",
+  "f4fdf96fdd",
+  "dfdc4d3536",
+  "c53701fe50",
+  "966065a50d",
+  "5fbd6e6964",
+  "4a597bb5df",
+  "326a324f84",
+  "f400669e8d",
+  "6535e84f0d",
+  "01e26908cc",
+  "32a33e1491",
+  "0e03ebdef9",
+  "c774439000",
+  "3932d4bad2",
+  "e6078a33c8"
  ],
  "used_videos": [
   "m5G9COhOrRI",
@@ -1885,6 +1985,7 @@
   "_AhKNspADn0",
   "J-wVXjiJbyg",
   "wmzQUvrJSMw",
-  "4mIxTk2B3Ck"
+  "4mIxTk2B3Ck",
+  "WYpK9y28E0U"
  ]
 }
