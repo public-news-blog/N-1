@@ -1322,12 +1322,38 @@
    "video": true,
    "manual": false,
    "ts": "2026-12-30T11:41:50+00:00"
+  },
+  {
+   "title": "Snapchat settles for $850M over child safety and addiction",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/snapchat-settles-for-850m-over-child.html",
+   "keywords": [
+    "child",
+    "safety",
+    "snap",
+    "state",
+    "claim",
+    "settle"
+   ],
+   "category": "Technology",
+   "voice": "analytical",
+   "cluster": "3c4ddc3f84",
+   "video_id": "elu3plg8G0A",
+   "sources": [
+    "Axios",
+    "BBC",
+    "CNBC",
+    "Hindustan Times",
+    "Straits Times",
+    "The Guardian",
+    "The Hill",
+    "The Verge"
+   ],
+   "video": true,
+   "manual": false,
+   "ts": "2026-12-30T18:48:03+00:00"
   }
  ],
  "failed": {
-  "9ed64591d7": 1798567501.4198766,
-  "7ca35df114": 1798568247.0583513,
-  "9a0142e587": 1798569037.5323987,
   "131bcc3cd6": 1798579767.4997714,
   "a731b8572b": 1798580983.7090888,
   "afabf4bc23": 1798582243.7411985,
@@ -1347,7 +1373,9 @@
   "3f4f78a677": 1798650175.08268,
   "505ba59e2e": 1798650657.9736567,
   "6e4ed1d59c": 1798651947.118627,
-  "06a5533c5c": 1798652514.4574778
+  "06a5533c5c": 1798652514.4574778,
+  "fd232ef653": 1798654651.0281575,
+  "f42e808968": 1798655638.9531336
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -1648,9 +1676,6 @@
   }
  ],
  "voices": [
-  "narrative",
-  "explainer",
-  "analytical",
   "qa",
   "narrative",
   "wire",
@@ -1659,11 +1684,14 @@
   "qa",
   "narrative",
   "analytical",
-  "wire"
+  "wire",
+  "explainer",
+  "qa",
+  "analytical"
  ],
  "stats": {
-  "runs": 139,
-  "posted": 51
+  "runs": 140,
+  "posted": 52
  },
  "styles": [
   "cinematic|framed",
@@ -1968,7 +1996,17 @@
   "0e03ebdef9",
   "c774439000",
   "3932d4bad2",
-  "e6078a33c8"
+  "e6078a33c8",
+  "c3f1aab14e",
+  "f525283e50",
+  "812edcfc2d",
+  "8170257bc3",
+  "bd4848a1c4",
+  "523de307bd",
+  "40adcad440",
+  "38a4e8044a",
+  "28109a9754",
+  "7e93f5c14c"
  ],
  "used_videos": [
   "m5G9COhOrRI",
@@ -1986,6 +2024,7 @@
   "J-wVXjiJbyg",
   "wmzQUvrJSMw",
   "4mIxTk2B3Ck",
-  "WYpK9y28E0U"
+  "WYpK9y28E0U",
+  "elu3plg8G0A"
  ]
 }
