@@ -1351,6 +1351,30 @@
    "video": true,
    "manual": false,
    "ts": "2026-12-30T18:48:03+00:00"
+  },
+  {
+   "title": "Miami vs Utah CFP QF Dec 30",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/miami-vs-utah-cfp-qf-dec-30.html",
+   "keywords": [
+    "2026",
+    "30",
+    "december",
+    "morning",
+    "wednesday",
+    "bulletin"
+   ],
+   "category": "Sports",
+   "voice": "narrative",
+   "cluster": "d04aa219ea",
+   "video_id": "2wIxOUXlS5I",
+   "sources": [
+    "CBS Sports",
+    "Euronews",
+    "NASA"
+   ],
+   "video": true,
+   "manual": false,
+   "ts": "2026-12-30T21:24:34+00:00"
   }
  ],
  "failed": {
@@ -1676,7 +1700,6 @@
   }
  ],
  "voices": [
-  "qa",
   "narrative",
   "wire",
   "analytical",
@@ -1687,11 +1710,12 @@
   "wire",
   "explainer",
   "qa",
-  "analytical"
+  "analytical",
+  "narrative"
  ],
  "stats": {
-  "runs": 140,
-  "posted": 52
+  "runs": 141,
+  "posted": 53
  },
  "styles": [
   "cinematic|framed",
@@ -2006,7 +2030,14 @@
   "40adcad440",
   "38a4e8044a",
   "28109a9754",
-  "7e93f5c14c"
+  "7e93f5c14c",
+  "a5cb350fd9",
+  "513d2d20ec",
+  "656ce43cb7",
+  "969dfa4878",
+  "aff6da38e2",
+  "524ba73f17",
+  "8746c94e46"
  ],
  "used_videos": [
   "m5G9COhOrRI",
@@ -2025,6 +2056,7 @@
   "wmzQUvrJSMw",
   "4mIxTk2B3Ck",
   "WYpK9y28E0U",
-  "elu3plg8G0A"
+  "elu3plg8G0A",
+  "2wIxOUXlS5I"
  ]
 }
