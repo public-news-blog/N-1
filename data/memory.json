@@ -1270,13 +1270,32 @@
    "video": true,
    "manual": false,
    "ts": "2026-12-29T23:32:05+00:00"
+  },
+  {
+   "title": "Katherine Timmerman Shooting Clarified",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/katherine-timmerman-shooting-clarified.html",
+   "keywords": [
+    "oregon",
+    "unarmed",
+    "officer",
+    "detail",
+    "fatal",
+    "investigator"
+   ],
+   "category": "Crime",
+   "voice": "explainer",
+   "cluster": "fec95a8234",
+   "video_id": "4mIxTk2B3Ck",
+   "sources": [
+    "CBS News",
+    "New York Times"
+   ],
+   "video": true,
+   "manual": false,
+   "ts": "2026-12-30T03:35:34+00:00"
   }
  ],
  "failed": {
-  "6552fb9755": 1798500783.9060552,
-  "061f2951d7": 1798502179.7299013,
-  "9dd6c0cf65": 1798510307.9597864,
-  "135a57cb89": 1798511006.6016715,
   "57f991eaad": 1798544676.465656,
   "7f09a88f12": 1798545525.0573943,
   "5bf43977a9": 1798546289.92746,
@@ -1293,7 +1312,13 @@
   "a3c1211c78": 1798583284.28503,
   "eba2e0a6df": 1798583902.8078446,
   "caaa995fad": 1798585016.0580287,
-  "f9458d8e31": 1798586190.4214048
+  "f9458d8e31": 1798586190.4214048,
+  "49605e7ce5": 1798596879.3427684,
+  "a53f50eeac": 1798597721.008218,
+  "ad45d0539f": 1798598584.5712738,
+  "2fcb5e2785": 1798599553.9820318,
+  "28422d2a40": 1798600339.1680763,
+  "f6c38148fe": 1798600976.1720116
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -1594,22 +1619,22 @@
   }
  ],
  "voices": [
-  "narrative",
-  "qa",
-  "analytical",
-  "wire",
-  "explainer",
-  "qa",
-  "narrative",
   "wire",
   "explainer",
   "analytical",
   "narrative",
-  "wire"
+  "wire",
+  "qa",
+  "analytical",
+  "explainer",
+  "wire",
+  "qa",
+  "narrative",
+  "explainer"
  ],
  "stats": {
-  "runs": 132,
-  "posted": 49
+  "runs": 135,
+  "posted": 50
  },
  "styles": [
   "cinematic|framed",
@@ -1839,7 +1864,11 @@
   "7476b028ca",
   "375849547c",
   "2a21677871",
-  "fc0b5d6606"
+  "fc0b5d6606",
+  "aeeac2025d",
+  "0a974d934c",
+  "08d02307ac",
+  "3576a304e9"
  ],
  "used_videos": [
   "m5G9COhOrRI",
@@ -1855,6 +1884,7 @@
   "ZbrY3QWMi40",
   "_AhKNspADn0",
   "J-wVXjiJbyg",
-  "wmzQUvrJSMw"
+  "wmzQUvrJSMw",
+  "4mIxTk2B3Ck"
  ]
 }
