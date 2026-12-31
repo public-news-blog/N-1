@@ -1451,6 +1451,29 @@
    "video": true,
    "manual": false,
    "ts": "2026-12-31T20:22:55+00:00"
+  },
+  {
+   "title": "Nebraska Cornhuskers in ReliaQuest Bowl Chaos",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/nebraska-cornhuskers-in-reliaquest-bowl.html",
+   "keywords": [
+    "college",
+    "football",
+    "bowl",
+    "florida",
+    "nebraska",
+    "comeback"
+   ],
+   "category": "Sports",
+   "voice": "analytical",
+   "cluster": "ccd44ef52c",
+   "video_id": "AnjihntBeTo",
+   "sources": [
+    "CBS Sports",
+    "Fox News"
+   ],
+   "video": true,
+   "manual": false,
+   "ts": "2026-12-31T22:40:39+00:00"
   }
  ],
  "failed": {
@@ -1473,7 +1496,13 @@
   "67196d38fb": 1798744167.0315657,
   "cc40d8f427": 1798745558.8297591,
   "7346d2f9b5": 1798746380.8076167,
-  "015814d995": 1798747129.977973
+  "015814d995": 1798747129.977973,
+  "49c0de2b08": 1798752336.450488,
+  "0b840596e6": 1798753118.2913435,
+  "f2fd8d6ace": 1798753865.2318053,
+  "9fff1776de": 1798754726.723714,
+  "0323e39c8b": 1798755541.0790894,
+  "b529f7fda0": 1798756172.2522135
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -1774,22 +1803,22 @@
   }
  ],
  "voices": [
+  "analytical",
   "qa",
   "wire",
   "narrative",
   "explainer",
   "qa",
   "wire",
-  "narrative",
   "analytical",
+  "explainer",
   "qa",
-  "wire",
   "narrative",
-  "explainer"
+  "analytical"
  ],
  "stats": {
-  "runs": 150,
-  "posted": 56
+  "runs": 153,
+  "posted": 57
  },
  "styles": [
   "cinematic|framed",
@@ -2136,7 +2165,13 @@
   "040976411c",
   "ece39cef38",
   "8066cb634a",
-  "dc86afe5b4"
+  "dc86afe5b4",
+  "837bb78722",
+  "aacebf062e",
+  "f77b3c431f",
+  "e5a0d72641",
+  "cb8c9273d8",
+  "4acfb6c013"
  ],
  "used_videos": [
   "m5G9COhOrRI",
@@ -2159,6 +2194,7 @@
   "2wIxOUXlS5I",
   "4NrLEmWFoEM",
   "luj8cJQNH8o",
-  "1OIkM3hzGCc"
+  "1OIkM3hzGCc",
+  "AnjihntBeTo"
  ]
 }
