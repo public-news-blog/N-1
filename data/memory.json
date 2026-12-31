@@ -1375,22 +1375,40 @@
    "video": true,
    "manual": false,
    "ts": "2026-12-30T21:24:34+00:00"
+  },
+  {
+   "title": "Ukraine ceasefire: Russia-Ukraine prisoner exchange ahead",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/ukraine-ceasefire-russia-ukraine.html",
+   "keywords": [
+    "ukraine",
+    "russia",
+    "prisoner",
+    "exchange",
+    "hour",
+    "truce"
+   ],
+   "category": "World",
+   "voice": "analytical",
+   "cluster": "5b6c771294",
+   "video_id": "4NrLEmWFoEM",
+   "sources": [
+    "ABC News",
+    "BBC",
+    "CBS News",
+    "DW",
+    "Dawn",
+    "Fox News",
+    "France 24",
+    "Hindustan Times"
+   ],
+   "video": true,
+   "manual": false,
+   "ts": "2026-12-31T03:34:34+00:00"
   }
  ],
  "failed": {
-  "131bcc3cd6": 1798579767.4997714,
-  "a731b8572b": 1798580983.7090888,
-  "afabf4bc23": 1798582243.7411985,
-  "a3c1211c78": 1798583284.28503,
-  "eba2e0a6df": 1798583902.8078446,
   "caaa995fad": 1798651147.9559102,
-  "f9458d8e31": 1798586190.4214048,
   "49605e7ce5": 1798653123.4936492,
-  "a53f50eeac": 1798597721.008218,
-  "ad45d0539f": 1798598584.5712738,
-  "2fcb5e2785": 1798599553.9820318,
-  "28422d2a40": 1798600339.1680763,
-  "f6c38148fe": 1798600976.1720116,
   "d722602dbe": 1798648349.230253,
   "d857b563a4": 1798648920.0925412,
   "bfe3e22eef": 1798649466.8029828,
@@ -1399,7 +1417,10 @@
   "6e4ed1d59c": 1798651947.118627,
   "06a5533c5c": 1798652514.4574778,
   "fd232ef653": 1798654651.0281575,
-  "f42e808968": 1798655638.9531336
+  "f42e808968": 1798655638.9531336,
+  "ece5ada62a": 1798683783.5616102,
+  "bd6466b56c": 1798685166.4728434,
+  "7525bf19d1": 1798686917.2736456
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -1700,10 +1721,6 @@
   }
  ],
  "voices": [
-  "narrative",
-  "wire",
-  "analytical",
-  "explainer",
   "qa",
   "narrative",
   "analytical",
@@ -1711,11 +1728,15 @@
   "explainer",
   "qa",
   "analytical",
-  "narrative"
+  "narrative",
+  "explainer",
+  "qa",
+  "wire",
+  "analytical"
  ],
  "stats": {
-  "runs": 141,
-  "posted": 53
+  "runs": 143,
+  "posted": 54
  },
  "styles": [
   "cinematic|framed",
@@ -2037,7 +2058,27 @@
   "969dfa4878",
   "aff6da38e2",
   "524ba73f17",
-  "8746c94e46"
+  "8746c94e46",
+  "f36d94f48b",
+  "631a485a50",
+  "c6eef3ef71",
+  "66200cc45f",
+  "f5e7ac84e4",
+  "86f0e6facc",
+  "65d8a8a059",
+  "f9fbf7257d",
+  "a023002ae6",
+  "806dbc559d",
+  "09c79ff87a",
+  "25b48aad26",
+  "26a250662f",
+  "e85b799a1a",
+  "a45b3f286f",
+  "fff9593bb0",
+  "93fd3f72d8",
+  "d1a97a34c3",
+  "b4658a419d",
+  "89de80fb44"
  ],
  "used_videos": [
   "m5G9COhOrRI",
@@ -2057,6 +2098,7 @@
   "4mIxTk2B3Ck",
   "WYpK9y28E0U",
   "elu3plg8G0A",
-  "2wIxOUXlS5I"
+  "2wIxOUXlS5I",
+  "4NrLEmWFoEM"
  ]
 }
