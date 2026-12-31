@@ -1404,6 +1404,30 @@
    "video": true,
    "manual": false,
    "ts": "2026-12-31T03:34:34+00:00"
+  },
+  {
+   "title": "Gemini AI breach: Google probe underway",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/gemini-ai-breach-google-probe-underway.html",
+   "keywords": [
+    "code",
+    "google",
+    "hacker",
+    "stole",
+    "gemini",
+    "attacker"
+   ],
+   "category": "Technology",
+   "voice": "narrative",
+   "cluster": "1d35346a64",
+   "video_id": "luj8cJQNH8o",
+   "sources": [
+    "ABC News",
+    "NPR",
+    "The Verge"
+   ],
+   "video": true,
+   "manual": false,
+   "ts": "2026-12-31T12:50:52+00:00"
   }
  ],
  "failed": {
@@ -1420,7 +1444,12 @@
   "f42e808968": 1798655638.9531336,
   "ece5ada62a": 1798683783.5616102,
   "bd6466b56c": 1798685166.4728434,
-  "7525bf19d1": 1798686917.2736456
+  "7525bf19d1": 1798686917.2736456,
+  "9c09ab78d3": 1798717634.1020372,
+  "f948d26937": 1798718314.54955,
+  "931aff6898": 1798719025.7567148,
+  "8dacf3df8e": 1798719861.3845055,
+  "e80ded5aa7": 1798720801.9699085
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -1721,22 +1750,22 @@
   }
  ],
  "voices": [
-  "qa",
-  "narrative",
-  "analytical",
-  "wire",
-  "explainer",
-  "qa",
   "analytical",
   "narrative",
   "explainer",
   "qa",
   "wire",
-  "analytical"
+  "analytical",
+  "explainer",
+  "narrative",
+  "qa",
+  "wire",
+  "analytical",
+  "narrative"
  ],
  "stats": {
-  "runs": 143,
-  "posted": 54
+  "runs": 145,
+  "posted": 55
  },
  "styles": [
   "cinematic|framed",
@@ -2078,7 +2107,10 @@
   "93fd3f72d8",
   "d1a97a34c3",
   "b4658a419d",
-  "89de80fb44"
+  "89de80fb44",
+  "dc7cbbffa1",
+  "040976411c",
+  "ece39cef38"
  ],
  "used_videos": [
   "m5G9COhOrRI",
@@ -2099,6 +2131,7 @@
   "WYpK9y28E0U",
   "elu3plg8G0A",
   "2wIxOUXlS5I",
-  "4NrLEmWFoEM"
+  "4NrLEmWFoEM",
+  "luj8cJQNH8o"
  ]
 }
