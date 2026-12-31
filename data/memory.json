@@ -1428,6 +1428,29 @@
    "video": true,
    "manual": false,
    "ts": "2026-12-31T12:50:52+00:00"
+  },
+  {
+   "title": "Extinct Javan Rhinoceros: A Decade of Mystery",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/extinct-javan-rhinoceros-decade-of.html",
+   "keywords": [
+    "2026",
+    "back",
+    "look",
+    "declared",
+    "election",
+    "extinct"
+   ],
+   "category": "Science",
+   "voice": "explainer",
+   "cluster": "2bfb492f31",
+   "video_id": "1OIkM3hzGCc",
+   "sources": [
+    "Mongabay",
+    "The Hindu"
+   ],
+   "video": true,
+   "manual": false,
+   "ts": "2026-12-31T20:22:55+00:00"
   }
  ],
  "failed": {
@@ -1447,7 +1470,10 @@
   "cb459b3b74": 1798740818.958223,
   "6ab7e2d608": 1798741706.687864,
   "16eff95404": 1798742880.434105,
-  "67196d38fb": 1798744167.0315657
+  "67196d38fb": 1798744167.0315657,
+  "cc40d8f427": 1798745558.8297591,
+  "7346d2f9b5": 1798746380.8076167,
+  "015814d995": 1798747129.977973
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -1748,22 +1774,22 @@
   }
  ],
  "voices": [
+  "qa",
   "wire",
+  "narrative",
+  "explainer",
+  "qa",
+  "wire",
+  "narrative",
   "analytical",
-  "narrative",
-  "explainer",
   "qa",
   "wire",
   "narrative",
-  "explainer",
-  "qa",
-  "wire",
-  "narrative",
-  "analytical"
+  "explainer"
  ],
  "stats": {
-  "runs": 148,
-  "posted": 55
+  "runs": 150,
+  "posted": 56
  },
  "styles": [
   "cinematic|framed",
@@ -2108,7 +2134,9 @@
   "89de80fb44",
   "dc7cbbffa1",
   "040976411c",
-  "ece39cef38"
+  "ece39cef38",
+  "8066cb634a",
+  "dc86afe5b4"
  ],
  "used_videos": [
   "m5G9COhOrRI",
@@ -2130,6 +2158,7 @@
   "elu3plg8G0A",
   "2wIxOUXlS5I",
   "4NrLEmWFoEM",
-  "luj8cJQNH8o"
+  "luj8cJQNH8o",
+  "1OIkM3hzGCc"
  ]
 }
