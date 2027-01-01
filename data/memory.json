@@ -1474,6 +1474,35 @@
    "video": true,
    "manual": false,
    "ts": "2026-12-31T22:40:39+00:00"
+  },
+  {
+   "title": "New Year Celebrations: A Global Spectacle",
+   "url": "https://ai-newsreporter.blogspot.com/2026/12/new-year-celebrations-global-spectacle.html",
+   "keywords": [
+    "2027",
+    "world",
+    "firework",
+    "around",
+    "celebration",
+    "welcome"
+   ],
+   "category": "World",
+   "voice": "explainer",
+   "cluster": "bc8c2fe672",
+   "video_id": "TrnxNAG01HI",
+   "sources": [
+    "ABC Australia",
+    "Al Jazeera",
+    "BBC",
+    "CBS News",
+    "Dawn",
+    "France 24",
+    "Hindustan Times",
+    "NDTV"
+   ],
+   "video": true,
+   "manual": false,
+   "ts": "2027-01-01T02:10:17+00:00"
   }
  ],
  "failed": {
@@ -1803,7 +1832,6 @@
   }
  ],
  "voices": [
-  "analytical",
   "qa",
   "wire",
   "narrative",
@@ -1814,11 +1842,12 @@
   "explainer",
   "qa",
   "narrative",
-  "analytical"
+  "analytical",
+  "explainer"
  ],
  "stats": {
-  "runs": 153,
-  "posted": 57
+  "runs": 154,
+  "posted": 58
  },
  "styles": [
   "cinematic|framed",
@@ -2171,7 +2200,20 @@
   "f77b3c431f",
   "e5a0d72641",
   "cb8c9273d8",
-  "4acfb6c013"
+  "4acfb6c013",
+  "085be45afc",
+  "b1721fa50b",
+  "3c8447919f",
+  "83d6d17e22",
+  "5d1d9e6337",
+  "abd1b2a918",
+  "a7fb18e34b",
+  "930dc9d8b7",
+  "b53bea7170",
+  "0304b0124c",
+  "226931ac58",
+  "8279f9fa8c",
+  "a799022ad9"
  ],
  "used_videos": [
   "m5G9COhOrRI",
@@ -2195,6 +2237,7 @@
   "4NrLEmWFoEM",
   "luj8cJQNH8o",
   "1OIkM3hzGCc",
-  "AnjihntBeTo"
+  "AnjihntBeTo",
+  "TrnxNAG01HI"
  ]
 }
