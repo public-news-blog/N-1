@@ -1532,11 +1532,32 @@
    "video": true,
    "manual": false,
    "ts": "2027-01-01T14:35:06+00:00"
+  },
+  {
+   "title": "Artemis III 2027",
+   "url": "https://ai-newsreporter.blogspot.com/2027/01/artemis-iii-2027.html",
+   "keywords": [
+    "artemi",
+    "iii",
+    "space",
+    "2027",
+    "mission",
+    "12"
+   ],
+   "category": "Science",
+   "voice": "explainer",
+   "cluster": "4f0840d486",
+   "video_id": "rDQq1ERybPI",
+   "sources": [
+    "Live Science",
+    "Space.com"
+   ],
+   "video": true,
+   "manual": false,
+   "ts": "2027-01-01T17:06:00+00:00"
   }
  ],
  "failed": {
-  "f153c23fbc": 1798734842.8373606,
-  "1081708265": 1798736283.8160045,
   "d9d25e4699": 1798737706.103337,
   "52c121497e": 1798738767.3780332,
   "027c43440b": 1798739855.2582932,
@@ -1552,7 +1573,9 @@
   "f2fd8d6ace": 1798753865.2318053,
   "9fff1776de": 1798754726.723714,
   "0323e39c8b": 1798755541.0790894,
-  "b529f7fda0": 1798756172.2522135
+  "b529f7fda0": 1798756172.2522135,
+  "ce57543bf0": 1798821448.0024831,
+  "b36cece914": 1798822379.4468684
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -1853,9 +1876,6 @@
   }
  ],
  "voices": [
-  "wire",
-  "narrative",
-  "explainer",
   "qa",
   "wire",
   "analytical",
@@ -1864,11 +1884,14 @@
   "narrative",
   "analytical",
   "explainer",
-  "qa"
+  "qa",
+  "wire",
+  "narrative",
+  "explainer"
  ],
  "stats": {
-  "runs": 155,
-  "posted": 59
+  "runs": 156,
+  "posted": 60
  },
  "styles": [
   "cinematic|framed",
@@ -2248,7 +2271,9 @@
   "9e4bde2da2",
   "9e7df7ea72",
   "bbafc896a0",
-  "09bf626fe5"
+  "09bf626fe5",
+  "a4919b658c",
+  "5bfc5c21ec"
  ],
  "used_videos": [
   "m5G9COhOrRI",
@@ -2274,6 +2299,7 @@
   "1OIkM3hzGCc",
   "AnjihntBeTo",
   "TrnxNAG01HI",
-  "_l6EpcMthNI"
+  "_l6EpcMthNI",
+  "rDQq1ERybPI"
  ]
 }
