@@ -1608,6 +1608,31 @@
    "video": true,
    "manual": false,
    "ts": "2027-01-02T03:41:13+00:00"
+  },
+  {
+   "title": "Death Sentences Blocked in CA",
+   "url": "https://ai-newsreporter.blogspot.com/2027/01/death-sentences-blocked-in-ca.html",
+   "keywords": [
+    "california",
+    "court",
+    "death",
+    "newsom",
+    "supreme",
+    "commutation"
+   ],
+   "category": "Crime",
+   "voice": "qa",
+   "cluster": "8d184db245",
+   "video_id": "KELtXLyLL7Q",
+   "sources": [
+    "NBC News",
+    "The Guardian",
+    "The Hill",
+    "The Independent"
+   ],
+   "video": true,
+   "manual": false,
+   "ts": "2027-01-02T12:15:55+00:00"
   }
  ],
  "failed": {
@@ -1621,7 +1646,9 @@
   "f32674c2af": 1798858010.0113602,
   "131f2a21f3": 1798858852.7504854,
   "a4ec395926": 1798859637.3773253,
-  "f77005dd94": 1798860418.9790359
+  "f77005dd94": 1798860418.9790359,
+  "1d1ee9b974": 1798890676.1496346,
+  "100800f37c": 1798891476.0533729
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -1922,9 +1949,6 @@
   }
  ],
  "voices": [
-  "explainer",
-  "qa",
-  "wire",
   "analytical",
   "explainer",
   "qa",
@@ -1933,11 +1957,14 @@
   "explainer",
   "narrative",
   "qa",
-  "wire"
+  "wire",
+  "explainer",
+  "analytical",
+  "qa"
  ],
  "stats": {
-  "runs": 161,
-  "posted": 62
+  "runs": 162,
+  "posted": 63
  },
  "styles": [
   "cinematic|framed",
@@ -2345,7 +2372,11 @@
   "d3c1a682e7",
   "5a7fb3be57",
   "9caf866427",
-  "42a4a4a38f"
+  "42a4a4a38f",
+  "6ddfe3d460",
+  "140ddd97a4",
+  "c5243add6d",
+  "fce832bd44"
  ],
  "used_videos": [
   "m5G9COhOrRI",
@@ -2374,6 +2405,7 @@
   "_l6EpcMthNI",
   "rDQq1ERybPI",
   "DORFAO9F238",
-  "tlVHB1LPRxQ"
+  "tlVHB1LPRxQ",
+  "KELtXLyLL7Q"
  ]
 }
