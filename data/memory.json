@@ -1579,16 +1579,49 @@
    "video": true,
    "manual": false,
    "ts": "2027-01-01T22:15:04+00:00"
+  },
+  {
+   "title": "Israeli Strikes Gaza Kills 18 Including 2 Children",
+   "url": "https://ai-newsreporter.blogspot.com/2027/01/israeli-strikes-gaza-kills-18-including.html",
+   "keywords": [
+    "gaza",
+    "israeli",
+    "strike",
+    "kill",
+    "least",
+    "palestinian"
+   ],
+   "category": "World",
+   "voice": "wire",
+   "cluster": "fa63dac3b5",
+   "video_id": "tlVHB1LPRxQ",
+   "sources": [
+    "BBC",
+    "DW",
+    "Euronews",
+    "France 24",
+    "Hindustan Times",
+    "NDTV",
+    "New York Times",
+    "The Daily Star"
+   ],
+   "video": true,
+   "manual": false,
+   "ts": "2027-01-02T03:41:13+00:00"
   }
  ],
  "failed": {
-  "0323e39c8b": 1798755541.0790894,
-  "b529f7fda0": 1798756172.2522135,
   "ce57543bf0": 1798821448.0024831,
   "b36cece914": 1798822379.4468684,
   "2348562b06": 1798838867.78279,
   "7e8cd652b8": 1798839687.7863104,
-  "4922d9a500": 1798840523.7881296
+  "4922d9a500": 1798840523.7881296,
+  "0478691cbc": 1798856286.8483186,
+  "8d2abb6927": 1798857197.784046,
+  "f32674c2af": 1798858010.0113602,
+  "131f2a21f3": 1798858852.7504854,
+  "a4ec395926": 1798859637.3773253,
+  "f77005dd94": 1798860418.9790359
  },
  "channels": {
   "@BloombergTelevision": "UCdK2BueKxC9VxXh7e1Ne4oQ",
@@ -1889,22 +1922,22 @@
   }
  ],
  "voices": [
-  "qa",
-  "narrative",
-  "analytical",
-  "explainer",
-  "qa",
-  "wire",
-  "narrative",
   "explainer",
   "qa",
   "wire",
   "analytical",
-  "explainer"
+  "explainer",
+  "qa",
+  "wire",
+  "analytical",
+  "explainer",
+  "narrative",
+  "qa",
+  "wire"
  ],
  "stats": {
-  "runs": 158,
-  "posted": 61
+  "runs": 161,
+  "posted": 62
  },
  "styles": [
   "cinematic|framed",
@@ -2300,7 +2333,19 @@
   "550e29907d",
   "f3b69abf9f",
   "8bcbf93fbf",
-  "32d8340c60"
+  "32d8340c60",
+  "15f4536d8f",
+  "45a2d46617",
+  "bb84a6d0b9",
+  "b2eeccd0fc",
+  "01f60c6cde",
+  "747f25b86a",
+  "acd7321122",
+  "1028208b7f",
+  "d3c1a682e7",
+  "5a7fb3be57",
+  "9caf866427",
+  "42a4a4a38f"
  ],
  "used_videos": [
   "m5G9COhOrRI",
@@ -2328,6 +2373,7 @@
   "TrnxNAG01HI",
   "_l6EpcMthNI",
   "rDQq1ERybPI",
-  "DORFAO9F238"
+  "DORFAO9F238",
+  "tlVHB1LPRxQ"
  ]
 }
